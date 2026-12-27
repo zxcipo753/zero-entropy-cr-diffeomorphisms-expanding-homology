@@ -1,3 +1,5 @@
+Archive: https://doi.org/10.5281/zenodo.25679288 (Concept DOI: https://doi.org/10.5281/zenodo.25679287)
+
 # Zero-entropy C^r diffeomorphisms with expanding integral homology at every finite order
 
 **Qian Peng and Peiwei Wu**  
