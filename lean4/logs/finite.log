@@ -1,0 +1,16 @@
+Dimension 14: two registers
+Double: total rank 16, H2 action A, (x-1)^8 (x^2-3x+1)^4
+Geometry: tube, pole scales, read tolerance, flat step to order 32, rounding
+Sampling: 6 x 6 x 30 = 1080 phase triples, all six two-read patterns
+Delays: strip endpoints, contraction budget, selected row exponents up to order 1000
+Registers: 324 exact scalar deliveries with old data and both signs
+Fixed data: clock slopes, 240 and 182 points, index sums 0 and 2, cycle timings
+Jets: Taylor and partition calculations agree for 315 coefficients through order 8
+Dimension 8: one register
+PASS  integral actions, asymmetric duality, surgery ranks, polynomial, 128 traces
+PASS  caps, roots, rounding, delay margins, gain, tails, near-return barriers
+PASS  256 rational phases, endpoint weights, reversal and telescoping
+PASS  2048 nonlinear transport cases, both signs, wrong-order controls
+PASS  64 original, 32 retained, 4 new, Lefschetz sum 2, cycle timing
+PASS  1536 forecast reconstructions, shell scaling, exact exit exponents
+PASS (finite arithmetic checks only)

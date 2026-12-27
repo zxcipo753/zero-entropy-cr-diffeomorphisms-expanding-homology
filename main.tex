@@ -2756,7 +2756,7 @@ to $P_0$, proving vanishing in $\widetilde D$ and then in $O$.
 
 \end{proof}
 
-\subsection{Proof of Proposition~\ref{prop:project}}
+\subsection{\texorpdfstring{Proof of Proposition~\ref{prop:project}}{Proof of the linear projection obstruction}}
 
 \paragraph{Relations away from the kernel.} It suffices to treat a rank-three
 projection $p_0'$, since every lower rank map factors through one. Write
@@ -2919,9 +2919,52 @@ windows and angular maps. The constructions of the flows, uniform
 regularity, nonwandering sets, cycles, entropy, smooth topology and
 dimension obstructions rest on the proofs above.
 
-\section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\section*{Formalization}
+\addcontentsline{toc}{section}{Formalization}
+The companion in \texttt{lean4/} formalizes several reductions in the proof
+of Theorem~\ref{thm:eight}. For the integral model of
+Section~\ref{eight:10}, Lean checks exactness at the target of the seam map,
+the splitting of the quotient projection, the graded ranks and the
+action in complementary degrees.
+It computes the spectral radius $\lambda$ both in degree two and on the
+total space. It also counts the $36$ fixed-point labels and checks that
+their index sum agrees with the alternating trace of every positive
+power. Independently, \texttt{finiteOmegaEntropy} proves that a
+homeomorphism of a nonempty compact metric space with finite
+nonwandering set has zero cover entropy.
 
+For the single register, Lean also verifies the normalization of the
+two reads and the cancellation of successive coordinate changes.
+To apply these results to a single map $F_r$ requires the geometry of
+Sections~\ref{eight:2}--\ref{eight:10}. The $C^r$ smoothing, the manifold surgery, the identification
+of the induced action, the classification of nonwandering points and
+the construction of the cycle remain in the proofs above. Thus the
+formalization is partial, as detailed in \texttt{lean4/SCOPE.md}.
+
+For the two-register calculation, the auxiliary predicate \texttt{aligned}
+in \texttt{Shub/Delivery.lean} assumes that all samples off the selected
+row vanish. Indeed, two clock readings within $2/5$ of one center
+cannot be at least one unit apart, as its last clause would require
+for a nonzero sample on another row. The proof of \texttt{sharp\_read}
+instead uses \texttt{window\_unique} to deduce this vanishing from the
+advance and support hypotheses on the specified clock, then applies
+\texttt{v2\_delivery}. The sample identities on the selected row remain
+hypotheses.
+
+The companion uses Lean 4.35.0 and Mathlib revision \texttt{56a00585}.
+The 44 Lean files contain 42 project modules and two inspection scripts.
+The 331 named roots comprise 210 theorems, 103 definitions and 18
+abbreviations. The four recorded checks all passed. They comprise
+the build, module replay by \texttt{leanchecker}, export replay by
+\texttt{leanchecker-paranoid} and independent checking by
+\texttt{nanoda\_bin}. The latter checked $54{,}551$ declarations including
+dependencies. The only axioms used are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
+
+\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}

@@ -1,0 +1,36 @@
+2026-12-27T10:10:26Z version lake env lean --version 
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-27T10:10:30Z version PASS
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+verify.py: OK
+2026-12-27T10:10:30Z finite python3 -I -B verify.py 
+PASS  1536 forecast reconstructions, shell scaling, exact exit exponents
+PASS (finite arithmetic checks only)
+2026-12-27T10:10:32Z finite PASS
+Cold project build, cached packages
+2026-12-27T10:10:32Z build lake --wfail build 
+✔ [3109/3110] Built Shub (1.7s)
+Build completed successfully (3110 jobs).
+2026-12-27T10:11:19Z build PASS
+2026-12-27T10:11:19Z trust lake env lean -j 4 Trust.lean 
+project constants 635, axioms 0, opaques 0, unsafe 0
+2026-12-27T10:11:24Z trust PASS
+2026-12-27T10:11:24Z axioms lake env lean -j 4 Inspect.lean 
+'Shub.sample_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shub.windowed_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-27T10:11:26Z axioms PASS
+2026-12-27T10:11:30Z checker lake env leanchecker --verbose 
+replaying Shub.TwoWaits
+replaying Shub.Passage8
+2026-12-27T10:12:23Z checker PASS
+2026-12-27T10:12:23Z lake env leanexport Shub -- (roots.txt)
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"eb6cafb7290e8bd5f2937522d8d804f58f02bafc","version":"4.35.0"}}}
+2026-12-27T10:13:05Z paranoid lake env leanchecker-paranoid --from-export Shub.ndjson 
+Lean default kernel accepts the solution
+2026-12-27T10:14:49Z paranoid PASS
+2026-12-27T10:14:49Z nanoda lake env nanoda_bin nanoda_config.json 
+
+Checked 54551 declarations with no errors
+2026-12-27T10:15:13Z nanoda PASS
+Shub.ndjson.xz: OK
+2026-12-27T10:15:37Z PASS

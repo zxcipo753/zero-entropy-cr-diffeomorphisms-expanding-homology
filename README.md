@@ -1,10 +1,12 @@
 # Zero-entropy C^r diffeomorphisms with expanding integral homology at every finite order
 
 **Qian Peng and Peiwei Wu**  
-December 27, 2026 · Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+v3.1.0 · December 27, 2026 · Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation metadata](CITATION.cff)  
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Lean proofs](lean4/) · [Finite checks](verify.py) · [Citation metadata](CITATION.cff)  
 [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25679287) · [Project repository](https://github.com/zxcipo753/zero-entropy-cr-diffeomorphisms-expanding-homology)
+
+This revision adds a Lean 4 companion. The mathematical statements are unchanged. The companion was checked against the [archived manuscript v3.0.0](https://doi.org/10.5281/zenodo.25681829). Its [manuscript hashes](lean4/manuscript.sha256) identify that baseline. The [bundle checksums](lean4/SHA256SUMS) cover the companion itself.
 
 ## The eight-dimensional example
 
@@ -41,16 +43,47 @@ In each construction the logarithmic derivative growth rates of $F_r$ and its in
 - **Section 22** bounds the least dimension between 5 and 8 among simply connected closed examples with finite hyperbolic nonwandering set and expanding homology. The trace argument, including the dimension-six constraint, assumes bounded Lefschetz numbers of iterates. Dimensions 5, 6 and 7 remain open in this class.
 - **Proposition 22.2 and Appendix A** give restricted obstructions. The product bound of eight assumes a compact simply connected position manifold, a self-embedding, a common starting pole, a forward-invariant landing set and a nonzero sweep identified with absolute second homology. The appendix treats fixed linear projections and constant-rank compressions for the specified prediction scheme.
 
-## Reproduction
+## What Lean proves
 
-Run the following commands in this directory with Tectonic and Python 3.8 or later. The bibliography is included in the source. The verification program uses only the Python standard library.
+The [scope notes](lean4/SCOPE.md) and [exported statements](lean4/logs/statements.log) give the hypotheses of each result. The formalization covers parts of both constructions.
+
+| Question | Proof in the companion | Input from the paper |
+| --- | --- | --- |
+| How does surgery affect the integral model? | [Surgery8](lean4/Shub/Surgery8.lean) computes the cyclic quotient, the kernel of the seam map, a split projection and the graded ranks. | The boundary maps, generators and topological identifications. |
+| Where does the expansion occur? | [Dim8](lean4/Shub/Dim8.lean) proves the degree-two and total spectral radii are $\lambda$ and the alternating trace is 2 for every power. | Identification of these matrices with the action of $F_r$. |
+| What do the fixed-point data imply? | [Index8](lean4/Shub/Index8.lean) counts 36 labels, checks the multiplier spectra for $L>4$ and computes the index sum. [Rates8](lean4/Shub/Rates8.lean) proves a conditional cocycle growth formula. | Exhaustion of the nonwandering set, local coordinates and the derivative cocycles. |
+| Why does entropy vanish? | [Entropy8](lean4/Shub/Entropy8.lean) proves zero cover entropy for every homeomorphism of a nonempty compact metric space with finite nonwandering set. | Finiteness for the constructed map. |
+| How do the two reads combine? | [Passage8](lean4/Shub/Passage8.lean) proves normalization, transport and old-memory estimates for one register. [V2Read](lean4/Shub/V2Read.lean) treats two-register prediction under step and sample bounds. | The actual samples and geometric estimates in the respective constructions. |
+
+The manuscript carries out the $C^r$ smoothing and manifold surgery, proves the global nonwandering classification and constructs the heteroclinic cycles. In particular, identifying the algebraic and dynamical conclusions with **one diffeomorphism** remains part of the proof of Theorem 1 in the manuscript.
+
+### The two-register clock (237-P1-2)
+
+The legacy predicate `aligned` in [Delivery.lean](lean4/Shub/Delivery.lean) assumes off-row vanishing through an existential clock. A nonzero sample on another row would require two readings at least one unit apart in a window of width $4/5$. The predicate supplies no dynamical proof of that exclusion.
+
+The [`sharp_read` proof](lean4/Shub/V2Read.lean) bypasses `aligned`. For a specified clock and update, `stripAligned` requires a visit to the selected window, an advance condition and support of nonzero samples in that window. Then `window_unique` proves uniqueness of the visit, `sharp_code` eliminates all other rows and [`v2_delivery`](lean4/Shub/V2Register.lean) bounds the delivery error. The selected-row identities, including zeros outside the observation image, and the gain and contraction bounds are hypotheses.
+
+### Checking the Lean archive
+
+The companion uses Lean 4.35.0 and [Mathlib at `56a00585`](lean4/lake-manifest.json). Its 44 Lean files comprise 42 project modules and two inspection scripts. The [331 named roots](lean4/roots.txt) comprise 210 theorems, 103 definitions and 18 abbreviations. All four [recorded checks](lean4/logs/stages.log) passed. These cover the cold project build, module replay with `leanchecker`, export replay with `leanchecker-paranoid` and independent checking of 54,551 declarations including dependencies by `nanoda_bin`. The [axiom report](lean4/logs/axioms.log) lists only `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
-tectonic -X compile main.tex
-python3 -I -B verify.py
+cd lean4
+shasum -a 256 -c SHA256SUMS
+python3 audit.py
 ```
 
-The program checks both constructions and exits with status zero on success.
+The audit checks the stored logs, checksums and exported proof and definition bodies. It does not rerun Lean. The [companion README](lean4/README.md) describes the original build environment.
+
+## Building the paper and running the finite checks
+
+From the repository root, run pdfLaTeX twice to resolve cross-references. The bibliography is included in the source. The finite checks use only the Python standard library and require Python 3.8 or later.
+
+```sh
+pdflatex main.tex
+pdflatex main.tex
+python3 verify.py
+```
 
 | Finite checks | Coverage |
 | --- | --- |
@@ -58,4 +91,4 @@ The program checks both constructions and exits with status zero on success.
 | Dimension 8 | Surgery ranks, dual actions in a nonsymmetric basis, characteristic polynomial, 128 power traces, delay and gain inequalities, the later clock barrier, fixed-point counts by unstable dimension and cycle timing. |
 | One-register prediction | 256 rational phases, 2,048 nonlinear transport cases and 1,536 forecast reconstructions. Synthetic histories, a cubic step and rational shears test the algebra and composition order. |
 
-These checks take the topological identifications and fixed-point descriptions as inputs. The smooth constructions, uniform convergence, absence of additional nonwandering points, heteroclinic connections, entropy, surgery and obstruction arguments are proved in the manuscript.
+The Python program uses the topological identifications and fixed-point descriptions as inputs. Its finite tests neither establish the smooth dynamics nor supply proof terms to Lean.

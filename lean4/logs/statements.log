@@ -1,0 +1,769 @@
+Shub.slope (rev : Bool) : ℝ
+Shub.expanding_row (rev : Bool) (n : ℕ) :
+  have A := Shub.block rev ^ n;
+  ↑(A 0 0) + ↑(A 0 1) * Shub.slope rev = Shub.lam ^ n
+Shub.lam : ℝ
+Shub.lam_eq : Shub.lam ^ 2 = 3 * Shub.lam - 1
+Shub.lam_two : 2 < Shub.lam
+Shub.lam_pos : 0 < Shub.lam
+Shub.lam_three : Shub.lam < 3
+Shub.dilation_wait (N k : ℕ) (t d : ℕ → ℝ) (entry : 1 ≤ 2 ^ N * d 0) (dilate : ∀ j < k, d (j + 1) = min 1 (2 * d j))
+  (start : 120 ≤ t 0) (stop : t k ≤ 141) (mono : ∀ j < k, t j ≤ t (j + 1))
+  (free : ∀ j < k, 1 ≤ d j → t (j + 1) = t j + 1) : k ≤ N + 21
+Shub.crossing_wait (D n m s : ℕ) (u : ℕ → ℝ) (hs : s ≤ m) (init : u 0 = 0) (hit : 1 ≤ u s)
+  (inc : ∀ j < s, 2 ^ n * u (j + 1) ≤ 3 / 2 * (2 ^ n * u j) + 2 ^ (D * (m + 2) + 55)) : n ≤ (D + 1) * m + 2 * D + 56
+Shub.comparison (D n m : ℕ) (hd : 10 ≤ D) (hn : 1 ≤ n) (k : ℕ) (outside : m + 1 ≤ k + 70) (t d : ℕ → ℝ)
+  (entry : 1 ≤ 2 ^ (D * (n + 40)) * d 0) (dilate : ∀ j < k, d (j + 1) = min 1 (2 * d j)) (start : 120 ≤ t 0)
+  (stop : t k ≤ 141) (mono : ∀ j < k, t j ≤ t (j + 1)) (free : ∀ j < k, 1 ≤ d j → t (j + 1) = t j + 1)
+  (slow :
+    100 < n →
+      ∃ s ≤ m + 1,
+        ∃ u, u 0 = 0 ∧ 1 ≤ u s ∧ ∀ j < s, 2 ^ n * u (j + 1) ≤ 3 / 2 * (2 ^ n * u j) + 2 ^ (D * (m + 1 + 2) + 55)) :
+  n ∈ Shub.wedge (200 * D) m
+Shub.offset (b : Bool) : ℝ
+Shub.plateau (x : ℝ) : ∃ b k, |x + ↑k - Shub.offset b| ≤ 13 / 50
+Shub.one_visit {x y a : ℝ} (hx : |x - a| ≤ 2 / 5) (hy : |y - a| ≤ 2 / 5) (sep : x = y ∨ 1 ≤ |x - y|) : x = y
+Shub.jump (k : ℕ) (u : Bool) : ℕ
+Shub.itinerary.{u_1} {X : Type u_1} {m : ℕ} (f : X → X) (c : X → Fin m) (k : ℕ) (bad : X → Bool) (d : ℕ) :
+  X → Fin d → Bool × Fin m
+Shub.spend.{u_1} {X : Type u_1} {f : X → X} {k : ℕ} {φ : X → ℝ} {x : X} {n d t : ℕ}
+  (cost : ↑k ≤ ↑t + birkhoffSum f φ t x) (budget : ↑n + birkhoffSum f φ n x ≤ ↑k * (↑d + 1)) (ht : t ≤ n) :
+  ↑(n - t) + birkhoffSum f φ (n - t) (f^[t] x) ≤ ↑k * ↑d
+Shub.decode.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} {m k : ℕ} {c : X → Fin m} {ε : ℝ}
+  (hc : ∀ (x y : X), c x = c y → dist x y < ε / 3) {φ : X → ℝ} (hp : ∀ (x : X), 0 ≤ φ x) (bad : X → Bool)
+  (charge : ∀ (x : X), bad x = true → ↑k ≤ φ x) (slow : ∀ (x : X), bad x = false → ∀ i < k, dist (f^[i] x) x < ε / 3)
+  (d n : ℕ) (x y : X) (budget : ↑n + birkhoffSum f φ n x ≤ ↑k * ↑d)
+  (eq : Shub.itinerary f c k bad d x = Shub.itinerary f c k bad d y) (i : ℕ) : i < n → dist (f^[i] x) (f^[i] y) < ε
+Shub.block_cover.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} [CompactSpace X] [Nonempty X] [MeasurableSpace X]
+  [BorelSpace X] (hf : Continuous f) (pin : Shub.fixedMass f) (U : SetRel X X) (hu : U ∈ uniformity X) :
+  ∃ M,
+    0 < M ∧ ∀ (k : ℕ), 0 < k → ∀ᶠ (n : ℕ) in Filter.atTop, Dynamics.coverMincard f Set.univ U n ≤ ↑(M ^ (2 * n / k + 1))
+Shub.code_rate {r : ℝ} (hr : 0 < r) (M : ℕ) (hm : 0 < M) :
+  ∃ k, 0 < k ∧ ∀ (n : ℕ), ↑(M ^ (2 * n / k + 1)) ≤ ↑M * Real.exp r ^ n
+Shub.global_zero.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} [CompactSpace X] [Nonempty X] [MeasurableSpace X]
+  [BorelSpace X] (hf : Continuous f) (pin : Shub.fixedMass f) : Dynamics.coverEntropy f Set.univ = 0
+Shub.gainBase (J : ℕ) (H ε : ℝ) : ℝ
+Shub.prescribed_gain (J : ℕ) {H ε : ℝ} (hh : 1 ≤ H) (he : 0 < ε) :
+  have L := Shub.gainBase J H ε;
+  2 < L ∧ 2 * H ^ (J + 1) < L ∧ L⁻¹ ^ 10 < ε
+Shub.readControl.{u_1, u_2} {U : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] (J : ℕ) (L ε : ℝ)
+  (B : ℕ → ℕ → U → V) : Prop
+Shub.all_finite_read.{u_1, u_2} {U : Type u_1} {V : Type u_2} [NormedAddCommGroup U] [NormedSpace ℝ U]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {p f : U → U} {w : ℕ → U × U × U → V} {C : ℕ → ℝ}
+  {W R ε : ℝ} (J : ℕ) (he : 0 < ε) (hR : 1 < R) (hW : 1 ≤ W) (hp : Shub.StepBounds R p) (hf : Shub.StepBounds R f)
+  (hw : Shub.SampleBounds W C w) :
+  ∃ L,
+    L = Shub.gainBase J (W * R) ε ∧
+      2 < L ∧
+        ∀ (r : ℕ),
+          1 ≤ r →
+            ContDiff ℝ (↑r) (Shub.prediction J (L ^ r) (Shub.channel p f w)) ∧
+              Shub.readControl J (L ^ r) ε (Shub.channel p f w)
+Shub.finite_order_double.{u_1, u_2, u_3, u_4} {U : Type u_1} {V : Type u_2} [NormedAddCommGroup U] [NormedSpace ℝ U]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {p f : U → U} {w : ℕ → U × U × U → V} {C : ℕ → ℝ}
+  {W R ε : ℝ} {X : Type u_3} [MetricSpace X] [CompactSpace X] [Nonempty X] [MeasurableSpace X] [BorelSpace X]
+  {E : X → Type u_4} [(x : X) → NormedAddCommGroup (E x)] [(x : X) → NormedSpace ℝ (E x)] (J : ℕ) (he : 0 < ε)
+  (hR : 1 < R) (hW : 1 ≤ W) (hp : Shub.StepBounds R p) (hf : Shub.StepBounds R f) (hw : Shub.SampleBounds W C w) :
+  ∃ L c,
+    L = Shub.gainBase J (W * R) ε ∧
+      2 < L ∧
+        0 < c ∧
+          ∀ (r : ℕ),
+            1 ≤ r →
+              ContDiff ℝ (↑r) (Shub.prediction J (L ^ r) (Shub.channel p f w)) ∧
+                Shub.readControl J (L ^ r) ε (Shub.channel p f w) ∧
+                  ∀ (F : X ≃ᵐ X),
+                    Continuous ⇑F →
+                      Continuous ⇑F.symm →
+                        ∀ (P N : Set X),
+                          P ∪ N = Set.univ →
+                            Shub.trapping (⇑F) P →
+                              Shub.trapping (⇑F.symm) N →
+                                ∀ (A : (x : X) → E x →L[ℝ] E (F x)) (B : (x : X) → E x →L[ℝ] E (F.symm x)),
+                                  Shub.stallData (⇑F) A (L ^ r) J →
+                                    Shub.stallData (⇑F.symm) B (L ^ r) J →
+                                      Shub.fixedMass ⇑F ∧
+                                        Dynamics.coverEntropy (⇑F) Set.univ = 0 ∧
+                                          Filter.Tendsto (Shub.rate (⇑F) A) Filter.atTop (nhds (c * ↑r)) ∧
+                                            Filter.Tendsto (Shub.rate (⇑F.symm) B) Filter.atTop (nhds (c * ↑r)) ∧
+                                              Dynamics.coverEntropy (⇑F) Set.univ <
+                                                (spectralRadius ℂ Shub.complexAction).log
+Shub.aligned.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] (J p m : ℕ)
+  (B : ℕ → ℕ → E → V) (y : E) (b : ℝ) (T : Finset ℕ) (w : ℕ → ℝ) (code : ℕ → ℕ → V) : Prop
+Shub.blend.{u_2} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] (T : Finset ℕ) (w : ℕ → ℝ) (code : ℕ → ℕ → V)
+  (q : ℕ) : V
+Shub.shared_code.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] {J p m : ℕ} {L b : ℝ}
+  {B : ℕ → ℕ → E → V} {y : E} {T : Finset ℕ} {w : ℕ → ℝ} {code : ℕ → ℕ → V} (h : Shub.aligned J p m B y b T w code)
+  (q : ℕ) (hq : q = p + (m + 1)) : Shub.prediction J L B y = L⁻¹ ^ m • b • Shub.blend T w code q
+Shub.blend_estimate.{u_2} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] {ε : ℝ} {T : Finset ℕ} {w : ℕ → ℝ}
+  {code : ℕ → ℕ → V} (q : ℕ) (pos : ∀ u ∈ T, 0 ≤ w u) (mass : ∑ u ∈ T, w u = 1) (a : V)
+  (close : ∀ u ∈ T, ‖code (q - u) u - a‖ ≤ ε) : ‖Shub.blend T w code q - a‖ ≤ ε
+Shub.smoothed_read.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] {J p m : ℕ}
+  {L b ε : ℝ} {B : ℕ → ℕ → E → V} {y : E} {T : Finset ℕ} {w : ℕ → ℝ} {code : ℕ → ℕ → V} (hL : 2 ≤ L) {S : V → V}
+  (hs : ∀ (x : V), ‖x‖ ≤ 1 / 4 → S x = x) (c : ℕ) (g : List ℝ) (hc : 50 ≤ c) (hb : g.length ≤ 16)
+  (hg : ∀ u ∈ g, |u| ≤ L) (hw : c + g.length ∈ Shub.wedge J (m + 1)) (x a : V) (hx : ‖x‖ ≤ 1) (h0 : 0 ≤ b) (h1 : b ≤ 1)
+  (pos : ∀ u ∈ T, 0 ≤ w u) (mass : ∑ u ∈ T, w u = 1) (q : ℕ) (hq : q = p + (m + 2))
+  (small : ∀ u ∈ T, ‖code (q - u) u‖ ≤ 1 / 32) (close : ∀ u ∈ T, ‖code (q - u) u - a‖ ≤ ε) {z : E}
+  (first : Shub.aligned J p (m + 1) B y b T w code) (second : Shub.aligned J (p + 1) m B z (1 - b) T w code) :
+  ‖(Shub.step S L)^[m] (Shub.step S L (Shub.old S L J c g x + Shub.prediction J L B y) + Shub.prediction J L B z) - a‖ ≤
+    L⁻¹ ^ 10 + ε
+Shub.twists8 : !![1, 1; 0, 1] * !![1, 0; 1, 1] = Shub.block false
+Shub.Low8 : Type
+Shub.Basis8 : Type
+Shub.low8 : Shub.Low8 → ℕ
+Shub.grade8 : Shub.Basis8 → ℕ
+Shub.lowMap8 {R : Type} [CommRing R] (r : Bool) : Matrix Shub.Low8 Shub.Low8 R
+Shub.action8 {R : Type} [CommRing R] (r : Bool) : Matrix Shub.Basis8 Shub.Basis8 R
+Shub.inclusion8 (high three : Bool) (i : Shub.Bit) : Shub.Basis8
+Shub.blocks8 (r high three : Bool) :
+  (Shub.action8 r).submatrix (Shub.inclusion8 high three) (Shub.inclusion8 high three) =
+    Shub.block (if high = true then !r else r)
+Shub.onTwo8 :
+  (Shub.action8 false).submatrix (Shub.inclusion8 false false) (Shub.inclusion8 false false) = !![2, 1; 1, 1]
+Shub.onlyTwo8 (i : Shub.Basis8) : Shub.grade8 i = 2 ↔ ∃ j, i = Shub.inclusion8 false false j
+Shub.graded8 (r : Bool) (i j : Shub.Basis8) (h : Shub.grade8 i ≠ Shub.grade8 j) : Shub.action8 r i j = 0
+Shub.dual8 (r : Bool) : ((Shub.lowMap8 r).transpose * Shub.lowMap8 !r) = 1
+Shub.inverse8 (r : Bool) : (Shub.action8 r * Shub.action8 !r) = 1
+Shub.fromInverse8 (D : Matrix Shub.Bit Shub.Bit ℤ) (h : D * Shub.block true = 1) : D = !![2, 1; 1, 1]
+Shub.polynomial8 {R : Type} [CommRing R] [Nontrivial R] (r : Bool) :
+  (Shub.action8 r).charpoly = (Polynomial.X - 1) ^ 2 * (Polynomial.X ^ 2 - 3 * Polynomial.X + 1) ^ 4
+Shub.lefschetz8 (r : Bool) (n : ℕ) : Shub.lefschetz Shub.grade8 (Shub.action8 r) n = 2
+Shub.complex8 (r : Bool) : Matrix Shub.Basis8 Shub.Basis8 ℂ
+Shub.extension8 (r : Bool) : Shub.complex8 r = Shub.action8 r
+Shub.spectrum8 (r : Bool) (z : ℂ) : z ∈ spectrum ℂ (Shub.complex8 r) ↔ z = 1 ∨ z = ↑Shub.lam ∨ z = 3 - ↑Shub.lam
+Shub.powers8 (r : Bool) (n : ℕ) : spectralRadius ℂ (Shub.complex8 r ^ n) = ENNReal.ofReal (Shub.lam ^ n)
+Shub.radius8 (r : Bool) : spectralRadius ℂ (Shub.complex8 r) = ENNReal.ofReal Shub.lam
+Shub.h2Radius8 (r : Bool) : spectralRadius ℂ ((Shub.block r).map ⇑(Int.castRingHom ℂ)) = ENNReal.ofReal Shub.lam
+Shub.fixedMass.{u_1} {X : Type u_1} [MeasurableSpace X] (f : X → X) : Prop
+Shub.empirical_limit.{u_1} {X : Type u_1} [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
+  {f : X → X} (hf : Continuous f) (x : ℕ → X) (n : ℕ → ℕ) (hn : Filter.Tendsto n Filter.atTop Filter.atTop)
+  (μ : MeasureTheory.ProbabilityMeasure X)
+  (acc : MapClusterPt μ Filter.atTop fun i => (MeasureTheory.empiricalMeasure f (x i) (n i)).toProbabilityMeasure) :
+  MeasureTheory.MeasurePreserving f ↑μ ↑μ
+Shub.uniform_average.{u_1} {X : Type u_1} [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
+  {f : X → X} (hf : Continuous f) (pin : Shub.fixedMass f) {φ : X → ℝ} (hc : Continuous φ) {b a : ℝ}
+  (bound : ∀ (x : X), f x = x → φ x ≤ b) (gap : b < a) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (x : X), birkhoffSum f φ n x ≤ ↑n * a
+Shub.iterateCover8.{u_1} {X : Type u_1} (f : X → X) {k : ℕ} (hk : 0 < k) (U : SetRel X X) (n : ℕ) :
+  Dynamics.coverMincard f Set.univ U n ≤ Dynamics.coverMincard f^[k] Set.univ (Dynamics.dynEntourage f U k) n
+Shub.finitePeriod8.{u_1} {X : Type u_1} [MetricSpace X] (F : X ≃ₜ X) (fin : (Shub.omegaSet ⇑F).Finite) :
+  ∃ k, 0 < k ∧ ∀ x ∈ Shub.omegaSet ⇑F, (⇑F)^[k] x = x
+Shub.finiteOmegaEntropy.{u_1} {X : Type u_1} [MetricSpace X] [CompactSpace X] [Nonempty X] (F : X ≃ₜ X)
+  (fin : (Shub.omegaSet ⇑F).Finite) : Dynamics.coverEntropy (⇑F) Set.univ = 0
+Shub.entropyComparison8.{u_1} {X : Type u_1} [MetricSpace X] [CompactSpace X] [Nonempty X] (F : X ≃ₜ X)
+  (fin : (Shub.omegaSet ⇑F).Finite) (n : ℕ) (hn : 0 < n) :
+  Dynamics.coverEntropy (⇑F) Set.univ < ↑(Real.log (spectralRadius ℂ (Shub.complex8 false ^ n)).toReal)
+Shub.lyapunov_trap {X : Type} [TopologicalSpace X] {f : X → X} (hf : Continuous f) (u : X → ℝ) (hu : Continuous u)
+  (lo : ∀ (x : X), 0 ≤ u x) (hi : ∀ (x : X), u x ≤ 1) (dec : ∀ (x : X), u (f x) ≤ u x)
+  (strict : ∀ (x : X), u (f x) = u x → f x = x) : Shub.trapping f Set.univ
+Shub.Segment : Set ℝ
+Shub.squareHomeo : ↑Shub.Segment ≃ₜ ↑Shub.Segment
+Shub.moving_trap :
+  (∃ x, Shub.squareHomeo x ≠ x) ∧
+    Shub.trapping (⇑Shub.squareHomeo) Set.univ ∧
+      Shub.trapping (⇑Shub.squareHomeo.symm) Set.univ ∧
+        Shub.fixedMass ⇑Shub.squareHomeo ∧ Dynamics.coverEntropy (⇑Shub.squareHomeo) Set.univ = 0
+Shub.gain_ratio {J r : ℕ} {H L : ℝ} (hr : 1 ≤ r) (hH : 1 ≤ H) (hL : 2 * H ^ (J + 1) < L) :
+  (H ^ r) ^ (J + 1) / L ^ r < (1 / 2) ^ r ∧ (1 / 2) ^ r ≤ 1 / 2
+Shub.dyadic_tail (D : ℝ) (M : ℕ) :
+  HasSum (fun i => D * (↑(i + M) + 2) * (1 / 2) ^ (i + M)) (D * (2 * ↑M + 6) * (1 / 2) ^ M)
+Shub.row_smooth.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {r : ℕ} {B : ℕ → ℕ → E → V} (J : ℕ) (L : ℝ) (smooth : ∀ (n m : ℕ), ContDiff ℝ (↑r) (B n m))
+  (m : ℕ) : ContDiff ℝ (↑r) (Shub.row J L B m)
+Shub.JetBound.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (J r : ℕ) (H : ℝ) (C : ℕ → ℝ) (B : ℕ → ℕ → E → V) : Prop
+Shub.row_jet.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {J r : ℕ} {H L : ℝ} {C : ℕ → ℝ} {B : ℕ → ℕ → E → V} (hr : 1 ≤ r) (hH : 1 ≤ H)
+  (hL : 2 * H ^ (J + 1) < L) (hC : ∀ (k : ℕ), 0 ≤ C k) (smooth : ∀ (n m : ℕ), ContDiff ℝ (↑r) (B n m))
+  (jets : Shub.JetBound J r H C B) (k m : ℕ) (hk : k ≤ r) (x : E) :
+  ‖iteratedFDeriv ℝ k (Shub.row J (L ^ r) B m) x‖ ≤ C k * ↑J * ((H ^ r) ^ (J + 1)) ^ 2 * (↑m + 2) * (1 / 2) ^ m
+Shub.tail_error.{u_2} {V : Type u_2} [NormedAddCommGroup V] [CompleteSpace V] {f : ℕ → V} {D : ℝ}
+  (hb : ∀ (m : ℕ), ‖f m‖ ≤ D * (↑m + 2) * (1 / 2) ^ m) (M : ℕ) :
+  ‖∑' (m : ℕ), f m - ∑ m ∈ Finset.range M, f m‖ ≤ D * (2 * ↑M + 6) * (1 / 2) ^ M
+Shub.prediction_Cr.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {J r : ℕ} {H L : ℝ} {C : ℕ → ℝ} {B : ℕ → ℕ → E → V} [CompleteSpace V]
+  (hr : 1 ≤ r) (hH : 1 ≤ H) (hL : 2 * H ^ (J + 1) < L) (hC : ∀ (k : ℕ), 0 ≤ C k)
+  (smooth : ∀ (n m : ℕ), ContDiff ℝ (↑r) (B n m)) (jets : Shub.JetBound J r H C B) :
+  ContDiff ℝ (↑r) (Shub.prediction J (L ^ r) B) ∧
+    ∀ k ≤ r,
+      ∀ (x : E) (M : ℕ),
+        ‖iteratedFDeriv ℝ k (Shub.prediction J (L ^ r) B) x -
+              ∑ m ∈ Finset.range M, iteratedFDeriv ℝ k (Shub.row J (L ^ r) B m) x‖ ≤
+          C k * ↑J * ((H ^ r) ^ (J + 1)) ^ 2 * (2 * ↑M + 6) * (1 / 2) ^ M
+Shub.gain_exists {τ : ℝ} (J : ℕ) (H F : ℝ) (ht : 0 < τ) :
+  ∃ L, 2 < L ∧ 2 * H ^ (J + 1) < L ∧ L⁻¹ ^ 10 < τ ∧ max 2 F < L ^ (4 * J + 100)
+Shub.stalled_inverse {L : ℝ} (hL : 2 ≤ L) (J : ℕ) :
+  (1 + 256 * L ^ 2) / L ≤ 257 * L ∧ 257 * L ≤ L ^ 10 ∧ L ^ 10 ≤ L ^ (4 * J + 100)
+Shub.gain_growth {L : ℝ} (J : ℕ) (hL : 2 < L) :
+  ∃ c,
+    0 < c ∧
+      ∀ (r : ℕ),
+        1 ≤ r → (1 + 256 * (L ^ r) ^ 2) / L ^ r ≤ (L ^ r) ^ (4 * J + 100) ∧ Real.log ((L ^ r) ^ (4 * J + 100)) = c * ↑r
+Shub.model_gap (n : ℕ) (hn : 0 < n) :
+  Dynamics.coverEntropy (Shub.shift ↑n) Set.univ = 0 ∧
+    (spectralRadius ℂ (Shub.complexAction ^ n)).log = ↑(↑n * Real.log Shub.lam) ∧
+      Dynamics.coverEntropy (Shub.shift ↑n) Set.univ < (spectralRadius ℂ (Shub.complexAction ^ n)).log
+Shub.glue.{u_1} {X : Type u_1} (ref plus minus : X ≃ X) : X ≃ X
+Shub.glue_inverse.{u_1} {X : Type u_1} (ref plus minus : X ≃ X) :
+  (Shub.glue ref plus minus).symm = Shub.glue ref.symm minus plus
+Shub.corrections.{u_1} {X : Type u_1} (d : ℕ → X ≃ X) : ℕ → X ≃ X
+Shub.telescope.{u_1, u_2} {X : Type u_1} {Y : Type u_2} (d : ℕ → X ≃ X) (a : ℕ → Y → X) (n : ℕ)
+  (h : ∀ j < n, ∀ (x : Y), (d j) (a j x) = a (j + 1) x) (x : Y) : (Shub.corrections d n) (a 0 x) = a n x
+Shub.glued_halves.{u_1} {X : Type u_1} (ref plus minus : X ≃ X) (P N : Set X) (hp : Set.EqOn (⇑minus) id P)
+  (hn : Set.EqOn (⇑plus) id N) :
+  Set.EqOn (⇑(Shub.glue ref plus minus)) (⇑plus ∘ ⇑ref) P ∧
+    Set.EqOn (⇑(Shub.glue ref plus minus).symm) (⇑minus ∘ ⇑ref.symm) N
+Shub.glue_Cr.{u_2} (r : ℕ) {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] (ref plus minus : E ≃ E)
+  (hr : ContDiff ℝ ↑r ⇑ref) (hr' : ContDiff ℝ ↑r ⇑ref.symm) (hp : ContDiff ℝ ↑r ⇑plus) (hp' : ContDiff ℝ ↑r ⇑plus.symm)
+  (hm : ContDiff ℝ ↑r ⇑minus) (hm' : ContDiff ℝ ↑r ⇑minus.symm) :
+  ContDiff ℝ ↑r ⇑(Shub.glue ref plus minus) ∧ ContDiff ℝ ↑r ⇑(Shub.glue ref plus minus).symm
+Shub.passageEquiv.{u_1, u_2, u_3} {X : Type u_1} {T : Type u_2} {V : Type u_3} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (read : T → V → X ≃ X) (a : T → ℝ) (ha : ∀ (t : T), 0 < a t) (S : V ≃ V) (U : T → X → V) (tick : X → T ≃ T)
+  (base : T → X ≃ X) : T × X × V ≃ T × X × V
+Shub.transport.{u_1, u_2} {X : Type u_1} {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)]
+  [(x : X) → NormedSpace ℝ (E x)] (f : X → X) (D : (x : X) → E x →L[ℝ] E (f x)) (n : ℕ) (x : X) : E x →L[ℝ] E (f^[n] x)
+Shub.rate.{u_1, u_2} {X : Type u_1} {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)]
+  [(x : X) → NormedSpace ℝ (E x)] (f : X → X) (D : (x : X) → E x →L[ℝ] E (f x)) (n : ℕ) : ℝ
+Shub.product_bound.{u_1, u_2} {X : Type u_1} {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)]
+  [(x : X) → NormedSpace ℝ (E x)] {f : X → X} {D : (x : X) → E x →L[ℝ] E (f x)} (pos : ∀ (x : X), 0 < ‖D x‖) (n : ℕ)
+  (x : X) : ‖Shub.transport f D n x‖ ≤ Real.exp (birkhoffSum f (fun y => Real.log ‖D y‖) n x)
+Shub.register_line.{u_1, u_2} {X : Type u_1} {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)]
+  [(x : X) → NormedSpace ℝ (E x)] {f : X → X} {D : (x : X) → E x →L[ℝ] E (f x)} {M : ℝ} (p : X) (fix : f p = p)
+  (v : (x : X) → E x) (unit : ‖v p‖ = 1) (line : (D p) (v p) = M • v (f p)) (hm : 0 < M) (n : ℕ) :
+  M ^ n ≤ ‖Shub.transport f D n p‖
+Shub.stallData.{u_1, u_2} {X : Type u_1} {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)]
+  [(x : X) → NormedSpace ℝ (E x)] [MetricSpace X] (f : X → X) (D : (x : X) → E x →L[ℝ] E (f x)) (L : ℝ) (J : ℕ) : Prop
+Shub.rate_limit.{u_1, u_2} {X : Type u_1} {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)]
+  [(x : X) → NormedSpace ℝ (E x)] {f : X → X} {D : (x : X) → E x →L[ℝ] E (f x)} [MetricSpace X] [CompactSpace X]
+  [MeasurableSpace X] [BorelSpace X] (hf : Continuous f) (pin : Shub.fixedMass f) {J : ℕ} {L : ℝ} (hl : 2 ≤ L)
+  (data : Shub.stallData f D L J) : Filter.Tendsto (Shub.rate f D) Filter.atTop (nhds (Real.log (L ^ (4 * J + 100))))
+Shub.double_rates.{u_1, u_2} {X : Type u_1} {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)]
+  [(x : X) → NormedSpace ℝ (E x)] [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X] [Nonempty X]
+  (F : X ≃ᵐ X) (hf : Continuous ⇑F) (hi : Continuous ⇑F.symm) (P N : Set X) (cover : P ∪ N = Set.univ)
+  (plus : Shub.trapping (⇑F) P) (minus : Shub.trapping (⇑F.symm) N) (A : (x : X) → E x →L[ℝ] E (F x))
+  (B : (x : X) → E x →L[ℝ] E (F.symm x)) {J : ℕ} {L : ℝ} (hl : 2 ≤ L) (da : Shub.stallData (⇑F) A L J)
+  (db : Shub.stallData (⇑F.symm) B L J) :
+  Shub.fixedMass ⇑F ∧
+    Dynamics.coverEntropy (⇑F) Set.univ = 0 ∧
+      Filter.Tendsto (Shub.rate (⇑F) A) Filter.atTop (nhds (Real.log (L ^ (4 * J + 100)))) ∧
+        Filter.Tendsto (Shub.rate (⇑F.symm) B) Filter.atTop (nhds (Real.log (L ^ (4 * J + 100))))
+Shub.envelope (D m : ℕ) : ℝ
+Shub.budget (D : ℕ) (H s C : ℝ) : ℝ
+Shub.discounted {H η s : ℝ} (hh : 1 ≤ H) (he : 0 < η) (hs : 1 ≤ s) (D m : ℕ) :
+  (Shub.star H η ^ s)⁻¹ ^ m * H ^ (s * Shub.envelope D m) ≤ H ^ (s * Shub.envelope D 0) * (1 / 2) ^ m
+Shub.sharpRow.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] (D : ℕ) (L : ℝ)
+  (B : ℕ → ℕ → E → V) (m : ℕ) : E → V
+Shub.sharp_smooth.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {L : ℝ} {D : ℕ} {B : ℕ → ℕ → E → V}
+  (smooth : ∀ (n m : ℕ), ContDiff ℝ (↑⊤) (B n m)) (m : ℕ) : ContDiff ℝ (↑⊤) (Shub.sharpRow D L B m)
+Shub.stripJets.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (D r : ℕ) (H : ℝ) (C : ℕ → ℝ) (B : ℕ → ℕ → E → V) : Prop
+Shub.from_history.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {C : ℕ → ℝ} (D r : ℕ) {W R : ℝ} {p f : E → E} {w : ℕ → E × E × E → V}
+  (hr : 1 < R) (hw : 1 ≤ W) (hp : Shub.StepBounds R p) (hf : Shub.StepBounds R f) (hc : Shub.SampleBounds W C w) :
+  ∃ A, (∀ (i : ℕ), 0 ≤ A i) ∧ Shub.stripJets D r (W * R) A (Shub.channel p f w)
+Shub.sharp_jet.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {H L : ℝ} {D r : ℕ} {C : ℕ → ℝ} {B : ℕ → ℕ → E → V} (hh : 1 ≤ H) (hl : 0 < L)
+  (hc : ∀ (i : ℕ), 0 ≤ C i) (smooth : ∀ (n m : ℕ), ContDiff ℝ (↑⊤) (B n m)) (jets : Shub.stripJets D r H C B) (k m : ℕ)
+  (hk : k ≤ r) (x : E) :
+  ‖iteratedFDeriv ℝ k (Shub.sharpRow D L B m) x‖ ≤
+    C k * ↑((D + 200 + 171) / 2 + 1) * (L⁻¹ ^ m * H ^ (↑k * Shub.envelope D m))
+Shub.interpolate.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {α A T : ℝ} (ha : 0 < α) (hb : α < 1) (a : 0 ≤ A) (b : 0 ≤ T) {g : E → V}
+  (sm : ContDiff ℝ (↑⊤) g) (k : ℕ) (lo : ∀ (x : E), ‖iteratedFDeriv ℝ k g x‖ ≤ A)
+  (hi : ∀ (x : E), ‖iteratedFDeriv ℝ (k + 1) g x‖ ≤ T) (x y : E) :
+  ‖iteratedFDeriv ℝ k g x - iteratedFDeriv ℝ k g y‖ ≤ (2 * A) ^ (1 - α) * T ^ α * ‖x - y‖ ^ α
+Shub.strip_regular.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {H η s : ℝ} {D : ℕ} {C : ℕ → ℝ} {B : ℕ → ℕ → E → V} [CompleteSpace V] {k : ℕ}
+  (hh : 1 ≤ H) (he : 0 < η) (hs : 1 ≤ s) (hk : ↑k ≤ s) (hc : ∀ (i : ℕ), 0 ≤ C i)
+  (smooth : ∀ (n m : ℕ), ContDiff ℝ (↑⊤) (B n m)) (jets : Shub.stripJets D k H C B) :
+  have rowFn := Shub.sharpRow D (Shub.star H η ^ s) B;
+  (ContDiff ℝ ↑k fun x => ∑' (m : ℕ), rowFn m x) ∧
+    ∀ (x : E), HasSum (fun m => iteratedFDeriv ℝ k (rowFn m) x) (iteratedFDeriv ℝ k (fun z => ∑' (m : ℕ), rowFn m z) x)
+Shub.strip_holder.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {H η α : ℝ} {D : ℕ} {C : ℕ → ℝ} {B : ℕ → ℕ → E → V} [CompleteSpace V] {k : ℕ}
+  (hk : 1 ≤ k) (hh : 1 ≤ H) (he : 0 < η) (ha : 0 < α) (hb : α < 1) (hc : ∀ (i : ℕ), 0 ≤ C i)
+  (smooth : ∀ (n m : ℕ), ContDiff ℝ (↑⊤) (B n m)) (jets : Shub.stripJets D (k + 1) H C B) :
+  have rowFn := Shub.sharpRow D (Shub.star H η ^ (↑k + α)) B;
+  have g := fun x => ∑' (m : ℕ), rowFn m x;
+  ContDiff ℝ (↑k) g ∧ ∃ K, 0 ≤ K ∧ ∀ (x y : E), ‖iteratedFDeriv ℝ k g x - iteratedFDeriv ℝ k g y‖ ≤ K * ‖x - y‖ ^ α
+Shub.Bit : Type
+Shub.Half : Type
+Shub.Total : Type
+Shub.block {R : Type} [CommRing R] (rev : Bool) : Matrix Shub.Bit Shub.Bit R
+Shub.half {R : Type} [CommRing R] (r : Bool) : Matrix Shub.Half Shub.Half R
+Shub.total {R : Type} [CommRing R] (r : Bool) : Matrix Shub.Total Shub.Total R
+Shub.lowDegree : Shub.Half → ℕ
+Shub.degree : Shub.Total → ℕ
+Shub.two (i : Shub.Bit) : Shub.Total
+Shub.only_two (x : Shub.Total) : Shub.degree x = 2 ↔ ∃ i, x = Shub.two i
+Shub.ranks (k : Fin 15) : {i | Shub.degree i = ↑k}.card = ![1, 1, 2, 3, 1, 0, 0, 0, 0, 0, 1, 3, 2, 1, 1] k
+Shub.total_rank : Fintype.card Shub.Total = 16
+Shub.degree_two : (Shub.total false).submatrix Shub.two Shub.two = !![2, 1; 1, 1]
+Shub.graded (i j : Shub.Total) (h : Shub.degree i ≠ Shub.degree j) : Shub.total false i j = 0
+Shub.reciprocal (r : Bool) : (Shub.block r * Shub.block !r) = 1
+Shub.duality (r : Bool) : ((Shub.half r).transpose * Shub.half !r) = 1
+Shub.total_inverse (r : Bool) : (Shub.total r * Shub.total !r) = 1
+Shub.block_poly {R : Type} [CommRing R] [Nontrivial R] (r : Bool) :
+  (Shub.block r).charpoly = Polynomial.X ^ 2 - 3 * Polynomial.X + 1
+Shub.total_poly {R : Type} [CommRing R] [Nontrivial R] :
+  (Shub.total false).charpoly = (Polynomial.X - 1) ^ 8 * (Polynomial.X ^ 2 - 3 * Polynomial.X + 1) ^ 4
+Shub.complexAction : Matrix Shub.Total Shub.Total ℂ
+Shub.scalar_extension : Shub.complexAction = Shub.total false
+Shub.total_spectrum (z : ℂ) : z ∈ spectrum ℂ Shub.complexAction ↔ z = 1 ∨ z = ↑Shub.lam ∨ z = 3 - ↑Shub.lam
+Shub.total_radius : spectralRadius ℂ Shub.complexAction = ENNReal.ofReal Shub.lam
+Shub.iterate_radius (n : ℕ) : spectralRadius ℂ (Shub.complexAction ^ n) = ENNReal.ofReal (Shub.lam ^ n)
+Shub.WaitState : Type
+Shub.PoleList : Type
+Shub.DoubleList : Type
+Shub.FilledList : Type
+Shub.clockBump (u : ℝ) : ℝ
+Shub.clock_roots (u : ℝ) : Shub.clockBump u = 1 ↔ u = -1 / 2 ∨ u = 1 / 2
+Shub.point_counts :
+  Fintype.card Shub.PoleList = 60 ∧ Fintype.card Shub.DoubleList = 240 ∧ Fintype.card Shub.FilledList = 182
+Shub.Tangent : Type
+Shub.regMult (L ρ : ℝ) (state i : Fin 3) : ℝ
+Shub.poleMult (L ρ : ℝ) (p : Shub.PoleList) : Shub.Tangent → ℝ
+Shub.capMult (b : Bool) (i : Fin 14) : ℝ
+Shub.pole_off_unit {L ρ : ℝ} (hl : 257 ≤ L) (hr : 0 < ρ) (hu : ρ < 1) (p : Shub.PoleList) (i : Shub.Tangent) :
+  0 < Shub.poleMult L ρ p i ∧ Shub.poleMult L ρ p i ≠ 1
+Shub.cap_off_unit (b : Bool) (i : Fin 14) : 0 < Shub.capMult b i ∧ Shub.capMult b i ≠ 1
+Shub.oriented {I : Type} [DecidableEq I] (v : I → ℝ) (rev : Bool) : Matrix I I ℂ
+Shub.hyperbolic_diagonal {I : Type} [Fintype I] [DecidableEq I] (v : I → ℝ) (h : ∀ (i : I), 0 < v i ∧ v i ≠ 1)
+  (rev : Bool) (z : ℂ) (hz : z ∈ spectrum ℂ (Shub.oriented v rev)) : ‖z‖ ≠ 1
+Shub.uLabel (j : Fin 3) : Shub.PoleList
+Shub.wLabel (j : Fin 3) : Shub.PoleList
+Shub.saddle_dimensions {L : ℝ} (h : 257 ≤ L) (ρ : ℝ) (j : Fin 3) :
+  {i | 1 < Shub.poleMult L ρ (Shub.uLabel j) i}.card = 1 ∧ {i | 1 < Shub.poleMult L ρ (Shub.wLabel j) i}.card = 13
+Shub.scalarChart.{u_1} {X : Type u_1} [MetricSpace X] (f : X → X) (x : X) (r : X → ℝ) (g : ℝ → ℝ) : Prop
+Shub.chart_pins.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} {x : X} {r : X → ℝ} {g : ℝ → ℝ}
+  (h : Shub.scalarChart f x r g) (hx : x ∈ Shub.omegaSet f) : g (r x) = r x
+Shub.height_pins.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} {x : X} (hx : x ∈ Shub.omegaSet f) (hf : Continuous f)
+  (r : X → ℝ) (hr : Continuous r) (C A : Set X) (hc : C ∈ nhds x) (dis : Disjoint C A) (inv : Set.MapsTo f A A)
+  (leave : Set.MapsTo f C (C ∪ A)) (up : ∀ y ∈ C, r y ≤ r (f y)) : r (f x) = r x
+Shub.South8 : Type
+Shub.Points8 : Type
+Shub.counts8 : Fintype.card (Bool × Shub.South8) = 64 ∧ Fintype.card Shub.South8 = 32 ∧ Fintype.card Shub.Points8 = 36
+Shub.factor8 (p : Shub.Points8) (i : Fin 8) : Fin 8 × Bool
+Shub.reverse8 : Shub.Points8 → Bool
+Shub.expands8 (rev : Bool) (p : Shub.Points8) (i : Fin 8) : Bool
+Shub.scale8 (L : ℝ) : Fin 8 → ℝ
+Shub.mult8 (L : ℝ) (rev : Bool) (p : Shub.Points8) (i : Fin 8) : ℝ
+Shub.scaleBounds8 {L : ℝ} (h : 4 < L) (j : Fin 8) : 1 < Shub.scale8 L j ∧ Shub.scale8 L j ≤ L ^ 8
+Shub.multBounds8 {L : ℝ} (h : 4 < L) (rev : Bool) (p : Shub.Points8) (i : Fin 8) :
+  0 < Shub.mult8 L rev p i ∧
+    Shub.mult8 L rev p i ≤ L ^ 8 ∧ Shub.mult8 L rev p i ≠ 1 ∧ (1 < Shub.mult8 L rev p i ↔ Shub.expands8 rev p i = true)
+Shub.maximum8 {L : ℝ} (h : 4 < L) (rev : Bool) : IsGreatest (Set.range fun q => Shub.mult8 L rev q.1 q.2) (L ^ 8)
+Shub.hyperbolic8 {L : ℝ} (h : 4 < L) (rev : Bool) (p : Shub.Points8) (z : ℂ) :
+  z ∈ spectrum ℂ (Shub.oriented (Shub.mult8 L rev p) false) → ‖z‖ ≠ 1
+Shub.unstable8 (p : Shub.Points8) : ℕ
+Shub.unstableCount8 {L : ℝ} (h : 4 < L) (p : Shub.Points8) : {i | 1 < Shub.mult8 L false p i}.card = Shub.unstable8 p
+Shub.saddles8 (period : Bool) :
+  Shub.unstable8 (Sum.inl (false, period, true, 0)) = 1 ∧ Shub.unstable8 (Sum.inl (false, period, false, 1)) = 7
+Shub.histogram8 (k : Fin 9) : {p | Shub.unstable8 p = ↑k}.card = ![5, 6, 2, 2, 4, 2, 3, 7, 5] k
+Shub.indexSum8 (n : ℕ) : ∑ p, (-1) ^ Shub.unstable8 p = Shub.lefschetz Shub.grade8 (Shub.action8 false) n
+Shub.cost (j : ℕ) (C : ℝ) : ℝ
+Shub.jet_step.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {g f : E → E} {R D C : ℝ} (j : ℕ)
+  (hg : ContDiff ℝ (↑⊤) g) (hf : ContDiff ℝ (↑⊤) f) (hR : ∀ (y : E), ‖fderiv ℝ g y‖ ≤ R) (hC : 0 ≤ C)
+  (bound : ∀ i ≤ j, ∀ (y : E), ‖iteratedFDeriv ℝ (i + 1) g y‖ ≤ C) (x : E) (hD : 0 ≤ D)
+  (lower : ∀ (i : ℕ), 1 ≤ i → i ≤ j → ‖iteratedFDeriv ℝ i f x‖ ≤ D ^ i) :
+  ‖iteratedFDeriv ℝ (j + 1) (g ∘ f) x‖ ≤ Shub.cost j C * D ^ (j + 1) + R * ‖iteratedFDeriv ℝ (j + 1) f x‖
+Shub.cost_budget {R : ℝ} (j : ℕ) (hR : 1 < R) (C D : ℝ) :
+  ∃ M, 1 ≤ M ∧ Shub.cost j C * D ^ (j + 1) + R * M ≤ M * R ^ (j + 1)
+Shub.smooth_iterate.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : E → E} (hg : ContDiff ℝ (↑⊤) g)
+  (q : ℕ) : ContDiff ℝ (↑⊤) g^[q]
+Shub.iterate_jets.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : E → E} {R : ℝ}
+  (hg : ContDiff ℝ (↑⊤) g) (hR : 1 < R) (first : ∀ (y : E), ‖fderiv ℝ g y‖ ≤ R)
+  (higher : ∀ (j : ℕ), ∃ C, 0 ≤ C ∧ ∀ i ≤ j, ∀ (y : E), ‖iteratedFDeriv ℝ (i + 1) g y‖ ≤ C) (r : ℕ) :
+  ∃ D, 1 ≤ D ∧ ∀ (q i : ℕ), 1 ≤ i → i ≤ r → ∀ (x : E), ‖iteratedFDeriv ℝ i g^[q] x‖ ≤ (D * R ^ q) ^ i
+Shub.tube_separation (d w : ℝ) (d0 : 0 ≤ d) (lower : 4 * d / 3 ≤ w) (normal : w ^ 2 ≤ 18000 * (1 / 1000000) * d ^ 2) :
+  d = 0
+Shub.error_chain {C η e₀ e₁ e₂ e₃ : ℝ} (hc : 2 ≤ C) (scale : η = 1 / (128 * C ^ 4)) (a : e₀ ≤ C * η)
+  (b : e₁ ≤ C * (e₀ + η)) (c : e₂ ≤ C * (e₁ + η)) (d : e₃ ≤ C * (e₂ + η)) : e₃ ≤ 1 / 64
+Shub.overlap {C η e₀ e₁ e₂ e₃ u v w h : ℝ} (hc : 2 ≤ C) (scale : η = 1 / (128 * C ^ 4)) (a : e₀ ≤ C * η)
+  (b : e₁ ≤ C * (e₀ + η)) (c : e₂ ≤ C * (e₁ + η)) (d : e₃ ≤ C * (e₂ + η)) (height : |h - w| ≤ 2 * e₃)
+  (full : 7 / 2 ≤ u ∨ 7 / 2 ≤ w) (north : 7 / 2 ≤ u → u ≤ v) (weak : v ≤ w) : 3 < h
+Shub.consecutive {x y : ℝ} (hx : |x| ≤ 3 / 5) (hy : |y| ≤ 3 / 5) (k : ℕ) (step : y = x + ↑k) : k ≤ 1
+Shub.memory8 {k n m : ℕ} (hk : 50 ≤ k) (hn : n ≤ k + 16) (hm : m ≤ 2 * n + 171) {L : ℝ} (h : 2 < L) :
+  L ^ (16 + m) * L⁻¹ ^ (8 * k) ≤ L⁻¹ ^ 81
+Shub.normalized8.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] (R : V ≃ V) (x : V) (L μ γ : ℝ) (m : ℕ) :
+  have y := R x;
+  γ • L ^ (1 - ↑m + μ) • x + (1 - γ) • L ^ (1 - ↑(m + 1) + (μ + 1)) • R.symm y = L ^ (1 - ↑m + μ) • x
+Shub.path8.{u_1} {V : Type u_1} (C : ℕ → V ≃ V) (x : V) : ℕ → V
+Shub.transport8.{u_1} {V : Type u_1} (C : ℕ → V ≃ V) (x : V) (n : ℕ) : Shub.path8 C x n = (C n) ((C 0).symm x)
+Shub.gainSum8 (μ : ℝ → ℝ) (t : ℕ → ℝ) (step : ∀ (i : ℕ), μ (t i + 1) = μ (t (i + 1))) (start : μ (t 0) = 0) (n : ℕ) :
+  ∑ i ∈ Finset.range n, (1 - μ (t i + 1) + μ (t i)) = ↑n - μ (t n)
+Shub.turn8 (a b z : ℝ) (j : ℤ) (lo : -20 ≤ z - a) (hi : z - a ≤ 445) (near : |z - a - 400 * ↑j| < 1)
+  (cap : b + 199 < z → z ≤ b + 245) (gap : b ≤ a + 200) : j = 0 ∨ j = 1 ∧ a + 1 < b - 145 ∧ b + 199 < z
+Shub.radial_return.{u_1} {X : Type u_1} [TopologicalSpace X] {f : X → X} (x : X)
+  (hr : ∀ s ∈ nhds x, ∃ᶠ (n : ℕ) in Filter.atTop, f^[n] x ∈ s) (r : X → ℝ) (hc : Continuous r) (g : ℝ → ℝ)
+  (hg : Monotone g) (step : ∀ (n : ℕ), r (f^[n + 1] x) = g (r (f^[n] x))) : r (f x) = r x
+Shub.trapping.{u_1} {X : Type u_1} [TopologicalSpace X] (f : X → X) (C : Set X) : Prop
+Shub.pin_half.{u_1} {X : Type u_1} [TopologicalSpace X] {f : X → X} [SecondCountableTopology X] [MeasurableSpace X]
+  [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  (hf : MeasureTheory.MeasurePreserving f μ μ) {C : Set X} (h : Shub.trapping f C) : ∀ᵐ (x : X) ∂μ, x ∈ C → f x = x
+Shub.pin_double.{u_1} {X : Type u_1} [TopologicalSpace X] [SecondCountableTopology X] [MeasurableSpace X]
+  [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ] (F : X ≃ X)
+  (hf : MeasureTheory.MeasurePreserving (⇑F) μ μ) (hb : MeasureTheory.MeasurePreserving (⇑F.symm) μ μ) (P N : Set X)
+  (cover : P ∪ N = Set.univ) (plus : Shub.trapping (⇑F) P) (minus : Shub.trapping (⇑F.symm) N) : ∀ᵐ (x : X) ∂μ, F x = x
+Shub.wedge (J m : ℕ) : Finset ℕ
+Shub.wedge_size (J m : ℕ) : (Shub.wedge J m).card ≤ J * (m + 2)
+Shub.major (J : ℕ) (H L : ℝ) (m : ℕ) : ℝ
+Shub.major_summable (J : ℕ) {H L : ℝ} (hH : 1 ≤ H) (hL : H ^ (J + 1) < L) : Summable (Shub.major J H L)
+Shub.major_identity (J m : ℕ) (H L : ℝ) : ↑(J * (m + 2)) * (L⁻¹ ^ m * H ^ ((J + 1) * (m + 2))) = Shub.major J H L m
+Shub.row.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] (J : ℕ) (L : ℝ)
+  (B : ℕ → ℕ → E → V) (m : ℕ) : E → V
+Shub.prediction.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] (J : ℕ) (L : ℝ)
+  (B : ℕ → ℕ → E → V) (x : E) : V
+Shub.row_bound.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (J : ℕ) {H L : ℝ} (hH : 1 ≤ H) (hL : H ^ (J + 1) < L) {B : ℕ → ℕ → E → V}
+  (smooth : ∀ (n m : ℕ), ContDiff ℝ 1 (B n m))
+  (bound : ∀ k ≤ 1, ∀ (n m : ℕ), n ∈ Shub.wedge J m → ∀ (x : E), ‖iteratedFDeriv ℝ k (B n (m + 1)) x‖ ≤ H ^ (n + m + 2))
+  (k m : ℕ) (hk : k ≤ 1) (x : E) : ‖iteratedFDeriv ℝ k (Shub.row J L B m) x‖ ≤ Shub.major J H L m
+Shub.prediction_C1.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] (J : ℕ) {H L : ℝ} (hH : 1 ≤ H) (hL : H ^ (J + 1) < L)
+  {B : ℕ → ℕ → E → V} (smooth : ∀ (n m : ℕ), ContDiff ℝ 1 (B n m))
+  (bound :
+    ∀ k ≤ 1, ∀ (n m : ℕ), n ∈ Shub.wedge J m → ∀ (x : E), ‖iteratedFDeriv ℝ k (B n (m + 1)) x‖ ≤ H ^ (n + m + 2)) :
+  ContDiff ℝ 1 (Shub.prediction J L B)
+Shub.prediction_hit.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] (J : ℕ) (L : ℝ)
+  (B : ℕ → ℕ → E → V) (x : E) (n m : ℕ) (hn : n ∈ Shub.wedge J m)
+  (isolated : ∀ (i j : ℕ), i ∈ Shub.wedge J j → B i (j + 1) x ≠ 0 → i = n ∧ j = m) :
+  Shub.prediction J L B x = L⁻¹ ^ m • B n (m + 1) x
+Shub.weight (σ : ℝ → ℝ) (x : ℝ) : ℝ
+Shub.translate_pair (σ : ℝ → ℝ) (lo : ∀ x ≤ 0, σ x = 0) (hi : ∀ x ≥ 1, σ x = 1) (x : ℝ) (a : -3 / 4 ≤ x)
+  (b : x ≤ 1 / 4) : Shub.weight σ x + Shub.weight σ (x + 1) = 1
+Shub.label_transport.{u_1} {Y : Type u_1} (P : Y → Y) (θ : Y) (u p q : ℕ) (hu : u ≤ p) (hp : p ≤ q) :
+  P^[p - u + (q - p)] (P^[u] θ) = P^[q] θ
+Shub.sampled.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {E : Type u_2} (J m : ℕ)
+  (B : ℕ → ℕ → E → V) (x : E) (a : ℕ → ℝ) (b : ℝ) (v : V) : Prop
+Shub.weighted_prediction.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {L : ℝ} {E : Type u_2}
+  {J m : ℕ} {B : ℕ → ℕ → E → V} {x : E} {a : ℕ → ℝ} {b : ℝ} {v : V} (h : Shub.sampled J m B x a b v) :
+  Shub.prediction J L B x = L⁻¹ ^ m • b • v
+Shub.programmed_read.{u_1, u_2} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {L : ℝ} {E : Type u_2}
+  {S : V → V} (hL : 2 ≤ L) (hs : ∀ (v : V), ‖v‖ ≤ 1 / 4 → S v = v) (J c : ℕ) (g : List ℝ) (m : ℕ) (hc : 50 ≤ c)
+  (hb : g.length ≤ 16) (hg : ∀ a ∈ g, |a| ≤ L) (hw : c + g.length ∈ Shub.wedge J (m + 1)) (x v : V) (hx : ‖x‖ ≤ 1)
+  (hv : ‖v‖ ≤ 1 / 32) (B : ℕ → ℕ → E → V) (y z : E) (a a' : ℕ → ℝ) (b : ℝ) (h0 : 0 ≤ b) (h1 : b ≤ 1)
+  (first : Shub.sampled J (m + 1) B y a b v) (second : Shub.sampled J m B z a' (1 - b) v) :
+  ‖(Shub.step S L)^[m] (Shub.step S L (Shub.old S L J c g x + Shub.prediction J L B y) + Shub.prediction J L B z) - v‖ ≤
+    L⁻¹ ^ 10
+Shub.terms.{u_1, u_2, u_3} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {E : Type u_2} {Y : Type u_3}
+  (α : ℕ → E → ℝ) (β : E → ℝ) (ζ : ℕ → E → ℝ) (P : Y → Y) (c : Y → V) (θ : ℕ → E → Y) (i j : ℕ) (x : E) : V
+Shub.sample_from_windows.{u_1, u_2, u_3} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {E : Type u_2}
+  {Y : Type u_3} (α : ℕ → E → ℝ) (β : E → ℝ) (ζ : ℕ → E → ℝ) (P : Y → Y) (c : Y → V) (θ : ℕ → E → Y) (J m p : ℕ) (x : E)
+  (seed : Y) (late : ζ (m + 1) x = 1) (time : ℕ → ℝ) (a : ℝ) (supp : ∀ (j : ℕ), ζ j x ≠ 0 → |time j - a| ≤ 2 / 5)
+  (sep : ∀ (i j : ℕ), i ≠ j → ζ i x ≠ 0 → ζ j x ≠ 0 → 1 ≤ |time i - time j|)
+  (early : ∀ i ∈ Shub.wedge J m, α i x ≠ 0 → i ≤ p ∧ θ i x = P^[p - i] seed) (mass : ∑ i ∈ Shub.wedge J m, α i x = 1) :
+  Shub.sampled J m (Shub.terms α β ζ P c θ) x (fun i => α i x) (β x) (c (P^[p + (m + 1)] seed))
+Shub.axisLimit8.{u_1, u_2} {X : Type u_1} [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
+  {f : X → X} {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)] [(x : X) → NormedSpace ℝ (E x)]
+  {D : (x : X) → E x →L[ℝ] E (f x)} (hf : Continuous f) (fixed : ∀ x ∈ Shub.omegaSet f, f x = x)
+  (cont : Continuous fun x => ‖D x‖) (pos : ∀ (x : X), 0 < ‖D x‖) {M : ℝ} (hm : 0 < M)
+  (bound : ∀ (x : X), f x = x → ‖D x‖ ≤ M) (p : X) (fix : f p = p) (v : (x : X) → E x) (unit : ‖v p‖ = 1)
+  (line : (D p) (v p) = M • v (f p)) : Filter.Tendsto (Shub.rate f D) Filter.atTop (nhds (Real.log M))
+Shub.growth8.{u_1, u_2} {X : Type u_1} [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X] {f : X → X}
+  {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)] [(x : X) → NormedSpace ℝ (E x)]
+  {D : (x : X) → E x →L[ℝ] E (f x)} (hf : Continuous f) (fixed : ∀ x ∈ Shub.omegaSet f, f x = x)
+  (cont : Continuous fun x => ‖D x‖) (pos : ∀ (x : X), 0 < ‖D x‖) (rev : Bool) (r : ℕ) (hr : 1 ≤ r) (G : ℝ) (hg : 4 < G)
+  (frame : (x : X) → E x ≃ₗᵢ[ℝ] Fin 8 → ℝ) (label : X → Shub.Points8)
+  (diag :
+    ∀ (x : X),
+      f x = x → ∀ (v : E x) (i : Fin 8), (frame (f x)) ((D x) v) i = Shub.mult8 (G ^ r) rev (label x) i * (frame x) v i)
+  (p : X) (fp : f p = p) (south : label p = Sum.inl (!rev, false, false, 0)) :
+  0 < 8 * Real.log G ∧ Filter.Tendsto (Shub.rate f D) Filter.atTop (nhds (8 * Real.log G * ↑r))
+Shub.clock_stops.{u_1} {X : Type u_1} [TopologicalSpace X] [SecondCountableTopology X] [MeasurableSpace X]
+  [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ] {f : X → X}
+  (hf : MeasureTheory.MeasurePreserving f μ μ) (D : X → ℝ) (hc : Continuous D) (hp : ∀ (x : X), 0 ≤ D x)
+  (budget : ∀ (x : X) (n : ℕ), ∑ j ∈ Finset.range n, D (f^[j] x) ≤ 450) : ∀ᵐ (x : X) ∂μ, ∀ (n : ℕ), D (f^[n] x) = 0
+Shub.select_component.{u_1, u_2} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {f : X → X} {ι : Type u_2} [Countable ι] (hf : Ergodic f μ) (C : ι → Set X)
+  (meas : ∀ (i : ι), MeasurableSet (C i)) (inv : ∀ (i : ι), Set.MapsTo f (C i) (C i))
+  (full : ∀ᵐ (x : X) ∂μ, ∃ i, x ∈ C i) : ∃ i, ∀ᵐ (x : X) ∂μ, x ∈ C i
+Shub.ergodic_pin.{u_1, u_2} {X : Type u_1} [TopologicalSpace X] [SecondCountableTopology X] [MeasurableSpace X]
+  [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ] {f : X → X}
+  {ι : Type u_2} [Countable ι] (hf : Ergodic f μ) (D : X → ℝ) (hc : Continuous D) (hp : ∀ (x : X), 0 ≤ D x)
+  (budget : ∀ (x : X) (n : ℕ), ∑ j ∈ Finset.range n, D (f^[j] x) ≤ 450) (C : ι → Set X)
+  (meas : ∀ (i : ι), MeasurableSet (C i)) (inv : ∀ (i : ι), Set.MapsTo f (C i) (C i))
+  (stall : ∀ (x : X), D x = 0 → ∃ i, x ∈ C i) (r : ι → X → ℝ) (cont : ∀ (i : ι), Continuous (r i))
+  (nonneg : ∀ (i : ι) (x : X), 0 ≤ r i x) (shrinkage : ∀ (i : ι), ∀ x ∈ C i, r i (f x) ≤ r i x / 2) :
+  ∃ i, ∀ᵐ (x : X) ∂μ, x ∈ C i ∧ r i x = 0
+Shub.halfSpace.{u_3} (E : Type u_3) (pos : Bool) : Set (E × ℝ)
+Shub.reflect.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (a : ℝ) : E × ℝ →L[ℝ] E × ℝ
+Shub.reflect_apply.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (a : ℝ) (x : E × ℝ) :
+  (Shub.reflect a) x = (x.1, -a * x.2)
+Shub.reflected.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (a : ℝ) (ha : 0 ≤ a) :
+  Set.MapsTo (⇑(Shub.reflect a)) (Shub.halfSpace E false) (Shub.halfSpace E true)
+Shub.extend.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (v : E × ℝ → V) (x : E × ℝ) : V
+Shub.reflection_C1.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (v : E × ℝ → V) (d : E × ℝ → E × ℝ →L[ℝ] V)
+  (hv : ∀ x ∈ Shub.halfSpace E true, HasFDerivWithinAt v (d x) (Shub.halfSpace E true) x)
+  (hd : ContinuousOn d (Shub.halfSpace E true)) : ContDiff ℝ 1 (Shub.extend v)
+Shub.slack (J c b m : ℕ) (hc : 50 ≤ c) (hb : b ≤ 16) (hm : m + 1 ≤ J * (c + b + 1)) :
+  b + (m + 1) + 10 ≤ (4 * J + 100) * c
+Shub.step.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] (S : V → V) (a : ℝ) (v : V) : V
+Shub.shrink.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {S : V → V}
+  (hs : ∀ (v : V), ‖v‖ ≤ 1 / 4 → S v = v) {q : ℝ} (hq : 0 ≤ q) (hq' : q ≤ 1 / 4) (c : ℕ) (x : V) (hx : ‖x‖ ≤ 1) :
+  ‖(Shub.step S q)^[c] x‖ ≤ q ^ c
+Shub.reserve.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {S : V → V} {L δ : ℝ} (hL : 1 ≤ L)
+  (hd : δ ≤ 1 / 4) (hs : ∀ (v : V), ‖v‖ ≤ 1 / 4 → S v = v) (g : List ℝ) (hg : ∀ a ∈ g, |a| ≤ L) (m : ℕ) (x : V)
+  (hx : L ^ (g.length + m) * ‖x‖ ≤ δ) : L ^ m * ‖List.foldl (fun y a => Shub.step S a y) x g‖ ≤ δ
+Shub.boost.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {S : V → V} {L δ : ℝ} (hL : 1 ≤ L)
+  (hd : δ + 1 / 32 ≤ 1 / 4) (hs : ∀ (v : V), ‖v‖ ≤ 1 / 4 → S v = v) (m : ℕ) (x B : V) (hx : L ^ m * ‖x‖ ≤ δ)
+  (hB : ‖B‖ ≤ 1 / 32) : (Shub.step S L)^[m] (x + L⁻¹ ^ m • B) = L ^ m • x + B
+Shub.old.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] (S : V → V) (L : ℝ) (J c : ℕ) (g : List ℝ)
+  (x : V) : V
+Shub.gain_margin {L : ℝ} (hL : 2 ≤ L) : L⁻¹ ^ 10 + 1 / 32 ≤ 1 / 4
+Shub.old_bound.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {S : V → V} {L : ℝ} (hL : 2 ≤ L)
+  (hs : ∀ (v : V), ‖v‖ ≤ 1 / 4 → S v = v) (J c : ℕ) (g : List ℝ) (m : ℕ) (hc : 50 ≤ c) (hb : g.length ≤ 16)
+  (hg : ∀ a ∈ g, |a| ≤ L) (hm : m + 1 ≤ J * (c + g.length + 1)) (x : V) (hx : ‖x‖ ≤ 1) :
+  L ^ m * ‖Shub.old S L J c g x‖ ≤ L⁻¹ ^ 10
+Shub.two_writes.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {S : V → V} {L : ℝ} (hL : 2 ≤ L)
+  (hs : ∀ (v : V), ‖v‖ ≤ 1 / 4 → S v = v) (m : ℕ) (z B : V) (hz : L ^ (m + 1) * ‖z‖ ≤ L⁻¹ ^ 10) (hB : ‖B‖ ≤ 1 / 32)
+  (b : ℝ) (hb : 0 ≤ b) (hb' : b ≤ 1) :
+  ‖(Shub.step S L)^[m] (Shub.step S L (z + L⁻¹ ^ (m + 1) • b • B) + L⁻¹ ^ m • (1 - b) • B) - B‖ ≤ L⁻¹ ^ 10
+Shub.omegaSet.{u_1} {X : Type u_1} [MetricSpace X] (f : X → X) : Set X
+Shub.fixed_returns.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} {x : X} (hx : f x = x) : x ∈ Shub.omegaSet f
+Shub.reverse_returns.{u_1} {X : Type u_1} [MetricSpace X] (F : X ≃ X) : Shub.omegaSet ⇑F = Shub.omegaSet ⇑F.symm
+Shub.local_scalar.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} {x : X} (hx : x ∈ Shub.omegaSet f) (r : X → ℝ)
+  (hr : ContinuousAt r x) (g : ℝ → ℝ) (hg : Monotone g) (cg : ContinuousAt g (r x)) (U : Set X) (hu : U ∈ nhds x)
+  (rule : ∀ y ∈ U, ∀ (n : ℕ), f^[n] y ∈ U → ∀ i < n, r (f^[i + 1] y) = g (r (f^[i] y))) : g (r x) = r x
+Shub.same_sheet {a b a' b' : ℝ} {j : ℤ} (low : -20 ≤ b - a) (high : b - a ≤ 450) (near : |b' - a'| < 100)
+  (shift : b - a = b' - a' + 600 * ↑j) : j = 0
+Shub.cluster_returns.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} (x : X) {p : X} {φ : ℕ → ℕ} (inc : StrictMono φ)
+  (lim : Filter.Tendsto (fun i => f^[φ i] x) Filter.atTop (nhds p)) : p ∈ Shub.omegaSet f
+Shub.eventually_near.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} [CompactSpace X] (x : X) {U : Set X}
+  (op : IsOpen U) (cover : Shub.omegaSet f ⊆ U) : ∀ᶠ (n : ℕ) in Filter.atTop, f^[n] x ∈ U
+Shub.orbit_converges.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} [CompactSpace X] (hf : Continuous f)
+  (finite : (Shub.omegaSet f).Finite) (fixed : ∀ p ∈ Shub.omegaSet f, f p = p) (x : X) :
+  ∃ p, f p = p ∧ Filter.Tendsto (fun n => f^[n] x) Filter.atTop (nhds p)
+Shub.supported_returns.{u_1} {X : Type u_1} [MetricSpace X] {f : X → X} [CompactSpace X] [MeasurableSpace X]
+  [BorelSpace X] (fixed : ∀ p ∈ Shub.omegaSet f, f p = p) : Shub.fixedMass f
+Shub.squareData.{u_1, u_2} {X : Type u_1} [MetricSpace X] {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)]
+  [(x : X) → NormedSpace ℝ (E x)] (f : X → X) (D : (x : X) → E x →L[ℝ] E (f x)) (L : ℝ) : Prop
+Shub.square_rate.{u_1, u_2} {X : Type u_1} [MetricSpace X] {f : X → X} [CompactSpace X] [MeasurableSpace X]
+  [BorelSpace X] {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)] [(x : X) → NormedSpace ℝ (E x)]
+  {D : (x : X) → E x →L[ℝ] E (f x)} (hf : Continuous f) (pin : Shub.fixedMass f) {L : ℝ} (hl : 257 ≤ L)
+  (data : Shub.squareData f D L) : Filter.Tendsto (Shub.rate f D) Filter.atTop (nhds (Real.log (L ^ 2)))
+Shub.finite_dynamics.{u_1, u_2} {X : Type u_1} [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
+  {E : X → Type u_2} [(x : X) → NormedAddCommGroup (E x)] [(x : X) → NormedSpace ℝ (E x)] [Nonempty X] (F : X ≃ₜ X)
+  (finite : (Shub.omegaSet ⇑F).Finite) (fixed : ∀ p ∈ Shub.omegaSet ⇑F, F p = p) (A : (x : X) → E x →L[ℝ] E (F x))
+  (B : (x : X) → E x →L[ℝ] E (F.symm x)) {H η s : ℝ} (hh : 1 ≤ H) (he : 0 < η) (hs : 1 ≤ s)
+  (da : Shub.squareData (⇑F) A (Shub.star H η ^ s)) (db : Shub.squareData (⇑F.symm) B (Shub.star H η ^ s)) :
+  Dynamics.coverEntropy (⇑F) Set.univ = 0 ∧
+    (∀ (x : X), ∃ p, F p = p ∧ Filter.Tendsto (fun n => (⇑F)^[n] x) Filter.atTop (nhds p)) ∧
+      (∀ (x : X), ∃ p, F p = p ∧ Filter.Tendsto (fun n => (⇑F.symm)^[n] x) Filter.atTop (nhds p)) ∧
+        Filter.Tendsto (Shub.rate (⇑F) A) Filter.atTop (nhds (2 * Real.log (Shub.star H η) * s)) ∧
+          Filter.Tendsto (Shub.rate (⇑F.symm) B) Filter.atTop (nhds (2 * Real.log (Shub.star H η) * s))
+Shub.connection.{u_1} {X : Type u_1} [MetricSpace X] (F : X ≃ₜ X) (u w : X) : Prop
+Shub.clock_limit (g : ℝ → ℝ) (a b t : ℝ) (ht : t ∈ Set.Ioo a b) (cg : Continuous g)
+  (step : ∀ z ∈ Set.Ioo a b, z < g z ∧ g z < b) : Filter.Tendsto (fun n => g^[n] t) Filter.atTop (nhds b)
+Shub.poleArc.{u_1} {X : Type u_1} [MetricSpace X] (F : X ≃ₜ X) (u w : X) : Prop
+Shub.pole_link.{u_1} {X : Type u_1} [MetricSpace X] {F : X ≃ₜ X} {u w : X} (arc : Shub.poleArc F u w) :
+  Shub.connection F u w
+Shub.tailPoint.{u_1} {X : Type u_1} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (z : ℝ × V → X) (r a b : ℝ)
+  (v : V) (n : ℕ) : X
+Shub.tail_limit.{u_1} {X : Type u_1} [MetricSpace X] {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (z : ℝ × V → X)
+  (cz : ContinuousAt z (0, 0)) (r a b : ℝ) (v : V) (ha : 0 ≤ a) (ua : a < 1) (hb : 0 ≤ b) (ub : b < 1) :
+  Filter.Tendsto (Shub.tailPoint z r a b v) Filter.atTop (nhds (z (0, 0)))
+Shub.fold_splitting.{u_1, u_2, u_3} {B : Type u_1} {M : Type u_2} {R : Type u_3} [AddCommGroup B] [AddCommGroup M]
+  [AddCommGroup R] (inc : B →+ M) (fold : M →+ B) (q : M →+ R) (retract : Function.LeftInverse ⇑fold ⇑inc)
+  (exactness : ∀ (x : M), q x = 0 ↔ ∃ b, inc b = x) (onto : Function.Surjective ⇑q) (F : M →+ M) (T : B →+ B)
+  (U : R →+ R) (left : Function.Semiconj ⇑fold ⇑F ⇑T) (right : Function.Semiconj ⇑q ⇑F ⇑U) :
+  ∃ e, (∀ (x : M), e x = (fold x, q x)) ∧ Function.Semiconj (⇑e) (⇑F) (Prod.map ⇑T ⇑U)
+Shub.mesh.{u_1} (Z : Type u_1) [PseudoMetricSpace Z] [CompactSpace Z] (ε : ℝ) (hε : 0 < ε) :
+  ∃ m c, ∀ (x y : Z), c x = c y → dist x y < ε
+Shub.fixed_entropy.{u_1} {X : Type u_1} [MetricSpace X] [CompactSpace X] (f : X → X) (hc : Continuous f)
+  (h : ∃ x, f x = x) : Dynamics.coverEntropy f {x | f x = x} = 0
+Shub.double_support.{u_1} {X : Type u_1} [MetricSpace X] [CompactSpace X] [SecondCountableTopology X]
+  [MeasurableSpace X] [OpensMeasurableSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  (F : X ≃ᵐ X) (hc : Continuous ⇑F) (hf : MeasureTheory.MeasurePreserving (⇑F) μ μ) (P N : Set X)
+  (cover : P ∪ N = Set.univ) (plus : Shub.trapping (⇑F) P) (minus : Shub.trapping (⇑F.symm) N) :
+  (∀ᵐ (x : X) ∂μ, F x = x) ∧ Dynamics.coverEntropy ⇑F {x | F x = x} = 0
+Shub.threshold (t : ℤ → ℝ) (h : Monotone t) (u : ℝ) : Shub.Passage
+Shub.clock_shift (t : ℤ → ℝ) (h : Monotone t) (u : ℝ) (k : ℤ) :
+  Shub.threshold (fun i => t (i + k)) ⋯ u = Shub.shift k (Shub.threshold t h u)
+Shub.scHalf : Type
+Shub.scTotal : Type
+Shub.scHalfMap {R : Type} [CommRing R] (r : Bool) : Matrix Shub.scHalf Shub.scHalf R
+Shub.scTotalMap {R : Type} [CommRing R] (r : Bool) : Matrix Shub.scTotal Shub.scTotal R
+Shub.scLowDegree : Shub.scHalf → ℕ
+Shub.scDegree : Shub.scTotal → ℕ
+Shub.scTwo (i : Shub.Bit) : Shub.scTotal
+Shub.scOnly_two (x : Shub.scTotal) : Shub.scDegree x = 2 ↔ ∃ i, x = Shub.scTwo i
+Shub.scRanks (k : Fin 15) : {i | Shub.scDegree i = ↑k}.card = ![1, 0, 2, 3, 1, 0, 0, 0, 0, 0, 1, 3, 2, 0, 1] k
+Shub.scTotal_rank : Fintype.card Shub.scTotal = 14
+Shub.scDegree_two : (Shub.scTotalMap false).submatrix Shub.scTwo Shub.scTwo = !![2, 1; 1, 1]
+Shub.scGraded (i j : Shub.scTotal) (h : Shub.scDegree i ≠ Shub.scDegree j) : Shub.scTotalMap false i j = 0
+Shub.scDuality (r : Bool) : ((Shub.scHalfMap r).transpose * Shub.scHalfMap !r) = 1
+Shub.scTotal_inverse (r : Bool) : (Shub.scTotalMap r * Shub.scTotalMap !r) = 1
+Shub.scTotal_poly {R : Type} [CommRing R] [Nontrivial R] :
+  (Shub.scTotalMap false).charpoly = (Polynomial.X - 1) ^ 6 * (Polynomial.X ^ 2 - 3 * Polynomial.X + 1) ^ 4
+Shub.scComplexAction : Matrix Shub.scTotal Shub.scTotal ℂ
+Shub.scScalar_extension : Shub.scComplexAction = Shub.scTotalMap false
+Shub.scTotal_spectrum (z : ℂ) : z ∈ spectrum ℂ Shub.scComplexAction ↔ z = 1 ∨ z = ↑Shub.lam ∨ z = 3 - ↑Shub.lam
+Shub.scTotal_radius : spectralRadius ℂ Shub.scComplexAction = ENNReal.ofReal Shub.lam
+Shub.retain : Shub.scHalf → Shub.Half
+Shub.inclusion : Shub.scTotal → Shub.Total
+Shub.deletion (i : Shub.scTotal) :
+  Shub.degree (Shub.inclusion i) = Shub.scDegree i ∧ Shub.scDegree i ≠ 1 ∧ Shub.scDegree i ≠ 13
+Shub.retained_action (r : Bool) : (Shub.total r).submatrix Shub.inclusion Shub.inclusion = Shub.scTotalMap r
+Shub.lefschetz {I : Type} [Fintype I] [DecidableEq I] (d : I → ℕ) (A : Matrix I I ℤ) (n : ℕ) : ℤ
+Shub.diag_power {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] (A : Matrix I I ℤ)
+  (B : Matrix J J ℤ) (n : ℕ) : Matrix.fromBlocks A 0 0 B ^ n = Matrix.fromBlocks (A ^ n) 0 0 (B ^ n)
+Shub.surgery_lefschetz (r : Bool) (n : ℕ) : Shub.lefschetz Shub.scDegree (Shub.scTotalMap r) n = 2
+Shub.double_lefschetz (r : Bool) (n : ℕ) : Shub.lefschetz Shub.degree (Shub.total r) n = 0
+Shub.exterior_iso.{u_1, u_2, u_3, u_4} {E : Type u_1} {M : Type u_2} {Y : Type u_3} {Z : Type u_4} [AddCommGroup E]
+  [AddCommGroup M] [AddCommGroup Y] [AddCommGroup Z] (i : E →+ M) (d : M →+ Y) (j : Y →+ Z) (hi : Function.Injective ⇑i)
+  (exactM : ∀ (x : M), d x = 0 ↔ ∃ e, i e = x) (exactY : ∀ (y : Y), j y = 0 ↔ ∃ x, d x = y)
+  (hj : Function.Injective ⇑j) : ∃ e, ∀ (x : E), e x = i x
+Shub.kill_generator.{u_1} {G : Type u_1} [Group G] (q : Multiplicative ℤ →* G) (sur : Function.Surjective ⇑q)
+  (circle : q (Multiplicative.ofAdd 1) = 1) : Subsingleton G
+Shub.ClockGroup8 : Type
+Shub.meridian8 : Subgroup Shub.ClockGroup8
+Shub.quotient8 : Subsingleton (Shub.ClockGroup8 ⧸ Shub.meridian8)
+Shub.factors8 (k : ℕ) : ℕ
+Shub.cells8 (k : ℕ) : ℕ
+Shub.circleProduct8 (b : ℕ → ℕ) (k : ℕ) : ℕ
+Shub.halfRank8 (k : ℕ) : ℕ
+Shub.exteriorRank8 (k : ℕ) : ℕ
+Shub.fillingRank8 (k : ℕ) : ℕ
+Shub.seamRank8 (k : ℕ) : ℕ
+Shub.seamImage8 (k : ℕ) : ℕ
+Shub.mvRank8 (k : ℕ) : ℕ
+Shub.ranks8 (k : Fin 9) :
+  have b := {i | Shub.grade8 i = ↑k}.card;
+  b = ![1, 0, 2, 2, 0, 2, 2, 0, 1] k ∧
+    b = Shub.cells8 ↑k ∧
+      b = Shub.mvRank8 ↑k ∧
+        Shub.seamImage8 ↑k ≤ Shub.seamRank8 ↑k ∧
+          Shub.seamImage8 ↑k ≤ Shub.exteriorRank8 ↑k + Shub.fillingRank8 ↑k ∧
+            Shub.halfRank8 ↑k + Shub.halfRank8 (8 - ↑k) = b + if ↑k = 1 ∨ ↑k = 7 then 1 else 0
+Shub.totalRank8 : Fintype.card Shub.Basis8 = 10
+Shub.seamMap8 (u : Fin 4 → ℤ) : Fin 12 → ℤ
+Shub.project8 (x : Fin 12 → ℤ) : Fin 9 → ℤ
+Shub.section8 (x : Fin 9 → ℤ) : Fin 12 → ℤ
+Shub.seamKernel8 (u : Fin 4 → ℤ) : Shub.seamMap8 u = 0 ↔ u 0 = 0 ∧ u 1 = 0 ∧ u 2 = 0
+Shub.split8 (x : Fin 12 → ℤ) (y : Fin 9 → ℤ) (u : Fin 4 → ℤ) :
+  Shub.project8 (Shub.section8 y) = y ∧
+    Shub.project8 (Shub.seamMap8 u) = 0 ∧ x = Shub.section8 (Shub.project8 x) + Shub.seamMap8 ![-x 10, x 1, -x 11, 0]
+Shub.seamExact8 (x : Fin 12 → ℤ) : Shub.project8 x = 0 ↔ ∃ u, Shub.seamMap8 u = x
+Shub.Tape : Type
+Shub.Passage : Type
+Shub.shift (k : ℤ) (x : Shub.Passage) : Shub.Passage
+Shub.compact_passage : CompactSpace Shub.Passage
+Shub.shift_homeomorphism (k : ℤ) : ∃ e, ⇑e = Shub.shift k ∧ ⇑e.symm = Shub.shift (-k)
+Shub.shift_iterate (k : ℤ) (n : ℕ) (x : Shub.Passage) (i : ℤ) : ↑((Shub.shift k)^[n] x) i = ↑x (i + ↑n * k)
+Shub.cover_of_code.{u_1, u_2} {Y : Type u_1} {C : Type u_2} [Fintype C] (f : Y → Y) (U : SetRel Y Y) (n : ℕ)
+  (code : Y → C) (small : ∀ (x y : Y), code x = code y → (x, y) ∈ Dynamics.dynEntourage f U n) :
+  Dynamics.coverMincard f Set.univ U n ≤ ↑(Fintype.card C)
+Shub.active (S : Finset ℤ) (x : Shub.Passage) : Finset ℤ
+Shub.same_name (S : Finset ℤ) (x y : Shub.Passage) (e : (Shub.active S x).card = (Shub.active S y).card) (i : ℤ) :
+  i ∈ S → ↑x i = ↑y i
+Shub.linear_entropy.{u_1} {Y : Type u_1} [UniformSpace Y] [Nonempty Y] (f : Y → Y)
+  (h : ∀ U ∈ uniformity Y, ∃ a, ∀ (n : ℕ), Dynamics.coverMincard f Set.univ U n ≤ ↑(n * a + 1)) :
+  Dynamics.coverEntropy f Set.univ = 0
+Shub.window (U : SetRel Shub.Passage Shub.Passage) (h : U ∈ uniformity Shub.Passage) :
+  ∃ S, ∀ (x y : Shub.Passage), (∀ i ∈ S, ↑x i = ↑y i) → (x, y) ∈ U
+Shub.symbolic_zero (k : ℤ) : Dynamics.coverEntropy (Shub.shift k) Set.univ = 0
+Shub.moving_word : ∃ x, Shub.shift 1 x ≠ x
+Shub.StepBounds.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (R : ℝ) (g : E → E) : Prop
+Shub.history.{u_1} {E : Type u_1} (p f : E → E) (n m : ℕ) (x : E) : E × E × E
+Shub.history_smooth.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {p f : E → E} (hp : ContDiff ℝ (↑⊤) p)
+  (hf : ContDiff ℝ (↑⊤) f) (n m : ℕ) : ContDiff ℝ (↑⊤) (Shub.history p f n m)
+Shub.history_jets.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {p f : E → E} {R : ℝ} (hR : 1 < R)
+  (hp : Shub.StepBounds R p) (hf : Shub.StepBounds R f) (r : ℕ) :
+  ∃ D,
+    1 ≤ D ∧
+      ∀ (n m i : ℕ),
+        1 ≤ i → i ≤ r → ∀ (x : E), ‖iteratedFDeriv ℝ i (Shub.history p f n m) x‖ ≤ (D * R ^ (n + m + 1)) ^ i
+Shub.channel.{u_1, u_2} {E : Type u_1} {V : Type u_2} (p f : E → E) (w : ℕ → E × E × E → V) (n m : ℕ) : E → V
+Shub.SampleBounds.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (W : ℝ) (C : ℕ → ℝ) (w : ℕ → E × E × E → V) : Prop
+Shub.channel_jets.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {p f : E → E} {R W : ℝ} {w : ℕ → E × E × E → V} {C : ℕ → ℝ} (hR : 1 < R)
+  (hW : 1 ≤ W) (hp : Shub.StepBounds R p) (hf : Shub.StepBounds R f) (hw : Shub.SampleBounds W C w) (J r : ℕ) :
+  ∃ A, (∀ (k : ℕ), 0 ≤ A k) ∧ Shub.JetBound J r (W * R) A (Shub.channel p f w)
+Shub.all_finite_prediction.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {p f : E → E} {R W L : ℝ} {w : ℕ → E × E × E → V} {C : ℕ → ℝ}
+  [CompleteSpace V] (J : ℕ) (hR : 1 < R) (hW : 1 ≤ W) (hp : Shub.StepBounds R p) (hf : Shub.StepBounds R f)
+  (hw : Shub.SampleBounds W C w) (gain : 2 * (W * R) ^ (J + 1) < L) (r : ℕ) :
+  1 ≤ r → ContDiff ℝ (↑r) (Shub.prediction J (L ^ r) (Shub.channel p f w))
+Shub.window_unique (t : ℕ → ℝ) (z : ℝ) (advance : ∀ (i : ℕ), z - 2 / 5 ≤ t i → z + 3 / 5 ≤ t (i + 1)) {m j : ℕ}
+  (a : |t m - z| ≤ 2 / 5) (b : |t j - z| ≤ 2 / 5) : m = j
+Shub.stripAligned.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] (clock : E → ℝ)
+  (next : E → E) (center : ℝ) (J p m : ℕ) (B : ℕ → ℕ → E → V) (y : E) (b : ℝ) (T : Finset ℕ) (w : ℕ → ℝ)
+  (code : ℕ → ℕ → V) : Prop
+Shub.sharp_code.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] {J p m : ℕ} {L b : ℝ}
+  {B : ℕ → ℕ → E → V} {y : E} {T : Finset ℕ} {w : ℕ → ℝ} {code : ℕ → ℕ → V} {clock : E → ℝ} {next : E → E} {center : ℝ}
+  (h : Shub.stripAligned clock next center J p m B y b T w code) (q : ℕ) (hq : q = p + (m + 1)) :
+  ∑' (i : ℕ), Shub.sharpRow J L B i y = L⁻¹ ^ m • b • Shub.blend T w code q
+Shub.sharp_read.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V] {J p m : ℕ} {b : ℝ}
+  {B : ℕ → ℕ → E → V} {y : E} {T : Finset ℕ} {w : ℕ → ℝ} {code : ℕ → ℕ → V} {clock : E → ℝ} {next : E → E} {center : ℝ}
+  {S : V → V} (hs : ∀ (x : V), ‖x‖ ≤ 1 / 4 → S x = x) {H η s : ℝ} (hh : 1 ≤ H) (he : 0 < η) (ht : 1 ≤ s)
+  (a : List (ℝ × Bool)) (g : List ℝ) (ha : ∀ d ∈ a, |d.1| ≤ (Shub.star H η ^ s)⁻¹ ^ if d.2 = true then 12 else 2)
+  (dip : 26 ≤ (List.filter Prod.snd a).length) (hg : ∀ d ∈ g, |d| ≤ Shub.star H η ^ s) (len : g.length ≤ 16)
+  (pair : a.length + g.length ∈ Shub.strip J (m + 1)) (x K : V) (hx : ‖x‖ ≤ 1) (hK : ‖K‖ ≤ 1 / 32) (h0 : 0 ≤ b)
+  (h1 : b ≤ 1) (mass : ∑ u ∈ T, w u = 1) (q : ℕ) (hq : q = p + (m + 2)) (exactLabel : ∀ u ∈ T, code (q - u) u = K)
+  {z : E} (first : Shub.stripAligned clock next center J p (m + 1) B y b T w code)
+  (second : Shub.stripAligned clock next center J (p + 1) m B z (1 - b) T w code) :
+  have G := Shub.star H η ^ s;
+  have oldData := Shub.step S G (List.foldl (fun u d => Shub.step S d u) (Shub.contract S a x) g);
+  have U := fun t => ∑' (i : ℕ), Shub.sharpRow J G B i t;
+  ‖(Shub.step S G)^[m] (Shub.step S G (oldData + U y) + U z) - K‖ ≤ G⁻¹ ^ 10 ∧ G⁻¹ ^ 10 < η
+Shub.prediction_regular.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace V] {W R η : ℝ} {f g : E → E} {u : ℕ → E × E × E → V}
+  {C : ℕ → ℝ} (hr : 1 < R) (hw : 1 ≤ W) (he : 0 < η) (hp : Shub.StepBounds R f) (hf : Shub.StepBounds R g)
+  (hc : Shub.SampleBounds W C u) (D k : ℕ) (hk : 1 ≤ k) (α : ℝ) (ha : 0 ≤ α) (hb : α < 1) :
+  have G := Shub.star (W * R) η ^ (↑k + α);
+  have U := fun t => ∑' (i : ℕ), Shub.sharpRow D G (Shub.channel f g u) i t;
+  ContDiff ℝ (↑k) U ∧
+    (0 < α → ∃ K, 0 ≤ K ∧ ∀ (x y : E), ‖iteratedFDeriv ℝ k U x - iteratedFDeriv ℝ k U y‖ ≤ K * ‖x - y‖ ^ α)
+Shub.contract.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] (S : V → V) (a : List (ℝ × Bool)) (x : V) :
+  V
+Shub.debit (a : List (ℝ × Bool)) : ℕ
+Shub.dip_bound.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {L : ℝ} {S : V → V} (hL : 2 ≤ L)
+  (hs : ∀ (v : V), ‖v‖ ≤ 1 / 4 → S v = v) (a : List (ℝ × Bool))
+  (ha : ∀ b ∈ a, |b.1| ≤ L⁻¹ ^ if b.2 = true then 12 else 2) (x : V) (hx : ‖x‖ ≤ 1) :
+  ‖Shub.contract S a x‖ ≤ L⁻¹ ^ Shub.debit a * ‖x‖
+Shub.v2_delivery.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] {L : ℝ} {S : V → V} (hL : 2 ≤ L)
+  (hs : ∀ (v : V), ‖v‖ ≤ 1 / 4 → S v = v) (a : List (ℝ × Bool)) (g : List ℝ) (m : ℕ)
+  (ha : ∀ b ∈ a, |b.1| ≤ L⁻¹ ^ if b.2 = true then 12 else 2) (dip : 26 ≤ (List.filter Prod.snd a).length)
+  (hg : ∀ b ∈ g, |b| ≤ L) (len : g.length ≤ 16) (upper : m + 2 ≤ 2 * (a.length + g.length) + 171) (x B : V)
+  (hx : ‖x‖ ≤ 1) (hB : ‖B‖ ≤ 1 / 32) (b : ℝ) (hb : 0 ≤ b) (hb' : b ≤ 1) :
+  have y := Shub.contract S a x;
+  have z := Shub.step S L (List.foldl (fun u v => Shub.step S v u) y g);
+  L ^ (g.length + (m + 2)) * ‖y‖ ≤ L⁻¹ ^ 41 ∧
+    ‖(Shub.step S L)^[m] (Shub.step S L (z + L⁻¹ ^ (m + 1) • b • B) + L⁻¹ ^ m • (1 - b) • B) - B‖ ≤ L⁻¹ ^ 10
+Shub.signed_excursion (t : ℕ → ℝ) (b : ℝ) (start : t 0 < b) (gap : b ≤ t 0 + 200)
+  (unit : ∀ (j : ℕ), t (j + 1) ≤ t j + 1) (g : ℕ → ℝ → ℝ) (evolve : ∀ (j : ℕ), t (j + 1) = g j (t j))
+  (mono : ∀ (j : ℕ), Monotone (g j))
+  (free : ∀ (j : ℕ) (a : ℝ), b - 200 ≤ a → a ≤ b → a ≤ b - 160 ∨ b - 140 ≤ a ∧ a ≤ b - 80 ∨ b - 60 ≤ a → g j a = a + 1)
+  (stop :
+    ∀ (i j : ℕ),
+      i ≤ j → b ≤ t i → t i < b + 1 → b + 200 ≤ t j → t j < b + 201 → ∀ k ≥ j, t k ≤ b + 245 → t (k + 1) ≤ b + 245)
+  (k : ℕ) : -20 ≤ t k - t 0 ∧ t k - t 0 ≤ 445
+Shub.strip (D m : ℕ) : Finset ℕ
+Shub.strip_iff (D n m : ℕ) : n ∈ Shub.strip D m ↔ 1 ≤ n ∧ 2 * n ≤ m + 1 + (D + 200) ∧ m + 1 ≤ 2 * n + 171
+Shub.strip_width (D m : ℕ) : (Shub.strip D m).card ≤ (D + 200 + 171) / 2 + 1
+Shub.sharp_delay (D n m k : ℕ) (hn : 1 ≤ n) (outside : m + 1 ≤ k + 70) (t d : ℕ → ℝ)
+  (entry : 1 ≤ 2 ^ (2 * (n + 40)) * d 0) (dilate : ∀ j < k, d (j + 1) = min 1 (2 * d j)) (start : 120 ≤ t 0)
+  (stop : t k ≤ 141) (mono : ∀ j < k, t j ≤ t (j + 1)) (free : ∀ j < k, 1 ≤ d j → t (j + 1) = t j + 1)
+  (slow : 100 < n → ∃ s ≤ m + 1, ∃ u, 2 ^ (2 * n) * u 0 ≤ 2 ^ (D + 110) ∧ 1 / 2 < u s ∧ ∀ j < s, u (j + 1) ≤ 2 * u j) :
+  n ∈ Shub.strip D m
+Shub.star (H η : ℝ) : ℝ
+Shub.star_gain {H η s : ℝ} (hh : 1 ≤ H) (he : 0 < η) (hs : 1 ≤ s) :
+  257 < Shub.star H η ^ s ∧
+    (Shub.star H η ^ s)⁻¹ ^ 10 < η ∧
+      H ^ (3 * s / 2) / Shub.star H η ^ s < (1 / 2) ^ s ∧
+        Real.log ((Shub.star H η ^ s) ^ 2) = 2 * Real.log (Shub.star H η) * s
+Shub.sample_smul.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {a : ℕ → E × E × E → ℝ} {w : ℕ → E × E × E → V} {W : ℝ} {A B : ℕ → ℝ}
+  (hW : 1 ≤ W) (ha : Shub.SampleBounds W A a) (hw : Shub.SampleBounds W B w) :
+  Shub.SampleBounds W (fun k => 2 ^ k * A k * B k) fun N y => a N y • w N y
+Shub.windowed_prediction.{u_1, u_2} {E : Type u_1} {V : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] {a b c : ℕ → E × E × E → ℝ} {w : ℕ → E × E × E → V} {W R L : ℝ}
+  {A B C D : ℕ → ℝ} [CompleteSpace V] {p f : E → E} (J : ℕ) (hR : 1 < R) (hW : 1 ≤ W) (hp : Shub.StepBounds R p)
+  (hf : Shub.StepBounds R f) (ha : Shub.SampleBounds W A a) (hb : Shub.SampleBounds W B b)
+  (hc : Shub.SampleBounds W C c) (hw : Shub.SampleBounds W D w) (gain : 2 * (W * R) ^ (J + 1) < L) (r : ℕ) :
+  1 ≤ r → ContDiff ℝ (↑r) (Shub.prediction J (L ^ r) (Shub.channel p f fun N y => a N y • b N y • c N y • w N y))
