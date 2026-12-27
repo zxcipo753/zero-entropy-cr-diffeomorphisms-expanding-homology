@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite this manuscript and its accompanying verification program as follows."
+title: "Zero-entropy C^r diffeomorphisms with expanding integral homology at every finite order"
+type: software
+authors:
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+date-released: "2026-12-27"
+repository-code: "https://github.com/zxcipo753/zero-entropy-cr-diffeomorphisms-expanding-homology"
+preferred-citation:
+  type: unpublished
+  title: "Zero-entropy C^r diffeomorphisms with expanding integral homology at every finite order"
+  authors:
+    - family-names: "Peng"
+      given-names: "Qian"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  month: 12
