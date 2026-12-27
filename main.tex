@@ -16,7 +16,7 @@
 \widowpenalty=9000
 \allowdisplaybreaks[1]
 \title{Zero-entropy $C^r$ diffeomorphisms with expanding\\integral homology at every finite order}
-\author{Qian Peng\thanks{Corresponding author: qianpeng@student.unimelb.edu.au.} \and Peiwei Wu}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 27, 2026}
 
 \begin{document}
@@ -24,15 +24,19 @@
 \vspace{-1.2em}
 
 \begin{abstract}
-For every positive integer $r$ we construct a $C^r$ diffeomorphism of a
-fixed simply connected closed $14$-manifold whose nonwandering set consists of finitely
-many hyperbolic fixed points and whose action on second integral homology
-is a hyperbolic automorphism of $\mathbb Z^2$. These zero-entropy
-examples disprove Shub's inequality for Axiom~A diffeomorphisms
-with cycles. In one isotopy class the minimum entropy is zero
-at every finite order and $\log((3+\sqrt5)/2)$ at infinite order.
-The logarithmic derivative growth rates in both directions are linear
-in $r$. Yomdin's volume estimate gives a lower bound of the same order.
+On the simply connected eight-manifold
+$\#_2(S^2\times S^6)\,\#\,\#_2(S^3\times S^5)$ we construct, for each
+positive integer $r$, a zero-entropy $C^r$ diffeomorphism in a single
+isotopy class. The action on second integral homology has spectral
+radius $(3+\sqrt5)/2$. The nonwandering set consists of exactly
+$36$ hyperbolic fixed points, and four saddles form a heteroclinic cycle.
+This answers both parts (b) and (c) of Bowen's Problem~12 negatively
+in dimension eight. A single three-dimensional register controls
+two successive motions on a suspended page of the figure-eight open book.
+In a second construction, on a simply connected $14$-manifold,
+we also determine the minimum entropy in the smooth isotopy class.
+In both constructions the logarithmic derivative growth rates in
+the two time directions are linear in $r$.
 \end{abstract}
 
 \section{Entropy in a fixed isotopy class}\label{sec:1}
@@ -58,6 +62,38 @@ The limit exists by subadditivity and is independent of the smooth metric.
 All logarithms are natural. By a $C^r$ diffeomorphism we mean a map with $C^r$
 regularity in both directions.
 
+\begin{theorem}[Simply connected eight-manifold]\label{thm:eight}
+Let
+\[
+ M_8=\#_2(S^2\times S^6)\ \#\ \#_2(S^3\times S^5)
+\]
+with the standard smooth connected sums. There are an orientation-preserving
+smooth diffeomorphism of $M_8$, an integral basis of $H_2(M_8;\mathbb Z)$
+and a constant $c_8>0$ such that for every integer $r\ge1$ the
+$C^r$ isotopy class of that diffeomorphism contains a $C^r$ diffeomorphism $F_r$ satisfying
+\[
+ (F_r)_{*,2}=A,\quad \rho((F_r)_*)=\lambda,\quad
+ \htop(F_r)=0,\quad R(F_r)=R(F_r^{-1})=c_8r.
+\]
+The set $\Omega(F_r)=\operatorname{Fix}(F_r)$ consists of exactly
+$36$ hyperbolic points. Four distinct saddles lie on a heteroclinic cycle.
+\end{theorem}
+
+The representative may depend on $r$. Taking the next integer order
+also gives membership in any prescribed finite H\"older class of order
+greater than one. The least dimension of a simply connected closed example
+with expanding homology and finite hyperbolic nonwandering set lies between
+$5$ and $8$ (Section~\ref{eight:11}). Dimensions $5$, $6$ and $7$ remain
+open in this class.
+
+\subsection{Two constructions and their entropy bounds}
+
+We first develop a construction in dimension $14$. It separates the two
+successive motions by assigning each its own register. For a smooth map in this
+class the entropy calculation reduces to one on a torus. This gives the following
+additional conclusion about the change in minimum entropy at infinite
+smoothness.
+
 \begin{theorem}\label{thm:main}
 There exist a closed connected oriented smooth $14$-manifold $M$, an
 orientation-preserving smooth diffeomorphism $F_{\rm ref}$ of $M$, a basis
@@ -76,7 +112,7 @@ There is a heteroclinic cycle of six saddles.
 \end{theorem}
 
 \begin{corollary}\label{cor:min}
-The minimum entropy in this isotopy class is zero at each finite
+The minimum entropy in the class of Theorem~\ref{thm:main} is zero at each finite
 order $r\ge1$ and $\log\lambda$ in the smooth class. Every
 zero-entropy $C^r$ diffeomorphism $g$ in the class, $r\ge1$ integral, satisfies
 \[
@@ -84,23 +120,24 @@ zero-entropy $C^r$ diffeomorphism $g$ in the class, $r\ge1$ integral, satisfies
 \]
 \end{corollary}
 
-Yomdin's theorem \cite{Yomdin} gives Shub's bound at infinite
-smoothness. The linear growth in Theorem~\ref{thm:main} has optimal order by Corollary~\ref{cor:min}. We do not claim
-optimality of $c$ or of the dimension. Section~\ref{sec:11.3} treats
-exact regularity and nonintegral orders. The smooth minimizer is
-constructed in Section~\ref{sec:11.2}. We first work on a double
-with fundamental group $\mathbb Z$. Theorem~\ref{thm:sc} in
-Section~\ref{sec:surgery} removes this generator without increasing
-the dimension.
+Theorem~\ref{thm:sc} gives both of these statements on a simply
+connected $14$-manifold by surgery on the double of
+Theorem~\ref{thm:main}. The lower bound on derivative growth applies
+to Theorem~\ref{thm:eight} as well, by the same area argument.
+Yomdin's theorem \cite{Yomdin} bounds the smooth entropy below by
+$\log\lambda$ in both dimensions. We prove attainment of this smooth
+bound in dimension $14$ only. Section~\ref{sec:11.3} treats exact
+regularity for that construction.
 
 \subsection{The role of cycles}
 
 Problem~12(b),(c) in Bowen's notebook \cite{Bowen} asks for Shub's
 inequality in two cases, a finite hyperbolic nonwandering set and
-Axiom~A with cycles. Theorem~\ref{thm:main} gives counterexamples in
+Axiom~A with cycles. Theorems~\ref{thm:eight} and~\ref{thm:main} give counterexamples in
 both cases. Recall that a point is nonwandering if every neighborhood
 meets some positive iterate of itself. Here the connecting orbits
-between saddles of unstable dimensions $1$ and $13$ are wandering,
+between saddles of unstable dimensions $1$ and $7$ in dimension $8$
+(and $1$ and $13$ in dimension $14$) are wandering,
 although they are chain recurrent. This distinction is essential.
 The inequality holds for Axiom~A diffeomorphisms without cycles
 and also for diffeomorphisms with finite chain recurrent set
@@ -147,7 +184,26 @@ powers whose entropy approaches the homological bound along a subsequence,
 with bounded additive error for all positive powers. Here we keep one isotopy
 class and vary differentiability.
 
-\subsection{What a completed passage must do}
+\subsection{How the dimension drops from fourteen to eight}
+
+There are two savings of three dimensions each. A thickened punctured
+torus in $S^3$ has two independent loops and the required return map.
+Suspending it gives a four-dimensional position in place of the
+seven-dimensional one. The second saving concerns the order in which
+information is used. A first motion can take the position to the equator,
+where its angular label changes before the second motion. One vector
+suffices if we transport it by this very change of label. Since the change
+is nonlinear, we must put all predictions in the same coordinates
+\emph{before} averaging.
+
+Sections~\ref{sec:2}--\ref{sec:surgery} give the two-register proof.
+Sections~\ref{eight:2}--\ref{eight:10} give the one-register proof,
+including the shorter clock, the two polar modifications and the smooth
+identification of $M_8$. Section~\ref{eight:11} and
+Appendix~\ref{eight:app} examine which dimensions are forced by the
+respective control and observation mechanisms.
+
+\subsection{What a completed passage must do in dimension fourteen}
 
 The position lies in a domain $W\subset S^7$. Two vectors in closed
 three-balls, called registers, prescribe motions of this position along
@@ -1581,7 +1637,6 @@ by $N'$ is supported on the two fixed points. Otherwise it gives $N'$
 measure zero, and on the full-measure set of orbits avoiding $N'$
 the system agrees with $f_{\min}$.
 
-\newpage
 \subsection{Topology and the entropy lower bound}
 
 The two contractible sets used for \eqref{eq:3} have connected
@@ -1631,20 +1686,1244 @@ completing the proof. The same construction works at the nonintegral
 orders in Section~\ref{sec:11.3}. The ball for the exact-order
 conjugacy can be chosen away from $N'$ and its preimage.
 
+\section{A four-dimensional position from an open book}\label{eight:2}
+
+We now prove Theorem~\ref{thm:eight}. The clock, position and register
+have dimensions $1$, $4$ and $3$, respectively. We give the details
+independently of the two-register estimates. From here on the symbols
+$U,W,X$ and the parameters of the dynamics refer to this construction.
+We write $S^1_a=\mathbb R/a\mathbb Z$ and use $D^k$ for a closed unit
+ball. In this construction $R=R_1$ denotes a register map, while $R(F_r)$ still denotes derivative growth.
+
+We use the classical open book of the figure-eight knot in $S^3$, with page a
+once-punctured torus and homological return $A$. See \cite{McM}. Equivalently use the
+open book obtained from the disk by a positive Hopf plumbing and a negative one along
+a spanning arc of the annulus. The open book stabilization theorem preserves the
+ambient $S^3$. The page has one boundary circle and the twist curves intersect once.
+With a choice of basis and return convention their opposite twists act by
+\[
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}
+ \begin{pmatrix}1&0\\1&1\end{pmatrix}=A.
+\]
+A cyclic reordering gives a conjugate product. We use only this elementary instance of the open book theorem.
+
+Use a smooth return equal to the identity near the page boundary. In the mapping
+torus run the unit suspension field, cutting it off to zero in the identity collar
+before extending it by zero over the binding neighborhood. Delete a thin outer collar
+of the page, leaving a subpage with boundary still in the identity region and with
+full suspension speed on a neighborhood of the subpage throughout the turn. Thicken
+it by a short closed time interval about time zero, rounding its corners in the
+identity region. Call this smooth three-dimensional domain $U$. For $P=A,A^{-1}$ let
+$K_{P,s}$ be the time $s,-s$ ambient maps respectively, and $K_P=K_{P,1}$. The
+terminal maps preserve $U$, act by $P$ on $H_1(U)=\mathbb Z^2$ and are inverse to one
+another. The other reduced homology groups vanish.
+
+There is a two-sided collar of $\partial U$ with $K_P$ acting as a product in the
+normal coordinate. On the two time faces choose opposite signs of the invariant time field so that both normals point inward.
+Interpolate to inward transverse fields on the rounded part wholly within the
+identity region, and take their flow collar. Choose a smooth function
+$\xi:S^3\to[0,4]$, increasing outwards from 0 to 4 in the collar, with nonzero
+derivative at intermediate levels, equal to 1 on $\partial U$ and constant on either
+remaining side. Thus $U=\{\xi\le1\}$ and $\xi K_P=\xi$. Take an inward collar field
+$Z$, depending only on collar depth, supported inside the collar, with
+\[
+ Z\xi\le0,\qquad Z\xi<0\text{ on }1/4\le\xi\le1,\qquad
+ \exp(Z)U\subset\{\xi\le1/4\}.
+\]
+A constant speed increase achieves the last condition by compactness of the indicated
+band. The field commutes with both terminal maps. Write
+\[
+ B_s=\exp(sZ)K_{P,s},\qquad B=B_1,\qquad R_s=\kappa B_s\kappa^{-1},\quad R=R_1.
+\]
+The sign $P$ is understood in these formulas. Take $\kappa$ to be stereographic
+projection from a point $o$ in the unused binding neighborhood followed by a small
+dilation and a translation. The entire isotopies have common compact support away
+from $o$. Fix also one $u_{\rm out}\ne o$ with $\xi(u_{\rm out})=4$. Arrange that the
+support in coordinates, $\kappa(U)$ and $\kappa(u_{\rm out})$ all lie in the annulus
+$1/128<|v|<1/64$. This is possible by placing the scaled compact set in a small ball
+centered at norm $3/256$. In particular $R_s^{\pm1}$ preserve this ball and
+\begin{equation}\label{e8:1}
+                         R\kappa(u)=\kappa(Bu).
+\end{equation}
+
+Use the step function $\sigma$ of Section~\ref{sec:1}. In $S^4$ write
+\[
+ \begin{gathered}
+ x(h,u)=(\cos(\pi h/4),\sin(\pi h/4)u),\qquad 0\le h\le4,\quad u\in S^3,\\
+ \varrho=\min(h,4-h),\qquad p=\sigma(2\varrho-1)\xi(u),\qquad W=\{p\le1\}.
+ \end{gathered}
+\]
+The poles $p_-,p_+$ have heights 0 and 4. The function $p$ is smooth by constancy of the
+cutoff near the poles and equator. At level 1 use the height derivative in the open
+shoulder and the collar derivative where $\varrho\ge1$. Thus $W$ is a smooth compact
+four-manifold with boundary. Its open sets $h<9/4$ and $h>7/4$ contract to the
+respective poles along meridians, and their intersection retracts to $U$. Van Kampen
+and Mayer--Vietoris give
+\begin{equation}\label{e8:2}
+ \pi_1(W)=1,\qquad \widetilde H_i(W;\mathbb Z)=
+ \begin{cases}\mathbb Z^2&i=2,\\0&i\ne2.\end{cases}
+\end{equation}
+The degree-two identification with $H_1(U)$ is natural for maps preserving this cover.
+
+\section{Ordinary steps and controlled motion}\label{eight:3}
+
+On $0\le h\le2$ use $b_h=-(\log4)h\sigma(4-2h)$ and extend by $b_h(h)=-b_h(4-h)$ for
+$h\ge2$. Its time-one map $\phi$ fixes the equator, moves every other nonpolar height
+toward its nearer pole, quarters $\varrho$ up to $3/2$, and always retains at least
+$\varrho/4$. Choose $0<\eta<1/16$ below. Set
+\[
+\begin{aligned}
+ H_P(h,u)&=(h,K_{P,\sigma(2\varrho/\eta-1)}u),\\
+ V&=b_h\partial_h+\sigma(8\varrho/\eta-1)Z,\\
+ V_c&=\sigma(8\varrho-1)(b_h\partial_h+Z).
+\end{aligned}
+\]
+The height field is linear in polar normal coordinates near each pole and smooth at
+the equator by flatness. The angular interpolations are off the poles. $H_P$
+preserves $p$, acts on \eqref{e8:2} by $P$, and $H_{A^{-1}}=H_A^{-1}$. It commutes
+with $V_c$ since on the support of $V_c$ its angular map is constant in height and
+commutes with $Z$.
+
+Along either field or any convex interpolation, $p$ is nonincreasing and decreases strictly on $p=1$. Their time-one maps send $W$ to $p\le1/4$. For $\varrho\le1$ they reach
+$\varrho\le1/2$ within half a time unit if needed. For $\varrho\ge1$ the angle starts
+in $U$ and the whole trajectory has radius at least $1/4$, so the full $Z$ acts.
+
+Let $Q_s$ be time $s\in[0,1]$ of $(\log8)\varrho\partial_\varrho$ at each pole, cut
+from full to zero across $[\eta/8,\eta/4]$. Define
+\[
+ f_s=\exp(V)H_P Q_s,\qquad \delta=\eta/128,\qquad
+ d=\min(1,\varrho/\delta).
+\]
+These ambient sphere diffeomorphisms send $W$ into $p\le1/4$, preserve the two sides and satisfy
+\begin{equation}\label{e8:3}
+ \varrho/4\le\varrho(f_s x)\le2\varrho,\quad
+ d/4\le d(f_sx)\le2d,\qquad d(f_1x)=\min(1,2d).
+\end{equation}
+Indeed the outward motion has factor at most eight and cannot cross its stationary
+cutoff. For $\varrho\le\delta$ the germ is exactly $8^s/4$ times the identity. For
+larger radii use monotonicity on each side. The two caps $\varrho\le\eta$ are forward
+invariant, and if the starting radius is at least $\eta$, then the angle advances by
+exactly $B$ since the final flow stays at radius at least $\eta/4$.
+
+A read of strength $a\in[0,1]$ with parameter $v\in\mathbb R^3$ is the time-$a$ map $D(a,v)$ of the field
+\[
+ \pi\psi(p(x))\nu(h)(-\langle u_v,x'\rangle,x_0u_v),
+ \qquad x=(x_0,x'),\qquad u_v=\kappa^{-1}v .
+\]
+Here $\psi,\nu$ decrease from 1 to 0 on $[1/4,1/2]$ and $[7/2,15/4]$, respectively.
+This smooth tangent field vanishes near $\partial W$. On the meridian of $u_v$ with
+$\xi(u_v)\le1/4$ it gives $\dot h=4\nu(h)$. A full read reaches at least $7/2$ from
+any starting height on this meridian, and weaker reads do not decrease the ideal height.
+
+For clarity we bound all errors in ambient chord distance. We have $|h-k|\le2|x-y|$
+for points at heights $h,k$. Start ordinary steps at radius at least 1 and angle
+$u\in U$. After $j\ge1$ steps the position differs by at most $2\eta$ from the point
+at its actual height on the ideal meridian $B^ju$. Until entering a cap the label is
+exact, and thereafter the cap diameter is at most $2\eta$. Every ideal label after
+the first step has $\xi\le1/4$.
+
+There is a common $C\ge2$, independent of $\eta$, such that a read with code error at
+most $\eta$ carries position error $E$ to at most $C(E+\eta)$, by smooth dependence
+on the unit ball. The same estimate holds for $f_0$ compared with the ideal step
+$(h,u)\mapsto(\phi(h),Bu)$. Indeed, at actual height $k$ we first compare angles at
+$\phi(k)$. In a cap the cost is at most $2\eta$. Outside it use the fixed Lipschitz
+constant of $B$ and
+\[
+ \sin(\pi\phi(k)/4)\le\sin(\pi k/4),\qquad
+ \sin(\pi k/4)|u_{\rm actual}-u|\le E+(\pi/4)|k-h|.
+\]
+The remaining height change costs at most $(\pi/4)\|\phi'\|_\infty|k-h|$. This avoids
+a derivative bound on a narrowing cap.
+
+Fix $\eta=1/(128C^4)$. For one read or two consecutive reads separated by $f_0$,
+advance the ideal label by $B$ at that step. If one strength is 1, the final ideal
+height is at least $7/2$, even when the first read was weak and its progress was
+partially lost. Starting at error $2\eta$, at most three operations give error at
+most $(C^4+C^3+C^2+C)\eta\le2C^4\eta$. Thus \emph{the actual height immediately after
+the final read exceeds $3$} provided the code error at each read is at most $\eta$.
+
+\section{Two stops and a comparison of delays}\label{eight:4}
+
+The clock is $\mathbb R/400\mathbb Z$. Instructions repeat with period 200. Use the
+lift for histories and comparisons. With $t_1=50,t_2=130$, put
+\[
+ b_i(t)=\exp(1/3-u^2/(1-u^2)),\quad u=(t-t_i)/10,\quad |u|<1,
+\]
+zero outside, then periodize. The maximum is $e^{1/3}<3/2$ and
+\[
+ |b_i'|\le (4/5)e^{-2/3}<1/2
+\]
+by maximizing $v^2e^{-v}$ for $v=(1-u^2)^{-1}\ge1$. The roots of $b_i=1$ are
+$t_i\pm5$ with derivatives $\mp8/45$. Put
+\[
+ e_1=\sigma(4(\varrho-1)),\quad e_2=\sigma(2\varrho/\delta-1),
+ \quad s(t)=\sigma(t-117)\sigma(143-t)
+\]
+with $s$ periodized. The unforced map $G$ on $\mathbb R\times S^4$ is
+\begin{equation}\label{e8:4}
+ t'=t+1-b_1(t)(1-e_1(x))-b_2(t)(1-e_2(x)),\qquad
+ x'=f_{s(t')}(x).
+\end{equation}
+It is a smooth diffeomorphism commuting with translation by 200. Recover the old
+position using the output clock, then invert the scalar map at fixed old position,
+whose derivative is between $1/2$ and $3/2$.
+
+The increment lies in $(-1/2,1]$. It is exactly one off the waits $[40,60]$ and
+$[120,140]$ and their translates. At every endpoint $a$ the scalar map gives $a+1$,
+so no endpoint can be crossed backwards. Unit-speed stretches between the waits are
+visited at most once per lift, also in reverse order for backward histories. This
+remains true with arbitrary position changes just before \eqref{e8:4} in the read
+region $(165,169)$.
+
+Call a segment from a sample in $[0,1)$ to the first sample at or above 200 a
+complete passage, allowing translation by multiples of 200. Take any observation,
+preparation and read indices $i,p_0,q$ with times in $(8,12),(83,87),(165,169)$,
+respectively. Put $n=p_0-i,\ m=q-p_0$. Choose $D_0\ge10$ integral with
+$2^{D_0}\ge4/\delta$, and $B_0=D_0+200$. Then
+\begin{equation}\label{e8:5}
+ \varrho(x_i)>5/4,\qquad 2n-B_0\le m\le2n+171.
+\end{equation}
+
+Indeed an early radius at most $5/4$ is quartered at the next step and remains below
+1 through the first wait. The scalar map with $e_1=0$ cannot cross its fixed point 45
+from below. Starting instead with the required early radius gives $d=1$. The first
+clock at least 120 occurs within 40 steps of preparation, with $d\ge4^{-(n+40)}$ by
+\eqref{e8:3}. The scalar map sends $[120,140]$ into $[121,141]$, so the position uses
+$f_1$. Within $2(n+40)$ steps this wait is left or $d=1$ persists and gives unit
+speed. Allowing another 21 steps to exit and 30 to reach the read gives the upper
+bound.
+
+For $n>100$ a first loss of unit speed occurs within 55 steps of observation in the
+first wait. It requires $\varrho<5/4$, followed by quartering up to preparation. Thus
+$d\le 2^{D_0-2n+110}$ at preparation. Crossing 130 from below requires $e_2>0$ at the
+source, since the scalar update with zero test sends even 130 below itself. Hence
+$1/2<2^{m+D_0-2n+110}$ by \eqref{e8:3}. This proves the lower bound, automatic for
+$n\le100$.
+
+Both delays can be arbitrarily long. For example take $t=\epsilon\in(0,1/2)$ and southern height
+$\phi^{-55}(1)$ at a label in $U$. The first 55 starting heights exceed $3/2$. At
+$55+\epsilon$ the height is 1. The scalar map with zero first test exits to the
+right, with escape time tending to infinity as $\epsilon\downarrow0$ by continuity at
+55. The position is still a nonpole at the second wait and \eqref{e8:3} gives passage
+there. Both delays diverge.
+
+\section{A single vector for both reads}\label{eight:5}
+
+The vector stored at preparation must give the correct meridian at
+either read. We arrange a change of coordinates $C(t)$ so that, after
+pullback by $C(t)$, the two targets coincide. A separate scalar
+normalization makes their discounts coincide as well.
+
+Set
+\[
+ w(a)=\sigma(2(a+3/4))-\sigma(2(a-1/4)),\qquad
+ \alpha(t)=w(t-10),\quad\beta(t)=w(t-85),\quad\gamma(t)=w(t-167).
+\]
+The integer translates of $w$ sum to one by telescoping. Its positivity interval is
+$(-3/4,3/4)$. Each window therefore has one or two consecutive positive samples in a
+complete passage and total weight one. We use the single displayed windows on the
+line inside the histories below, periodizing the resulting instruction only
+afterwards.
+
+On the line set
+\[
+ C(t)=R_{\sigma(2(t-166.75))},\qquad T(t)=C(t+1)C(t)^{-1}.
+\]
+Periodize $T$, which is the identity off $[165.75,167.25]$ before periodization. If
+two reads are positive, the earlier one has $166.25<t<166.75$, hence $C(t)=I,\ C(t+1)=R$. At a single read $C(t)$ may be intermediate.
+
+Let $\mu(t)=\int_{-\infty}^t\sigma(z-160)\,dz$, so $0\le\mu(t)<8$ on the read window.
+Use gain $a(t)=L^{\ell(t)}$ for $L>2$ with smooth periodic exponent
+\[
+ \ell(t)=-8\text{ on }[0,73],\qquad
+ \ell(t)=1-\mu(t+1)+\mu(t)\text{ on }[75,175].
+\]
+Interpolate on the gap and back to $-8$ by 199, remaining constant to 200. Thus $a\le
+L$, and $a=1$ when $T\ne I$. For each positive preparation and read,
+\begin{equation}\label{e8:6}
+ \prod_{j=p_0+1}^{q-1}a(t_j)=L^{m-1-\mu(t_q)}.
+\end{equation}
+The differences of $\mu$ vanish before the final unit-speed stretch, where they telescope.
+
+Choose a smooth $c_0:S^4\to\{|v|<1/64\}$ equal to $\kappa(u)$ at $\varrho\ge1,\ u\in
+U$, using a cutoff supported on $\varrho>1/2,\ |\kappa(u)|<1/64$ and extending by
+zero. For $(t,x)$ write $(S_n,Z_n)=G^{-n}(t,x)$, $(T_m,Y_m)=G^m(t,x)$ in a single
+lift. Use the notation $\mathcal I=\{(n,m)\in\mathbb N_{>0}^2:2n-B_0\le
+m\le2n+171\}$. On $[0,200]$ define
+\begin{equation}\label{e8:7}
+ U_L(t,x)=\beta(t)\sum_{(n,m)\in\mathcal I}
+  \alpha(S_n)\gamma(T_m)L^{1-m+\mu(T_m)}
+  C(T_m)^{-1}\big(R^{n+m}c_0(Z_n)\big),
+\end{equation}
+then repeat every 200. A nonzero term has $m\ge81$ by the distances of the positive
+windows. Each history meets each chosen window with total weight at most one even
+when the passage is incomplete. Thus $|U_L|\le1/64$.
+
+\subsection{Regularity even when a read never occurs}
+
+There is $H>2$, independent of $r,L,n,m$, such that the norm through integer order
+$r$ of each summand including the outside factor is bounded by
+\begin{equation}\label{e8:8}
+                   C_{r,L} L^{9-m}H^{r(n+m+1)} .
+\end{equation}
+Here are details ensuring one exponential base works at all orders. Use covariant
+derivatives on the product cylinder with its product connection, and Euclidean
+derivatives on the register. All positive order step derivatives of $G,G^{-1}$ are
+bounded by periodicity, and those of $R$ are bounded on the invariant small ball. For
+any of these maps $J$, take a common $D>2$ larger than the first derivative bounds.
+Then $\|\nabla^{j-1}dJ^k\|\le C_jD^{jk}$ for $j\ge1$. In the chain rule for $J\circ
+J^k$ the order-$j$ derivative of $J^k$ is multiplied only by $dJ$. All other products
+have lower orders adding to $j$, so induction bounds their sum by $C'_jD^{jk}$.
+Summing the resulting geometric recurrence proves the estimate. This tensor chain
+rule follows by repeated covariant product differentiation, without commuting
+derivatives.
+
+Consequently the derivatives of order $j$ of $R^{n+m}c_0(Z_n)$ cost at most
+$C_jD^{j(2n+m)}$. For the future factor use the smooth bounded function
+\[
+             (\tau,v)\longmapsto
+             \gamma(\tau)L^{\mu(\tau)-8}C(\tau)^{-1}v
+\]
+where inverse denotes evaluation of the inverse diffeomorphism. All derivatives on
+the line times the small ball are bounded with constants depending on $r,L$ only. The
+positive order derivatives of $T_m$ cost at most $C_jD^{jm}$. The same product rule
+for the outer functions and $\alpha(S_n)$ proves \eqref{e8:8}, for example with
+$H=D^2$. No bound on the absolute value of a lifted clock is needed.
+
+At fixed $m$, $n\le(m+B_0)/2$ and $n+m+1\le3m/2+B_0/2+1$. Take $L=L_*^r$ with
+$L_*>2H^{3/2}$, with further lower bounds in Section~\ref{eight:6} and
+Appendix~\ref{eight:app}. The sum of the bounds beyond $m=M_0$ is at most
+\[
+ C'_{r,L}\sum_{m>M_0}(m+B_0)2^{-m}
+       = C'_{r,L}(M_0+B_0+2)2^{-M_0}.
+\]
+Uniform convergence through order $r$ proves $C^r$ regularity on the entire cylinder.
+The factor $\beta$ makes the periodic join smooth. In particular one has not
+differentiated a hitting time.
+
+\section{Invertible evolution and delivery}\label{eight:6}
+
+Define $s_0(0)=0$ and prescribe a positive smooth derivative equal to 1 through
+$1/4$, decreasing to $1/(16L)$ by $5/16$, holding this value to $L$, then returning
+to 1 by $L+1$. Thus $s_0(L)\le5/16+1/16<1/2$, and $s_0$ is an increasing
+diffeomorphism of the half-line. For a unit vector $e$, let $\Gamma_b$ be time $b$ of
+$\dot w=e-\langle e,w\rangle w$ on $S^2$. Put
+\[
+ S(uw)=s_0(u)\Gamma_{\sigma(4u-1)}w,\quad u>0,\quad S(0)=0.
+\]
+This diffeomorphism is the identity through radius $1/4$, and is inverted by
+recovering the radius before reversing the flow. On the unit ball the map $v\mapsto
+S(Lv)$ has precisely the fixed vectors $0,\pm r_L e$. Indeed $s_0(Lr)>r$ for
+$0<r\le1/4$ by the linear germ and strict increase, and on $[1/4,1]$ the radial
+derivative is $1/16$, giving a unique positive fixed radius in $(1/4,1/2)$. There the
+angular time is one and the height $\langle e,w\rangle$ increases strictly except at
+the two extrema.
+
+On $S^1_{400}\times S^4\times\mathbb R^3$ perform the following operations, with the
+actual read weight repeated every 200.
+\begin{equation}\label{e8:9}
+ \widetilde x=D(\sigma(2\gamma(t)),v)x,\qquad
+ v'=T(t)\big(S(a(t)v)\big)+U_L(t,\widetilde x),\qquad
+ (t',x')=G(t,\widetilde x).
+\end{equation}
+Denote this ambient map by $E_P$. Invert $G$, subtract the recovered translation,
+undo $T,S,a$, then undo the read using the recovered register. Thus both directions
+are $C^r$ without any smallness assumption on mixed derivatives. For
+\[
+ \mathcal X=S^1_{400}\times W\times D^3,\qquad
+ \mathcal K=\{p\le1/4,\ |v|\le33/64\}
+\]
+we have $E_P(\mathcal X)\subset\mathcal K$. Indeed reads preserve $W$, and $T$ only
+moves points within the small ball.
+
+\subsection{Agreement of the predictions}
+
+Fix a complete passage in $\mathcal X$. Let $i_0,p_1$ be the first positive
+observation and preparation, and $u_*$ the angle at $i_0$. For each positive read $q$
+the target is
+\[
+                         b_q=\kappa(B^{q-i_0}u_*).
+\]
+Backward histories from any preparation see the exact observations. Forward histories
+see the exact read clocks, including a possible second read, since the speed near
+both is one even if the first changed position. The lift contains no other
+contributing samples. All required pairs occur by \eqref{e8:5}. Consecutive
+observation angles differ by $B$ by \eqref{e8:3} and \eqref{e8:5}, so \eqref{e8:1}
+gives $R^{n+m}c_0(Z_n)=b_q$ for every contributing pair. For successive reads
+$b_{q+1}=Rb_q$. Thus
+\[
+ b_*=C(t_q)^{-1}b_q
+\]
+is common to all positive reads. So is $q-p_0-1-\mu(t_q)$ for fixed preparation.
+Summing the weights in \eqref{e8:7} gives exactly
+\begin{equation}\label{e8:10}
+ U_L(t_{p_0},x_{p_0})=\beta(t_{p_0})L^{1-(q-p_0)+\mu(t_q)}b_* .
+\end{equation}
+Equality is obtained before averaging, which is necessary for the nonlinear coordinate changes.
+
+Let $k_0$ count steps from $i_0$ to just before $p_1$ starting at $t_j\le73$. They
+form an initial stretch, $k_0\ge50$, and $n=p_1-i_0\le k_0+16$. The initial
+multiplications by $L^{-8}$ stay in the identity ball of $S$. Until the changes $T$
+start the hypothetical linear contribution of arbitrary old memory, after these
+contractions and at every subsequent intermediate multiplication, is bounded by
+\[
+ L^{-8k_0+16+m}\le L^{-6k_0+219}\le L^{-81},
+ \qquad m=q-p_1\le2(k_0+16)+171 .
+\]
+From the first preparation to the reads all scalar gains are at least one. By
+\eqref{e8:6} and \eqref{e8:10} each new term contributes at most $\beta(t_{p_0})/64$
+at every intermediate multiplication, and exactly $\beta(t_{p_0})b_*$ once the gains
+stop. Thus the computed arguments stay below $1/4$, proving by induction that
+compression never changed this computation. At the start of transport the vector is
+$b_*+\epsilon_0$ with $|\epsilon_0|\le L^{-81}$.
+
+The later changes preserve the small ball and are the identity outside it, with gain
+one. Consequently compression is still inactive. Their product up to just before $q$
+is $C(t_q)$ by telescoping. Therefore
+\[
+ |v_q-b_q|\le\max_{P,s}\operatorname{Lip}(R_s)L^{-81}.
+\]
+Increase the common $L_*$ so this is less than $\eta$ for every $r$, and take
+$L_*>4$. At least one read weight is at least $1/2$, making its strength one.
+Section~\ref{eight:3} now puts the position at height greater than 3 immediately
+after the last read. Up to and through the next first wait the position contracts
+toward the north pole, $e_1=0$, and the lifted clock cannot pass the next 45.
+
+\section{Why a clock of length 400 suffices}\label{eight:7}
+
+In the lifted dynamics every segment starting in $\mathcal X$ satisfies
+\begin{equation}\label{e8:11}
+                      -20\le t_j-t_0\le445.
+\end{equation}
+A backward excursion is confined to the initial wait. For the upper bound let $b$ be
+the first multiple of 200 strictly above $t_0$. If reached, the first sample at or
+beyond $b$ belongs to $[b,b+1)$. Completion from there forces the barrier $b+245$, by
+Section~\ref{eight:6}. If either crossing fails, the same upper bound follows
+immediately.
+
+For a nonwandering point there are segments of positive integer lengths whose initial
+and terminal points tend to it. Pass to a subsequence with convergent initial lifts
+and convergent displacements. The limit of the displacements is either 0 or 400 by
+\eqref{e8:11}. Suppose it is 400. Use a common $b$ after taking a subsequence. The
+terminal clocks eventually exceed $b+199$ and may approach $b+200$ from below. In
+either case they have passed the entire read window of the passage starting at $b$.
+From there the free stretch through $b+200$ always has unit speed, so that passage
+completes, extending the segment a few steps if necessary. Its barrier gives
+\[
+            t_0+400\le b+245
+\]
+in the limit, where $t_0$ now denotes the limiting initial clock. The terminal
+heights have limit at least 3 since no further read occurs before that barrier. Thus
+the initial heights too tend to a value at least 3. For large indices the initial
+clocks lie in $[b-200,b-153]$ and the initial northern radii are below $5/4$. Even if
+the first test is positive, the first step leaves the clock at most $b-152$ and
+quarters the radius to below $5/16$. Through the preceding first wait the radius
+stays below 1. The scalar barrier at its \emph{later} root $b-145$ now prevents the
+segment from reaching $b$. Using the later root covers initial clocks just above
+$b-155$. This contradicts displacement tending to 400.
+
+\subsection{Returns within a wait}
+
+With zero limiting displacement, a limiting phase outside the open waits is
+impossible. Nearby starting clocks move a definite distance to the right, and a
+sufficiently close right endpoint with uniformly positive increment cannot be crossed
+backwards by scalar monotonicity. At a limiting phase inside a wait the entire
+segment eventually stays there, by the endpoint barriers.
+
+In the first wait $\varrho$ strictly decreases except at a pole or the equator. A
+strict first decrease rules out a near return. For a limiting equatorial point
+monotonicity keeps the entire segment above $5/4$, giving unit speed, also
+impossible. Thus the limit is a pole and $e_1=0$ throughout the nearby segments. In
+the second wait $d$ is nondecreasing with update $\min(1,2d)$. A limiting initial
+value strictly between 0 and 1 gives a strict first increase. At limit 1 the test is
+uniformly close to one throughout, forcing positive displacement bounded away from
+zero. At limit zero the endpoint values both tend to zero, so $e_2=0$ throughout for
+large indices.
+
+The clock now iterates one increasing map $t\mapsto t+1-b_i(t)$, and a strict first
+change could not be reversed. Hence a root is necessary. Similarly the register
+radius iterates an increasing scalar map, since there are no inputs or transports in
+a wait. At positive fixed radius, monotonicity of the direction height and strict
+increase except at $\pm e$ force one of these two directions. Direct substitution
+gives exactly the following list in each 200 units:
+\begin{equation}\label{e8:12}
+ \begin{array}{c|c|c}
+ \text{Phase}&\text{Position}&\text{Register}\\\hline
+ 45,55 &p_-,p_+&0\\
+ 125,135&p_-,p_+&0,\ r_Le,\ -r_Le .
+ \end{array}
+\end{equation}
+The derivative in trapping time is block diagonal there. Clock multipliers are
+$37/45,53/45$ in order at each wait. Position multipliers are four copies of $1/4$ or
+2. The zero register has three copies of $L^{-8}$ or $L$. At the two nonzero
+registers the radial multiplier is $1/16$, and the tangential multipliers are two
+copies of $\exp(\mp1)$ by linearization on $S^2$. The tests vanish locally, and the
+remaining parameters are constant there. This proves hyperbolicity and gives 32
+points per trapping copy.
+
+\section{A smooth double and the two polar tubes}\label{eight:8}
+
+Set $\mathcal B=p^2+|v|^4$ and $X=\{\mathcal B\le1\}$. The level is regular by the
+register derivative or regularity of $p=1$. We have $\mathcal K\subset\{\mathcal
+B<1/4\}$ since $1/16+(33/64)^4<1/4$. Let $\mathcal H$ act by $H_A$ on position and by
+the identity otherwise. It preserves $\mathcal B$ and commutes with the flow $\Phi_b$
+of
+\[
+                          (0,V_c,-(\log4)v).
+\]
+The field is strictly inward along $\partial X$, and time one sends $\mathcal X$ into
+$\mathcal K$. This gives an equivariant homotopy inverse to $X\hookrightarrow\mathcal
+X$ by the flow homotopies on both domains.
+
+Take the oriented double $M_0$ of $X$, with the second copy oppositely oriented. Use
+the flow collar, signed time positive on the plus side. The field above on the plus
+side and its negative on the minus side give the same signed time field in this
+collar. Write $\widehat\Phi$ for its flow and $\widehat{\mathcal H}$ for the smooth
+double of $\mathcal H$, which respects collar time. The diffeomorphism
+\[
+                    g_0=\widehat\Phi_1\widehat{\mathcal H}
+\]
+has plus restriction $\Phi_1\mathcal H$, and its inverse has minus restriction
+$\Phi_1\mathcal H^{-1}$. All maps preserve orientation, as is seen on one interior in
+the product coordinates.
+
+\subsection{Extension in the two trapping directions}
+
+In each trapping direction first interpolate $V_c$ to $V$ in the
+time-one flow, keeping the clock, $H_P$ and the register contraction
+$v/4$ fixed. The resulting reference embedding on $X$ is
+\begin{equation}\label{e8:13}
+                   (t,x,v)\longmapsto(t,f_0x,v/4).
+\end{equation}
+Continue to \eqref{e8:9} with translation omitted as follows.
+
+\begin{enumerate}
+\item Increase the clock increment from zero to \eqref{e8:4} by scalar multiplication
+and enable $Q_s$ by multiplying its time by a parameter from zero to one. Always
+evaluate $s$ at the current output clock.
+\item Interpolate the radial map from $u/4$ to $s_0(u)$ at gain one. Turn on the
+angular time of $S$. Interpolate the gain from one to $a(t)$ through positive gains
+at most $L$.
+\item Turn on the transport using $R_{\theta\sigma(2(t-166.75))}$ in place of $C(t)$,
+$0\le\theta\le1$, and then the read by scaling its strength.
+
+\end{enumerate}
+Every stage consists of smooth ambient diffeomorphisms, by the inversion of
+\eqref{e8:9}, positivity of the scalar derivative and positivity of the radial
+derivative. All images of $\mathcal X$ stay in $\mathcal K$ by Section~\ref{eight:3}
+and the scalar bounds. Flatten the paths at the joins. For each path $a_b$ starting
+at the relevant model restriction, integrate the field
+\[
+            \chi_X(y)(\partial_b a_b)(a_b^{-1}y)
+\]
+in that half, extended by zero, with $\chi_X=1$ on $\mathcal B\le1/4$ and zero on
+$\mathcal B\ge1/2$. For every $x\in X$ the path $a_b(x)$ solves this cutoff equation.
+Hence the time-dependent flow gives the required postcomposition supported in the
+half interior. If $P_\pm$ denote the two accumulated corrections, the global map is
+$P_+g_0P_-^{-1}$ and its inverse is $P_-g_0^{-1}P_+^{-1}$. The rightmost correction
+is trivial on the required source half in each formula.
+
+To include \eqref{e8:7}, at fixed target base $y=(t',x')$ integrate
+\[
+                        \dot v=\chi_X(y,v) U_L(G^{-1}y)
+\]
+in each copy for time one, adding these as final postcompositions to the
+corresponding trapping restrictions. The straight segment on the intended images
+stays in $\mathcal K$, hence gives exactly the translation. These flows and their
+inverses are $C^r$ by smooth dependence on a constant vector parameter followed by
+substitution of the $C^r$ function of the fixed base. This order avoids
+differentiating a $C^r$ spatial map with respect to its argument to construct a
+purported $C^r$ velocity. Call the resulting global map $g$. Thus $g|_{X_+}=E_A$ and
+$g^{-1}|_{X_-}=E_{A^{-1}}$.
+
+The seam is wandering. Its image lies strictly inside the plus side, and from the
+second step on a small neighborhood stays in the compact subset $g(X_+)$ disjoint
+from the seam. Shrink the neighborhood to avoid its first image. In each interior use
+its trapping time direction, since a homeomorphism and its inverse have the same
+nonwandering set. Thus \eqref{e8:12} gives exactly 64 points on the double.
+
+\subsection{Normalizing both northern tubes}
+
+The plus tube will provide the product framing for surgery. Changing
+the dynamics in the minus tube as well reduces its nonwandering set
+to two points. In \emph{each} copy let $y$ be a normal coordinate at $p_+$, rescaled
+to have $|y|=4-h$, and put
+\[
+ N=\{(t,y,v): |y|\le\eta/16,\quad |v|\le3/5\}\subset\operatorname{int}X,
+ \qquad z=(y,v)\in\mathbb R^7 .
+\]
+These are product neighborhoods with corners, used only to support interior
+corrections. On $N$ formula \eqref{e8:13} is exactly $(t,z/4)$. The small choice
+$\eta/16$ keeps the angular field in $V$ switched off for \eqref{e8:13}. From
+\eqref{e8:13} onwards every intermediate image of $N$ lies in $\operatorname{int}N$
+in its trapping direction. The read field is zero there. An outward motion starting
+there stays strictly below $\eta/4$ by the stationary cutoff, and the final height
+map quarters the radius. Any intervening angular motion preserves radius. Register
+norms after every stage are at most $33/64<3/5$.
+
+Along the smooth continuation from \eqref{e8:13} integrate the same image velocity as
+above, now with a cutoff supported in $\operatorname{int}N$ and equal to one near the
+compact union of images of $N$. Write $D_b$ for this localized flow starting at the
+identity. If $a_*$ denotes \eqref{e8:13}, then $D_ba_*=a_b$ on $N$. Localize the
+final translation field in the same way to obtain $J_b$ satisfying $J_ba_1=\Psi_ba_1$
+on $N$, where $\Psi_b$ is the unlocalized translation and $a_1$ the translation-free
+endpoint. Consequently the paths of trapping embeddings
+\[
+                D_b^{-1}a_b,\qquad D_1^{-1}J_b^{-1}\Psi_ba_1
+\]
+are constant on $N$, with value \eqref{e8:13}. Globally apply the inverse localized
+corrections on the plus targets and the corresponding inverse localized corrections
+on the minus targets in inverse time, using the same two-sided composition rule. This
+gives a $C^r$ isotopy from the fixed smooth global map at \eqref{e8:13} to a
+corrected map, always $(t,z/4)$ on each $N$ in its trapping direction. At the
+endpoint the correction in that direction changes only images in $N$, and entry into
+$N$ is irreversible.
+
+On the \emph{minus} tube, in inverse time, postcompose throughout by a fixed smooth
+map supported in its interior. In a neighborhood of the image of $N$ let it act by
+the time-one circle diffeomorphism $j$ of $\dot\theta=-\sin\theta$, $\theta=2\pi
+t/400$, leaving $z$ fixed. A cutoff depending only on $z$ makes this an interior
+flow. Thus in inverse time the restriction becomes $(j(t),z/4)$, with the circle
+coordinate converted back to $t$. Only the central two fixed points are nonwandering
+there, by radius contraction and monotone motion between the circle equilibria. Their
+circle multipliers in that time direction are $e^{-1},e$.
+
+\section{Surgery in the plus tube}\label{eight:9}
+
+Choose $\epsilon>0$ with $|z|\le5\epsilon$ inside the plus tube interior, fixed for
+all $r$. Remove $|z|<\epsilon$ and attach $D^2\times S^6$ via the product framing
+\[
+ (t,\epsilon w)\ \longleftrightarrow\ (\exp(2\pi i t/400),w).
+\]
+In the exterior collar let $\zeta=(|z|/\epsilon)\exp(2\pi i t/400)$ and $w=z/|z|$.
+Use the disk coordinate $\zeta$ in the filling. On $|\zeta|\le4$ define, throughout
+the isotopy,
+\begin{equation}\label{e8:14}
+             (\zeta,w)\longmapsto
+             (\zeta/4,\ \mathcal T_{\chi_0(|\zeta|)}w),
+\end{equation}
+where $\mathcal T$ is the gradient flow of the first coordinate on $S^6$ and $\chi_0$
+is one near zero and zero from $1/2$ on. Elsewhere use the old map. The formulas
+agree smoothly around $|\zeta|=4$ because the old model persists through 5. Before
+surgery the radius-$4\epsilon$ tube mapped precisely onto the radius-$\epsilon$ tube.
+Now \eqref{e8:14} maps $|\zeta|\le4$ diffeomorphically onto the filling, with inverse
+obtained by recovering $\zeta$ first. This proves global invertibility and gives a
+common smooth initial map on a fixed manifold $M'$. Denote the other
+endpoint of this isotopy by $F_r$.
+
+Throughout the replacement of the plus neighborhood the extended radius strictly
+contracts off the central sphere. Near the sphere the gradient time is one, so
+monotonicity of height leaves exactly the two extrema, with multipliers $1/4$ twice
+and $e^{\pm1}$ six times. This is also a near-return argument, since a segment
+returning close to the sphere starts and stays where the angular time is one. The
+analogous reasoning applied in reverse time gave the two minus points. Boundaries of
+the neighborhoods are wandering by strict trapping. Any returning segment with
+endpoints outside a given neighborhood in its trapping half avoids that neighborhood,
+hence agrees in that direction with the old dynamics. The halves are still trapping
+in the indicated directions and the seam argument still applies. Each original half
+had 16 north-pole fixed points, all in its tube. The final count is therefore
+\begin{equation}\label{e8:15}
+                           64-16-16+2+2=36 .
+\end{equation}
+All are hyperbolic. The two new plus points have forward unstable
+dimensions $0,6$, and the two new minus points have dimensions $8,7$.
+The nonwandering set is hyperbolic and consists entirely of periodic
+points, so $F_r$ satisfies Axiom~A. As in Section~\ref{sec:8.4}, every
+orbit converges to a fixed point in each time direction. Recurrence
+puts every invariant probability on these points. The variational
+principle gives entropy zero.
+
+\subsection{A cycle of four saddles}
+
+In the plus copy put
+\[
+ u_j=(55+200j,p_-,0),\qquad w_j=(125+200j,p_-,0),
+                  \quad j\in\mathbb Z/2\mathbb Z.
+\]
+Their unstable dimensions are 1 and 7. On $55<t<125$ the south pole with register
+zero gives a connection from $u_0$ to $w_0$. In the preparation window its backward
+pole history approaches 55 and never meets the observation window, so \eqref{e8:7}
+vanishes.
+
+For the opposite connection start at clock 125 at southern radius $\delta$. The past
+base orbit has clock 125 and radii $2^{-k}\delta$ at times $-k,\ k\ge1$, by
+\eqref{e8:3} and the vanishing second test there. Forward to 167 the clock advances
+at unit speed since $d=1$ persists through the second wait. The position stays in the
+south cap. There is one full read at 167. Prescribe its incoming vector in the ball
+of radius $1/64$. Backwards to 125 undo $T$ inside that ball and divide by gains at
+least one. Earlier the backward registers are divided by $L$ at each step. Thus this
+entire past stays in $X$ and tends to $w_0$.
+
+Choose one parameter $\kappa(u)$ with $u\in BU$ and the other parameter
+$\kappa(u_{\rm out})$ from Section~\ref{eight:2}. From the south pole the read with
+the first parameter reaches at least $7/2$ and the read with the second remains at or
+below the cutoff $p=1/2$, encountered strictly before height one. From the actual
+point within chord distance $2\eta$ of the south pole, the same two outputs have
+heights above 3 and below $3/2$, respectively, by the uniform read bound. Along the
+segment of parameters choose by continuity an output of height
+$\phi^{-88}(1)\in(3/2,2)$. The next 88 ordinary steps starting with the one at 167
+have unit clock increments, since every starting height is above $3/2$ and below 2.
+At 255 the height equals 1, the clock thereafter stays at 255, and radius and
+register contract to zero. This gives $w_0\to u_1$. Translate by 200 to complete the
+cycle. These connections avoid both modifications.
+
+\subsection{Derivative growth}
+
+For a fixed diffeomorphism $F$ the limit of $j^{-1}\log\sup_x\|DF^j(x)\|$ is the
+maximum log spectral radius at the fixed points when these support all invariant
+probabilities. Indeed for each block length $k$, subadditivity of
+$a_j(x)=\log\|DF^j(x)\|$, summed over all $k$ offsets, gives
+\[
+ k a_j(x)\le\sum_{i=0}^{j-1}a_k(F^ix)+O_k(1)\quad(j\ge k).
+\]
+The error accounts for the initial and final fragments and at most $k$ missing terms.
+Choose one weak limit $\mu$ of empirical measures along maximizing segments
+as in Section~\ref{sec:10}. Dividing by $jk$ and passing to this subsequence
+gives $R(F)\le k^{-1}\int a_k\,d\mu$ for every fixed $k$. As $k$ tends to
+infinity the matrix spectral radius formula applies at each of the finitely
+many points supporting $\mu$. The
+reverse inequality follows by evaluation there. Apply also to $F^{-1}$. By
+\eqref{e8:12}--\eqref{e8:15} and $L>4$, the largest modulus in each direction is
+$L^8$, attained at the surviving south first-wait points of the opposite trapping
+copy. This gives $R(F_r)=R(F_r^{-1})=8\log L=c_8r$ with $c_8=8\log L_*$.
+
+\section{The smooth manifold and the growth on integral homology}\label{eight:10}
+
+Write $X=S^1_{400}\times L_0$ with $L_0$ the seven-dimensional position-register
+domain. It retracts by shrinking $v$ to $W$. The boundary of $L_0$ is connected and
+simply connected. Indeed away from $\{p=1,v=0\}$ it is the product of
+$\operatorname{int}W$ and $S^2$ by radial normalization. The omitted smooth locus has
+dimension 3 in the six-dimensional boundary. It is in the closure of that product,
+and every loop can be moved off it by transversality. Thus $M_0=S^1_{400}\times Q$
+with $Q$ the simply connected oriented double of $L_0$, by the product collar and van
+Kampen. In particular the removed circle generates $\pi_1(M_0)$.
+
+The product framing is the same at every clock value, since $z$ lies
+in one fixed coordinate ball in $Q$. It therefore gives
+\begin{equation}\label{e8:16}
+             M'\ \cong\ \partial\big(D^2\times Q^\circ\big),
+              \qquad Q^\circ=Q\setminus\operatorname{int}D^7,
+\end{equation}
+with corners rounded. Indeed the two boundary pieces are $S^1\times Q^\circ$ and
+$D^2\times S^6$ with just the prescribed product gluing. Removing a coordinate ball
+leaves $Q^\circ$ simply connected by van Kampen. In \eqref{e8:16} the intersection
+circle generates the entire fundamental group of the first piece, and the second
+piece is simply connected. This proves simple connectivity.
+
+\subsection{The diffeomorphism type}
+
+We include the details to distinguish a diffeomorphism type from a list of Betti
+numbers. The following use of the simply connected smooth $h$-cobordism theorem
+\cite{Milnor} occurs only in dimensions 7 and 9. Suppose a compact simply connected
+smooth $d$-manifold $Y$, $d\ge6$, with connected simply connected boundary contains
+in its interior a connected domain $H$ with the same connectivity properties, whose
+inclusion induces isomorphisms on all integral homology groups. Here $H$ is compact
+with smooth boundary. Then $Y$ is diffeomorphic to $H$. In fact the complement of
+$\operatorname{int}H$ is connected by connectedness of $\partial H$ and $Y$, and
+simply connected by van Kampen. Its relative homology with respect to $\partial H$
+vanishes by excision. Duality for the boundary decomposition and universal
+coefficients give vanishing relative homology also at $\partial Y$. Both boundary
+inclusions are homotopy equivalences by simply connected Whitehead. The $h$-cobordism
+theorem gives a collar relative to $\partial H$.
+
+Apply this first to $Y=L_0$. By Hurewicz and general position, two disjoint smoothly
+embedded two-spheres in the interior can represent a basis of \eqref{e8:2}, since
+$2+2<7$. Their rank-five normals are trivial. Indeed $S^4\times\mathbb R^3$ is stably
+parallelizable, as is $S^2$, and for rank five over $S^2$ stable triviality implies
+triviality by the clutching classification $\pi_1(SO(5))\cong\mathbb Z/2$ with
+stabilization an isomorphism. Join small disjoint tubular neighborhoods by a single
+thin 1-handle along an arc between them. This boundary connected sum $H$ of two
+$S^2\times D^5$ has simply connected boundary and the required homology isomorphism.
+Hence $L_0\cong H$, and
+\[
+                              Q\cong\#_2(S^2\times S^5).
+\]
+Doubling a boundary connected sum gives the connected sum of the doubles, as one sees
+by cutting across the doubled connecting handle.
+
+Now $Q^\circ$ has reduced homology freely generated by the two factor spheres in each
+of degrees 2 and 5. One may take the puncture and connected-sum balls off these
+representatives, since a small coordinate ball can be moved to another such ball by
+isotopy. In $Y=D^2\times Q^\circ$ put the four representatives at distinct interior
+disk coordinates. They are disjoint and have trivial normals by the product
+neighborhoods of the factor spheres. Join their tubular neighborhoods by 1-handles
+along a tree of disjoint arcs. This gives a domain with simply connected boundary
+inducing a homology isomorphism, now the boundary connected sum of two $S^2\times
+D^7$ and two $S^5\times D^4$. We proved that $\partial Y$ is simply connected in
+\eqref{e8:16}. The same collar argument in dimension 9 identifies $\partial Y$ with
+$M_8$. Choose this identification once for every $r$.
+
+\subsection{The integral action}
+
+Use integral homology. K\"unneth and \eqref{e8:2} give free groups $B_i=H_i(X)$ with
+ranks $(1,1,2,2)$ through degree three and zero above. On the plus half the forward
+reference embedding acts by $1,1,A,A$, and on the minus half the inverse reference
+embedding acts by $1,1,A^{-1},A^{-1}$, by the equivariant equivalence in
+Section~\ref{eight:8}. Inclusion of either half into $M_0$ induces an isomorphism
+through degree four. In fact folding splits the inclusion and the remaining relative
+groups are $H_i(X,\partial X)\cong H^{8-i}(X)=0$ there. This statement about the
+inclusion does not require either half to be globally invariant under the double map.
+
+The exterior $E=S^1\times Q^\circ$ includes into $M_0$ and $M'$ by homology
+isomorphisms in degrees 2 through 4. For the old and new fillings the common boundary
+$S^1\times S^6$ and the filling have zero homology in these degrees. The potentially
+relevant $H_1$ of the common boundary maps isomorphically into $H_1(E)$, proving the
+claim by Mayer--Vietoris. Thus the minus half still gives all generators in these
+degrees in $M'$. Its inverse-time embedding after the minus correction is homotopic
+within that half to the reference inverse embedding, since all the target corrections
+are flows supported in its interior. Plus corrections and surgery leave this inverse
+restriction unchanged. This determines the \emph{inverse} action as $A^{-1}$ in
+degrees 2 and 3, hence the forward action as $A$ in both. This argument does not
+assume that $E$ is invariant.
+
+By integral duality and preservation of orientation the complete list in increasing degree is
+\[
+ \begin{array}{c|rrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8\\ \hline
+ b_i&1&0&2&2&0&2&2&0&1\\
+ F_{r*,i}&1&-&A&A&-&A^{-\mathsf T}&A^{-\mathsf T}&-&1 .
+ \end{array}
+\]
+In complementary degrees use dual bases. The characteristic polynomial is
+$(x-1)^2(x^2-3x+1)^4$, with spectral radius $\lambda$. Every positive power has
+Lefschetz number 2. In \eqref{e8:12} the surviving points cancel in phase pairs. The
+new minus circle gives opposite indices and the two plus extrema have positive
+indices. This checks the sign of the surgery. The path in
+Sections~\ref{eight:8}--\ref{eight:9} gives the common smooth
+reference and isotopy. This completes the proof of Theorem~\ref{thm:eight}.
+
+For the derivative lower bound, take the two embedded factor spheres
+representing the generators of $H_2(M_8;\mathbb Z)$. Subdivide them into
+finitely many smooth parametrized pieces. Pairing with dual forms as in
+Section~\ref{sec:11.1} gives \eqref{eq:26} for any $C^s$ representative
+and its inverse. In particular both rates for a zero-entropy representative
+are at least $(s/2)\log\lambda$.
+
+
+\section{Dimension bounds and separate controls}\label{eight:11}
+
+\subsection{What the Lefschetz numbers force}
+
+\begin{proposition}\label{prop:low}
+Among simply connected closed manifolds supporting a diffeomorphism
+with finite hyperbolic nonwandering set and homological spectral radius
+greater than one, the least dimension lies between $5$ and $8$.
+The lower bound holds more generally if the Lefschetz numbers of
+the positive iterates are bounded and the spectral radius exceeds one.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:eight} gives the upper bound. For the lower bound,
+finitely many periodic points, all hyperbolic, suffice to bound the
+Lefschetz numbers. Each fixed point of each iterate has local index of
+absolute value one. In particular this applies to a finite hyperbolic
+nonwandering set.
+
+A simply connected closed manifold is orientable and has trivial real
+homology in degree one and in codimension one whenever these are interior
+degrees. Through dimension three this leaves no room for expansion. In
+dimension four bounded Lefschetz numbers imply bounded traces of powers
+on $H_2$, since the two end actions have modulus one. For any matrix $D$
+with distinct eigenvalues $\nu$ of algebraic multiplicities $m_\nu$,
+\[
+ \sum_{k\ge1}\operatorname{tr}(D^k)z^k
+          =\sum_\nu m_\nu\frac{\nu z}{1-\nu z}.
+\]
+An eigenvalue of modulus greater than one gives a nonremovable pole
+inside the unit disk, contradicting bounded traces. This is the part of
+the cancellation argument of \cite{LS} needed here.
+\end{proof}
+
+In dimension five the matrices $A$ and $A^{-\mathsf T}$ in degrees two
+and three would cancel in every alternating trace. Thus the trace test
+alone cannot exclude dimension five. In dimension six, \emph{under the
+same bounded-Lefschetz hypothesis}, for an orientation-preserving
+diffeomorphism of a simply connected closed manifold the multiset
+of eigenvalues off the unit circle on $H_3$ must equal the multiset
+union of those on $H_2$ and $H_4$. Indeed the pole argument applied to
+the alternating sum proves this outside the unit circle, and duality
+gives the corresponding statement inside. Hence an $A$ block in degree
+two requires at least four middle-dimensional generators.
+
+The hypothesis matters. On $S^3\times S^3$, write the factors as unit
+quaternions. The diffeomorphisms $(x,y)\mapsto(xy,y)$ and
+$(x,y)\mapsto(x,xy)$ induce the two elementary shears on $H_3$ by
+restriction to the factor spheres. Their composition in matrix order
+induces $A$ and preserves orientation. Both $H_2$ and $H_4$ vanish,
+whereas the Lefschetz numbers $2-\operatorname{tr}(A^k)$ are unbounded.
+We have not deduced bounded Lefschetz numbers from zero entropy alone.
+
+\subsection{A lower bound for a product with a separate control}
+
+We next isolate the geometric assumptions under which the dimension
+count $1+4+3$ is sharp. All homology here and in the appendix is rational.
+Let $Y$ be a compact smaller copy of $U$ cut inside the invariant collar past the
+support of $Z$, with $\xi\le1/4$ on $Y$. We have $K(Y)=Y$ for $K=K_P$, and $B=K$ on
+$Y$. Write $f=f_0$ and $O=\{h>3\}\cap W$, a contractible open cap invariant in
+forward time. The map $f_*$ on $H_2(W)$ is $P$, by the inward flow homotopy.
+
+The next statement allows the position manifold to vary while
+keeping $Y$ and $K$ fixed.
+
+\begin{proposition}\label{prop:sweep}
+Let $W$ be a compact simply
+connected smooth manifold, possibly with boundary. Let $f:W\to W$
+be a smooth self-embedding fixing $p_-$, and take an open landing set
+$O$ disjoint from $p_-$ with $f(O)\subset O$. Assume the natural map
+\[
+ H_2(W)\longrightarrow H_2(W,O\cup\{p_-\})
+\]
+is an isomorphism. Let $V_b$ be a closed ball of dimension $b$.
+Suppose continuous
+families $c_s:Y\to V_b$, $E_s:V_b\times[0,1]\to W$ for $s\in[0,1]$ satisfy
+\[
+ \begin{aligned}
+ c_1(u)&=c_0(K^{-1}u),& E_1(z,a)&=f(E_0(z,a)),\\
+ E_s(z,0)&=p_-,& E_s(c_s(u),1)&\in O.
+ \end{aligned}
+\]
+Write $S$ for the homomorphism obtained by sweeping a loop in $Y$
+along $a\mapsto E_0(c_0(u),a)$ and using the inverse of the preceding
+isomorphism. If $S:H_1(Y)\to H_2(W)$ is nonzero, then
+$b\ge3$ and $\dim W\ge4$.
+\end{proposition}
+
+\begin{proof}
+The sweep is the cross product with the relative interval class followed
+by the indicated map of pairs. Homotopy in $s$ and the two seam identities
+give
+\[
+ S=f_* S K_*^{-1},\qquad f_* S=S K_* .
+\]
+The characteristic polynomial $x^2-3x+1$ of $K_*$ on the two-dimensional
+space $H_1(Y)$ is irreducible over $\mathbb Q$. The invariant kernel
+of $S$ is therefore zero. On the image of $S$ the powers of $f_*$
+are unbounded and $f_*^m S$ is injective for every $m\ge0$.
+
+In dimension at most two the second Betti number is at most one.
+In dimension three, duality gives
+$H_2(W,\partial W)\cong H^1(W)=0$, so the boundary classes span
+$H_2(W)$. For each $m$, the image under $f^m$ of an oriented boundary
+component is embedded. Push it slightly into the interior by a collar
+embedding homotopic to the identity if necessary. It separates, since
+otherwise a path joining its two sides in the complement would yield a
+loop of intersection number one. Taking the oriented boundary of the
+closure of one side expresses its class, up to sign, as a sum of a subset
+of the finitely many boundary classes. Thus all iterates send each
+spanning class into a fixed finite set, a contradiction. Embedding is
+essential here. A three-ball with two disjoint open interior balls removed
+has the homotopy type of $S^2\vee S^2$, on which continuous self-maps
+can realize $A$ by degrees.
+
+For the bound on $b$, send the mapping torus with $(1,Ku)\sim(0,u)$ into
+$S^1\times V_b$ by the phase and $c_s$. An open neighborhood of the image satisfies
+the landing condition $E_s(z,1)\in O$ at every phase representative. Take the
+complement of the projection of the compact set
+$\{(s,z): E_s(z,1)\notin O\}$. At the seam both representatives of
+an encoded point satisfy the landing condition. For $b\le2$
+its full lift has no first-homology class killed by $T^2-3T+1$ except zero. This
+follows from Lemma~\ref{lem:deck}, using $S^1\times\mathbb R^2\subset S^1\times S^2$
+and pulling back by nearest-point retraction onto the ball, a deck-equivariant
+homotopy equivalence on these open preimages. But the lift from $\mathbb R\times Y$
+intertwines $(t,u)\mapsto(t+1,Ku)$ with deck translation. Hence its first-homology
+map vanishes by Cayley--Hamilton. The image of each phase-zero loop bounds a finite
+rational chain in that lift. On each slab $[j,j+1]$ met by this chain use the sweep
+$f^{m+j}E_s(z,a)$ at $j+s$, with one $m\ge0$ making all exponents nonnegative. The
+formulas agree at the joins since $f^{m+j}E_1=f^{m+j+1}E_0$.
+The two end faces land in $\{p_-\}$ and $O$, respectively, by forward
+invariance. Sweeping the chain therefore gives a relative bounding chain for
+the loop sweep after $f^m$, contradicting injectivity of $f_*^m S$.
+\end{proof}
+
+For the cap above, the required homology isomorphism follows from the
+pair sequence. To apply the proposition to Section~\ref{eight:6},
+set $V_b=D^3$, put $t=166.25+s,\ a_i=\sigma(2\gamma(t+i))$, and take
+\[
+ c_s(u)=C(t)^{-1}\kappa(u),\qquad
+ E_s(z,a)=D(aa_1,C(t+1)z)\,f\,D(aa_0,C(t)z)p_- .
+\]
+At the left endpoint only the second read acts, and at the right only the first, both
+with $Rz$. Equation \eqref{e8:1} gives the code seam. Section~\ref{eight:3} gives
+landing with initial position at the pole and the correct ideal labels, including the
+intermediate single-read phases. At $s=0$ the sweep follows the meridian of $Ku$. Cap
+its top inside $O$, and cut at the equator. The Mayer--Vietoris boundary in
+\eqref{e8:2} gives the loop $Ku$ up to sign, so the map is nonzero.
+
+Thus the product consisting of one clock, an embedded position system
+and a separate ball of controls attains the lower bound $1+4+3=8$
+under the hypotheses of Proposition~\ref{prop:sweep}. A moving starting
+point or a register sharing coordinates with the position may fall
+outside the proposition. It gives no general exclusion in dimensions
+five through seven.
+
+\appendix
+\section{Obstructions to recovering the prediction from three coordinates}\label{eight:app}
+
+The read obstruction in Section~\ref{eight:11} assumes that control and position are
+separate. There is a different test on the \emph{input} to the predictor. One way to
+try to reach seven dimensions is to keep the two waits but free one position
+coordinate near the pole, computing the new information from the other three. The
+next proposition shows what goes wrong for a fixed linear projection in normal
+coordinates. It applies even to a nonlinear continuous decoder redesigned for each
+range of delays. The decoder need only be defined on the projected data.
+
+Use $Y,K$ from Section~\ref{eight:11}. The collar retraction gives an isomorphism on
+first homology for $Y\hookrightarrow U$. Identify the southern cap with normal
+coordinates $y=h u\in\mathbb R^4$. For $0\le s\le1,\ u\in Y$, let
+\[
+ e(s,u)= y\big(f_0^3 x(4^{1-s}\eta,u)\big),\qquad
+ y_j(s,u)=4^{-j} e(s,u),\qquad j\ge0 .
+\]
+The length of $e$ is $4^{1-s}\eta/64$, between $\eta/64$ and $\eta/16$. Its
+definition is an embedding on the closed slab, since the input annulus is embedded
+and $f_0$ is a diffeomorphism. The first step at $4\eta$ gives $(\eta,Ku)$, and $f_0$
+is exactly division by four on the output annulus. Consequently
+\begin{equation}\label{e8:17}
+                         e(1,Ku)=e(0,u)/4.
+\end{equation}
+
+\paragraph{Realizing the preparations.} Set the clock to 85 and the position to
+$y_j$, with $j$ large. Going back $j+3$ steps recovers $x(4^{1-s}\eta,u)$. All these
+steps use $f_0$, since the height is small and the inverse clock stays in $(55,85]$
+by the scalar rule. Continue backwards. The radius grows by four until the inverse
+height reaches the transition to the equator. While the recovered height is at most 1
+the clock remains above 55. There is at most one recovered height in $(1,5/4]$, since
+$\phi(3/2)=3/8$. Thereafter the first test is one and the clock moves back at unit
+speed to a sample in $[0,1)$. All older angles remain in $Y$, since inverse ordinary
+steps with input radius at least $\eta$ recover them by $K^{-1}$. Thus the ideal
+label at 85 is $K^{j+3}u$. The position is a nonpole, so the second wait is passed.
+To realize this base history in the trapping map, start with register zero at the
+early boundary. The base is unaffected up to the reads, and $p\le1/4$ at that
+boundary. At 85 there is just one preparation. For a positive read let $m=q-p_0$ and
+set
+\[
+ a_j=m-1-\mu(t_q),\qquad
+ b_j=C(t_q)^{-1}\kappa(K^{j+3+m}u).
+\]
+This is the scalar exponent and the vector in \eqref{e8:10}. Both are independent of
+the chosen positive read. The time $n$ from a positive early sample to preparation
+equals $j+O(1)$ uniformly, by the preceding inverse height calculation. The extra
+steps are bounded in terms of $\eta$, since after reaching $\eta$ the inverse height
+reaches $5/4$ in a bounded number of steps, and at most 86 unit steps then suffice.
+Hence $m=2j+O(1)$ by \eqref{e8:5}.
+
+\begin{proposition}\label{prop:project} Fix any linear $p_0':\mathbb R^4\to\mathbb
+R^3$. There are an integer $J\ge1$ and $\epsilon_1>0$ such that, for every
+sufficiently large integer $N$, no continuous function of $p_0'y_j(s,u)$ alone on the
+projected union of the slabs $|j-N|\le J$ recovers
+\[
+                            \kappa(K^{j+3}u)
+\]
+with uniform Euclidean error below $\epsilon_1$. The analogous conclusion holds for
+the pair $(a_j,b_j)$, with possibly a smaller tolerance. A different decoder is
+allowed for every $N$. The conclusions also hold after any continuous processing of
+these three coordinates.
+
+\end{proposition}
+
+\subsection{A calculation in the cyclic cover}
+
+\begin{lemma}\label{lem:deck}
+Write $Tz=z/4$ on $V_3=\mathbb R^3\setminus\{0\}$. For any $T$-invariant open set
+$O\subset V_3$, with invariance in both directions, $H_1(O;\mathbb Q)$ has no nonzero
+class killed by $P_0(T)=T^2-3T+1$.
+
+\end{lemma}
+\begin{proof}
+We have $V_3=\mathbb R\times S^2$ in logarithmic radius and direction. Project a
+cycle and a finite bounding chain for its claimed relation to $S^1\times S^2$.
+Enclose their projections inside a compact smooth domain in $O/T$ using a regular
+value of a cutoff. Write $\widetilde D,\widetilde L$ for the full lifts of this
+domain and its closed exterior. Over $\mathbb Q$ there are equivariant
+identifications
+\[
+ H_2(V_3,\widetilde D)\cong H_2(\widetilde L,\partial\widetilde L)
+                       \cong H_c^1(\widetilde L).
+\]
+Use collar excision and oriented duality, with inverse pullback for cohomology. Over
+$\Lambda=\mathbb Q[T,T^{-1}]$, compactly supported cochains are the $\Lambda$-dual of
+the lifted cellular chains up to inversion of $T$, since there are finitely many cell
+orbits. The universal coefficient sequence over this PID puts the torsion of $H_c^1$
+inside $\operatorname{Ext}^1_\Lambda(H_0(\widetilde L),\Lambda)$, up to the same
+inversion. The Hom quotient is torsion free. Deck translation permutes the
+components, so $H_0$ is a sum of free modules and modules $\Lambda/(T^k-1)$. Their
+Ext groups are respectively zero and $\Lambda/(T^k-1)$, by the one-step free
+resolutions. Thus the torsion is cyclotomic. In the pair sequence, $H_1(V_3)=0$ and
+$H_2(V_3)$ is killed by $T-1$. A lift to the relative group of any class killed by
+$P_0$ is therefore killed by $(T-1)P_0$. It is torsion, so its image in
+$H_1(\widetilde D)$ is also killed by a product of $T^k-1$. This product is coprime
+to $P_0$, proving vanishing in $\widetilde D$ and then in $O$.
+
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:project}}
+
+\paragraph{Relations away from the kernel.} It suffices to treat a rank-three
+projection $p_0'$, since every lower rank map factors through one. Write
+$Z(s,u)=p_0'e(s,u)$. Choose loops $\gamma_1,\gamma_2$ in $\operatorname{int}Y$
+representing the chosen basis, so $Z(0,\gamma_i)$ avoids zero. At that fixed radius
+the kernel line meets the sphere in only two points. By \eqref{e8:17} the loops at
+$s=1$ with parameters $K\gamma_i$ also avoid zero. There are finite rational
+two-chains inside the slab joining those end loops to the respective linear
+combinations $\sum_k P_{ki}\gamma_k$ at $s=0$. This follows by retracting the slab to
+$Y$. They can be taken disjoint from $Z=0$. In the interior the exceptional set is a
+smooth one-dimensional submanifold because $e$ is a local diffeomorphism. Its
+intersections with the two end faces are transverse since the radial direction of the
+line is transverse to a sphere. Push the interiors of the chains inside the slab and
+use relative general position, $2+1<4$, fixing the boundary loops. Equivalently one
+may first use annuli to move the end loops to the initial face, and do the remaining
+homology relations on the initial face avoiding finitely many points.
+
+Let $C_0$ be the compact union of these loops and chains in the parameter slab, and
+$C_1=Z(C_0)\subset V_3$. In \emph{every} invariant open neighborhood of $C_1$, the
+classes of $Z(0,\gamma_i)$ vanish. Indeed their translates have matrix $P$ on these
+generators by the projected chains and \eqref{e8:17}. Cayley--Hamilton kills them by
+$P_0(T)$ even if they are dependent. Apply the deck calculation.
+
+\paragraph{Gluing approximate decoders across scales.} Write $\mathcal R=\kappa
+K\kappa^{-1}$ on $\mathbb R^3$ and $h(z)=-\log_4|z|$, so $h(Tz)=h(z)+1$. Choose an
+integer $J$ larger than $2+\max_{C_1}|h|$. In fact the argument rules out recovering
+$\kappa(K^{j+d_N}u)$ for \emph{any} integer offset $d_N$ common to the window.
+Suppose such a decoder $H_N$ exists with error less than $\epsilon_1$. Extend it
+continuously from its compact domain to $\mathbb R^3$ coordinatewise by Tietze. Put
+$D(z)=H_N(T^Nz)$. On $0\le h(z)\le1$ define
+\[
+ \mathcal L(z)=(1-h(z))D(z)+h(z)\mathcal R D(T^{-1}z).
+\]
+The two boundary values allow the continuous extension $\mathcal L(Tz)=\mathcal R \mathcal L(z)$ to all $V_3$.
+
+For $(s,u)\in C_0,\ z=Z(s,u)$, put $k=\lfloor h(z)\rfloor$. Before applying the final
+$\mathcal R^k$, the two terms interpolated at $T^{-k}z$ are each within
+$C'\epsilon_1$ of $\kappa(K^{N-k+d_N}u)$, using the decoder at indices $N-k,N-k-1$.
+After $\mathcal R^k$ the error relative to $\kappa(K^{N+d_N}u)$ is at most
+$C''\epsilon_1$, uniformly in $N,d_N$. Only bounded powers of a fixed compactly
+supported diffeomorphism occur in this error estimate. Since $\kappa(Y)$ has positive
+distance to the complement of $\kappa(\operatorname{int}U)$, take $\epsilon_1$ small
+enough for straight-line homotopies to stay in that open set. Now
+\[
+                  O=\mathcal L^{-1}(\kappa(\operatorname{int}U))
+\]
+is invariant and contains $C_1$. The two projected loops vanish in $H_1(O)$, yet
+their images under $\mathcal L$ give the basis transformed by $P^{N+d_N}$ in
+$H_1(U)$. This contradiction proves the first claim with $d_N=3$.
+
+\paragraph{Recovering the forecast.} For $m$ chosen at a positive read, write
+$d_q=t_q-167$. Symmetry of the step gives
+$\int_0^1\sigma(t)\,dt=1/2$, hence $\mu(t_q)=t_q-160.5$
+and $a_j+15/2=m-d_q$. Define the
+continuous map on scalar-vector pairs
+\begin{equation}\label{e8:18}
+ \mathcal D_N(a,b)=
+   \sum_{l\in\mathbb Z}w(l-a-15/2)\,
+       \mathcal R^{\,2N-l}\Big(C(167+l-a-15/2)b\Big).
+\end{equation}
+Only one or two terms are active. On the exact pair these are precisely the positive
+reads with $l$ steps from preparation, since the clock has unit speed there. Each
+term without its weight is $\kappa(K^{2N+j+3}u)$, so their weighted sum is this same
+vector. In the window $|j-N|\le J$ we have $m=2N+O_J(1)$. Consequently \eqref{e8:18}
+on a fixed small neighborhood of the true pairs is Lipschitz with a bound independent
+of $N$, by shifting the summation index by $2N$ and using bounded powers. A
+sufficiently accurate continuous decoder of the pair would therefore give the
+forbidden decoder with $d_N=2N+3$. This proves the second claim.\hfill$\square$
+
+The four-dimensional position does retain the marking on these slabs. The norm
+specifies the scale and $s$ up to \eqref{e8:17}, and inverting $f_0^3$ recovers $u$.
+The marked answers agree at \eqref{e8:17}. This proves sharpness for this input test.
+The proposition concerns a fixed linear compression in the specified normal
+coordinates and simultaneous recovery over a finite range of scales. The next
+argument treats the discounted displacement directly.
+
+\subsection{A scalar obstruction for constant-rank changes of coordinates}
+
+One might avoid the forecast pair and try to compute just the discounted translation
+$L^{-a_j}b_j$ from three position coordinates. We show that for the actual gain,
+tests and single preparation of this proof, such a replacement fails even for a
+smooth choice of the retained coordinates near the pole.
+
+\begin{proposition}\label{prop:rank} Increase the common base $L_*$ if necessary. Let
+$\pi$ be any $C^1$ map of constant rank at most three on a neighborhood of
+$0\in\mathbb R^4$, with values in a Euclidean space. For every sufficiently large $j$
+there is no function $V_j$, even discontinuous, satisfying
+\begin{equation}\label{e8:19}
+       |L^{a_j(s,u)}V_j(\pi(y_j(s,u)))-b_j(s,u)|\le1/256
+\end{equation}
+on the whole slab. The threshold in $j$ may depend on $\pi$. The choice of $L_*$ can
+be made independently of $\pi$.
+
+\end{proposition}
+\begin{proof}
+At clock 85 the incoming height is $\eta\,4^{-j-s}/16$. From 85 to 117 there are 32
+quarterings and from 117 to 120 three doublings, since the clock cutoff in
+\eqref{e8:4} is one on $[118,142]$. All are in the linear range for large $j$. Thus
+the value of $d$ at 120 is $2^{-58-2j-2s}$. For $0<s<1/2$ the first positive second
+test occurs $k=58+2j$ steps later. Before that step the scalar clock follows the
+zero-test rule, so the phase $\tau_k$ then is independent of $s,u$, lies in
+$[120,125)$ and tends to 125. Its next phase is
+\[
+ t_*=\tau_k+1-b_2(\tau_k)\big(1-\sigma(2^{1-2s}-1)\big).
+\]
+At that output $d=1$. All further increments up to the reads are one. Since this step
+ends $36+k$ steps after preparation, the exact exponent is
+\begin{equation}\label{e8:20}
+                       a_j=195.5+k-t_* .
+\end{equation}
+It is strictly increasing in $s$ on $(0,1/2)$, with derivative bounded below
+uniformly for large $j$ on any compact subinterval of that interval, since
+$b_2(\tau_k)\to1$.
+
+Choose a closed ball of radius $2d_0>0$ with center $z_0$ inside the open image under
+$e$ of $(1/8,3/8)\times\operatorname{int}Y$. Take a unit vector $w\in\ker D_0\pi$
+with $z_0\cdot w\ge0$. Use a $C^1$ constant rank chart at zero. In chart coordinates
+add a fiber vector of length proportional to $4^{-j}$ at the chart image of
+$4^{-j}z_0$, choosing the vector to have inverse differential $d_0 w$ at the origin
+before scaling. Inverting the chart yields points $4^{-j}z'_j$ with
+\[
+  \pi(4^{-j}z'_j)=\pi(4^{-j}z_0),\qquad
+  z'_j=z_0+d_0w+o(1).
+\]
+The $z'_j$ lie in the chosen ball for large $j$. Since $z_0\cdot w\ge0$,
+we have $|z'_j|^2-|z_0|^2\ge d_0^2/2$ eventually. Hence the two values
+of $s$, recovered from $|e|=\eta\,4^{-s}/16$, differ by at least
+$\frac12\log_4(1+d_0^2/(2|z_0|^2))$, independently of $\pi$. By \eqref{e8:20} their exponents differ by at least
+some $\Delta>0$ independent of $\pi$.
+
+The annulus choice in Section~\ref{eight:2} gives $1/128<|b_j|<1/64$, since all the
+changes of coordinates preserve that annulus. At each of these two inputs
+\eqref{e8:19} requires the norm of the \emph{same} vector to lie between
+$L^{-a_j}/256$ and $5L^{-a_j}/256$. Choose $L_*^\Delta>5$, taking the worse constant
+for the two signs. The two intervals are disjoint. This proves the claim. Increasing
+$L_*$ preserves all previous estimates and the linear growth conclusion with the
+corresponding common $c_8$.
+
+\end{proof}
+
+The single positive preparation at 85 and the option to start with zero incoming
+memory are essential here. Condition \eqref{e8:19} is a stated target for the vector
+before the final nonlinear transport. Neither the ability to reach some cap by other
+means nor the existence of an arbitrary seven-dimensional diffeomorphism implies
+\eqref{e8:19}. A compression such as $|y|^2$, singular at the origin, is outside the
+constant rank assertion. A construction using several stages of memory or different
+delays would also require a separate analysis.
+
 \section*{Scope of the computations}
-The proofs are analytic. The accompanying program checks matrix
-identities for the proposed blocks in \eqref{eq:24}, rational bounds,
-window patterns, the discount in \eqref{eq:20} and finite instances
-of the delay and derivative estimates. It checks both index sums
-from the fixed-point lists. For a polynomial model it compares two calculations of mixed derivatives through order eight.
-These checks do not certify the flows, the uniform estimates, the
-nonwandering set, the cycle or the surgery.
+\addcontentsline{toc}{section}{Scope of the computations}
+The accompanying Python program checks the proposed integral and dual
+actions, the rank calculations for the fillings, finite lists of traces
+and the index sums from the stated multipliers. For the two-register
+map it tests the sampling patterns, scalar delivery and mixed
+derivatives through order eight in a polynomial model. For the
+one-register map it checks delay margins, phase identities, transport
+order and the forecast formula with rational test data. The latter
+tests use a cubic step and nonlinear shears in place of the smooth
+windows and angular maps. The constructions of the flows, uniform
+regularity, nonwandering sets, cycles, entropy, smooth topology and
+dimension obstructions rest on the proofs above.
 
-\section*{Acknowledgments}
-The authors gratefully acknowledge the assistance of AI tools (Antigravity and Codex) in proof exploration, mathematical verification, and manuscript preparation. All mathematical statements, proofs, and conclusions have been independently verified by the authors, who take full responsibility for the content of this work.
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-
-\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
 \setlength{\itemsep}{4pt}
 \bibitem{Bowen}
@@ -1670,6 +2949,13 @@ J.~Llibre and V.~F.~Sirvent, \href{https://dml.cz/handle/10338.dmlcz/144853}{$C^
 
 \bibitem{Manning}
 A.~Manning, \href{https://doi.org/10.1007/BFb0121394}{Topological entropy and the first homology group}, in \emph{Dynamical Systems---Warwick 1974}, Lecture Notes in Mathematics \textbf{468}, Springer, 1975, 185--190.
+
+\bibitem{McM}
+C.~T.~McMullen, \href{https://people.math.harvard.edu/~ctm/home/text/class/harvard/275/24/html/home/course/course.pdf\#page=5}{Course notes, \emph{Fibering}}, Harvard University, p.~5.
+
+\bibitem{Milnor}
+J.~Milnor, \emph{Lectures on the $h$-Cobordism Theorem}, notes by
+L.~Siebenmann and J.~Sondow, Princeton University Press, Princeton, 1965.
 
 \bibitem{OAI}
 OpenAI, \href{https://github.com/openai/math/blob/main/preprints/A-C1-Counterexample-to-the-Entropy-Conjecture-September-25-2026/article.pdf}{A $C^1$ counterexample to the entropy conjecture}, preprint, September 25, 2026.

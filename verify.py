@@ -486,8 +486,363 @@ def check_jets():
           (len(pairs)*len(IDX), ORDER))
 
 
+# One-register construction in dimension eight (Sections 13-22 and Appendix A).
+
+
+def transpose(a):
+    return tuple(zip(*a))
+
+
+def tr(a):
+    return sum(row[i] for i, row in enumerate(a))
+
+
+def inv(a):
+    (a, b), (c, d) = a
+    assert a*d-b*c == 1
+    return ((d, -b), (-c, a))
+
+
+def pmul(a, b):
+    p = [0]*(len(a)+len(b)-1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            p[i+j] += x*y
+    return p
+
+
+def pairing_and_surgery():
+    identity = ((1, 0), (0, 1))
+    a = mm(((1, 1), (0, 1)), ((1, 0), (1, 1)))
+    assert a == ((2, 1), (1, 1))
+    assert inv(a) == ((1, -1), (-1, 2))
+    change = ((1, 4), (0, 1))
+    other = mm(mm(change, a), inv(change))
+    assert other != transpose(other)
+    for p in (a, inv(a), other):
+        dual = transpose(inv(p))
+        assert mm(transpose(p), dual) == identity
+        assert tr(p) == tr(dual) == 3
+    assert mm(transpose(other), inv(other)) != identity
+
+    # Suspension, Kunneth, fold and duality of the double.
+    angular = [1, 2, 0, 0]
+    position = [1, 0]+angular[1:]
+    half = [x+y for x, y in zip(position+[0], [0]+position)]+[0]*3
+    double = [x+y for x, y in zip(half, half[::-1])]
+    assert half == [1, 1, 2, 2, 0, 0, 0, 0, 0]
+    assert double == [1, 1, 2, 2, 0, 2, 2, 1, 1]
+    # Boundary of D^2 x punctured Q. In the MV map Y -> E + filling,
+    # ranks on H0,H1,H6 are 1 by connectedness, the clock and the sphere.
+    punctured = [1, 0, 2, 0, 0, 2, 0, 0]
+    exterior = [i+j for i, j in zip([0]+punctured, punctured+[0])]
+    filling = [1, 0, 0, 0, 0, 0, 1, 0, 0]
+    common = [1, 1, 0, 0, 0, 0, 1, 1, 0]
+    image = [1, 1, 0, 0, 0, 0, 1, 0, 0]
+    ker = [x-y for x, y in zip(common, image)]
+    final = [exterior[i]+filling[i]-image[i]+([0]+ker)[i]
+             for i in range(9)]
+    assert final == [1, 0, 2, 2, 0, 2, 2, 0, 1]
+    assert [double[i]-final[i] for i in range(9)] == [0,1,0,0,0,0,0,1,0]
+    assert sum(final) == 10
+    # Characteristic polynomial from Newton's identities and all-power
+    # cancellation checked on a long prefix, in an asymmetric basis.
+    poly = [1]
+    for block in [[1, -1]]*2 + [[1, -3, 1]]*4:
+        poly = pmul(poly, block)
+    coefs, traces = [1], [0]
+    x = y = identity
+    dual = transpose(inv(other))
+    for n in range(1, 129):
+        x, y = mm(x, other), mm(y, dual)
+        assert mm(transpose(x), y) == identity
+        assert tr(x) == tr(y) > 2
+        t = [1, 0, tr(x), tr(x), 0, tr(y), tr(y), 0, 1]
+        assert sum((-1)**j*m for j, m in enumerate(t)) == 2
+        traces.append(sum(t))
+        if n <= sum(final):
+            val = -sum(coefs[n-j]*traces[j] for j in range(1, n+1))
+            assert val % n == 0
+            coefs.append(val//n)
+    assert poly == coefs
+    print("PASS  integral actions, asymmetric duality, surgery ranks, polynomial, 128 traces")
+
+
+def scalar_checks():
+    # exp(1/3) < 1/(1-1/3), exp(2/3) > 1+2/3.
+    assert 1/(1-F(1, 3)) == F(3, 2)
+    assert F(4, 5)/(1+F(2, 3)) < F(1, 2)
+    for center in (50, 130):
+        for j in (-1, 1):
+            root = center+5*j
+            u = F(root-center, 10)
+            assert F(1, 3)-u*u/(1-u*u) == 0
+            bp = -2*u/(10*(1-u*u)**2)
+            assert bp == -j*F(8, 45)
+            assert 1-bp == (F(37, 45) if j == -1 else F(53, 45))
+    # C >= 2: all coefficients in C-2 of C^4-C^3-C^2-C are positive.
+    expansion = [sum((1 if i == 4 else -1)*comb(i, j)*2**(i-j)
+                     for i in range(max(1, j), 5)) for j in range(5)]
+    assert min(expansion) > 0
+    assert F(7, 2)-2*F(2, 128) > 3
+    assert 8*F(1, 128) < F(1, 8)
+    assert F(1, 16) < F(1, 8)
+    assert F(1, 4)*F(1, 4) == F(1, 16)
+    assert F(1, 16)+F(33, 64)**4 < F(1, 4)
+    assert F(1, 2)+F(1, 64) == F(33, 64) < F(3, 5)
+    assert F(3, 5)**4 < 1
+    assert F(5, 16)+F(1, 16) < F(1, 2)
+    # Bounds on the affine positive-radius fixed point for each extremal
+    # possible transition area, including a highly asymmetric gain.
+    for L in (5, 6, 19, 256, 997, 2**97):
+        for avg in (F(1, 16*L), F(1)):
+            y = F(1, 4)+avg/16
+            radius = (y-F(5, 256*L))/(1-F(1, 16))
+            assert F(1, 4) < radius < F(1, 2)
+            assert L*radius > F(1, 2)
+            assert y+(L*radius-F(5, 16))/(16*L) == radius
+
+    assert 60-8+1 <= 55 and 120-83+1 <= 40
+    assert 140-120+1 == 21 and 169-140 <= 30
+    assert 40+2*40+21+30 == 171
+    assert 2*100 <= 200+10 and 2*55+1 <= 200
+    assert 167-F(3, 4)-(85+F(3, 4)) == F(161, 2)
+    assert 9-81 < 0
+    assert 73-12 >= 50 and 87-73+1 <= 16
+    # Worst-case memory exponent is decreasing on k >= 50.
+    residual = lambda k: -8*k + 16 + 2*(k+16) + 171
+    assert residual(50) == -81 and residual(51)-residual(50) == -6
+    assert F(1, 64)+F(1, 2**81) < F(1, 4)
+    for b in (210, 211, 512, 10000):
+        for m in range(1, 257):
+            hi = (m+b)//2
+            assert 2*hi-b <= m < 2*(hi+1)-b
+            assert 2*(hi+m+1) <= 3*m+b+2
+            tail = lambda j: F(j+b+2, 2**j)
+            assert tail(m-1)-tail(m) == F(m+b, 2**m)
+    # For a potential full turn use the preceding period origin as zero.
+    # The additional two units allow a near-return rather than exact equality.
+    assert [400*j for j in range(-2, 3) if -20 <= 400*j <= 445] == [0, 400]
+    assert 445-(400-2)+1 < 55
+    assert 400-2 > 200+169
+    assert F(5, 4)/4 < 1
+    print("PASS  caps, roots, rounding, delay margins, gain, tails, near-return barriers")
+
+
+def step(t):
+    """Rational proxy for the flat step. Only endpoint and partition rules enter."""
+    t = max(F(0), min(F(1), t))
+    return t*t*(3-2*t)
+
+
+def mu(t):
+    z = t-160
+    if z <= 0:
+        return F(0)
+    if z >= 1:
+        return z-F(1, 2)
+    return z**3-z**4/2
+
+
+def samples(phi):
+    def weight(a):
+        return step(2*a+F(3, 2))-step(2*a-F(1, 2))
+    return [(i, weight(i+phi)) for i in (-1, 0, 1) if weight(i+phi)]
+
+
+def phase(t):
+    return step(2*t-F(667, 2))
+
+
+def move(point, s, sign, undo=False):
+    # Test with noncommuting shears on Q^3. Deliberately not a model of the
+    # sphere geometry. The t and t^2 dependence distinguishes order errors.
+    x, y, z = point
+    if (sign == -1) ^ undo:
+        z -= s*x*y
+        x -= s*s*y
+        y -= s*x
+    else:
+        y += s*x
+        x += s*s*y
+        z += s*x*y
+    return x, y, z
+
+
+def vec_add(a, b):
+    return tuple(x+y for x, y in zip(a, b))
+
+
+def scale(s, x):
+    return tuple(s*a for a in x)
+
+
+def transport(v, t, sign):
+    return move(move(v, phase(t), sign, True), phase(t+1), sign)
+
+
+def histories():
+    probe = (F(2, 7), F(-3, 11), F(5, 13))
+    zero = (F(0),)*3
+    hist = Counter()
+    for j in range(256):
+        phi = F(j, 256)
+        group = samples(phi)
+        hist[len(group)] += 1
+        assert sum(x for _, x in group) == 1
+        assert max(step(2*x) for _, x in group) == 1
+        if len(group) == 2:
+            a, b = (167+phi+i for i, _ in group)
+            assert b == a+1 and phase(a) == 0 and phase(b) == 1
+        # Include a reversal wholly inside the second wait. This tests (32)
+        # on a synthetic schedule using just the stated unit-speed condition.
+        for i, _ in group:
+            line = [k+phi for k in range(86, 131)]
+            line += [130+phi-F(1, 4), 130+phi+F(1, 3)]
+            line += [k+phi for k in range(131, 167+i+1)]
+            tq = line[-1]
+            assert 0 <= mu(tq) < 8
+            exps = [1-mu(t+1)+mu(t) for t in line[:-1]]
+            assert min(exps) >= 0 and max(exps) <= 1
+            assert sum(exps) == len(line)-1-mu(tq)
+            for sign in (-1, 1):
+                v = probe
+                for t in line[-5:-1]:
+                    v = transport(v, t, sign)
+                assert v == move(probe, phase(tq), sign)
+                # In a single-read passage the noncommuting final change
+                # may come after observation. Test the complete path too.
+                t = tq
+                while t <= F(669, 4):
+                    v = transport(v, t, sign)
+                    t += 1
+                assert v == move(probe, F(1), sign)
+    assert hist == {1:129, 2:127}
+    print("PASS  256 rational phases, endpoint weights, reversal and telescoping")
+
+    grid = [F(i, 8) for i in range(8)]
+    count = 0
+    for sign in (-1, 1):
+        # Powers are exact rational maps. Test short and long delays with
+        # independently varying phases, both signs, and every positive pair.
+        vals = [probe]
+        for _ in range(790):
+            vals.append(move(vals[-1], F(1), sign))
+        assert move(vals[1], F(1), sign, True) == probe
+        assert move(move(probe, F(1, 2), sign), F(1), sign) != \
+               move(move(probe, F(1), sign), F(1, 2), sign)
+        assert scale(F(1, 2), vec_add(vals[0], vals[1])) != vals[0]
+        for (N, M), early, prep, read in product(
+                ((79, 88), (249, 518)), grid, grid, grid):
+            obs, writes, reads = map(samples, (early, prep, read))
+            q0 = reads[0][0]
+            v = zero
+            for p0, beta in writes:
+                mix = zero
+                for (i, alpha), (q, gamma) in product(obs, reads):
+                    n, m = N+p0-i, M+q-p0
+                    assert 2*n-210 <= m <= 2*n+171
+                    # Sample i has code vals[1+i]. Propagate by n+m.
+                    assert (1+i)+(n+m) == N+M+1+q
+                    t = 167+read+q
+                    wanted = move(vals[1+i+n+m], phase(t), sign, True)
+                    assert m-1-mu(t) == M+q0-1-mu(167+read+q0)-p0
+                    mix = vec_add(mix, scale(alpha*gamma, wanted))
+                v = vec_add(v, scale(beta, mix))
+            for q, _ in reads:
+                assert move(v, phase(167+read+q), sign) == vals[N+M+1+q]
+            count += 1
+    assert count == 2048
+    print("PASS  2048 nonlinear transport cases, both signs, wrong-order controls")
+
+
+def fixed_points():
+    # Contraction or expansion in trapping time, determined by each block.
+    entries = {}
+    for side, period, north, late in product((1, -1), (0, 1), (0, 1), (0, 1)):
+        for clock, choices in ((45, ((0, 0),)), (125, ((0, 3), (1, 0), (-1, 2)))):
+            for direction, regdim in choices:
+                u = late+4*(clock == 125)+regdim
+                key = side, 200*period+clock+10*late, north, direction
+                entries[key] = u if side == 1 else 8-u
+    assert len(entries) == 64
+    assert sum((-1)**u for u in entries.values()) == 0
+    south = {k:v for k,v in entries.items() if not k[2]}
+    assert len(south) == 32
+    # New disk x S^6 in forward time. Minus tube in inverse time.
+    final = list(south.values()) + [0, 6, 8, 7]
+    assert len(final) == 36
+    assert [final.count(u) for u in range(9)] == [5, 6, 2, 2, 4, 2, 3, 7, 5]
+    assert sum((-1)**u for u in final) == 2
+    for j in (0, 1):
+        assert south[(1, 55+200*j, 0, 0)] == 1
+        assert south[(1, 125+200*j, 0, 0)] == 7
+        assert (167+200*j+88) % 400 == (55+200*(1-j)) % 400
+    assert samples(F(0)) == [(0, 1)]
+    assert F(3, 2)/4 < 1 and F(1, 2)*2 == 1
+    print("PASS  64 original, 32 retained, 4 new, Lefschetz sum 2, cycle timing")
+
+
+def projected_forecast():
+    # (43) and (46). Units of height are eta, and d uses eta/128.
+    assert F(4, 4**3)/4 == F(1, 4**3)
+    assert F(1, 16)*128*2**3/4**32 == F(1, 2**58)
+    # Exact proxies for 2^(-2s) with 0<s<1/2, no approximation to a power.
+    for j in (1, 8, 135, 1024):
+        k = 58+2*j
+        for w in (F(9, 16), F(7, 11), F(3, 4), F(8, 9)):
+            d = F(128, 16*4**j)*w
+            for clock in range(86, 121):
+                d *= 2 if clock >= 118 else F(1, 4)
+            assert d*2**(k-1) < F(1, 2) < d*2**k == w < 1
+            assert d*2**(k+1) > 1
+        # Every synthetic t_* checks the exact phase identity for (46).
+        for a in range(129):
+            t_star = F(125)+F(a, 128)
+            for wait in range(39, 45):
+                tq = t_star+wait
+                if abs(tq-167) < F(3, 4):
+                    m = 36+k+wait
+                    assert m-1-mu(tq) == F(391, 2)+k-t_star
+    assert F(1, 128)-F(1, 256) == F(1, 256)
+    assert F(1, 64)+F(1, 256) == F(5, 256)
+    assert F(1, 128) < F(3, 256) < F(1, 64)
+    # (44) uses the terminal K on the compact core for integer powers.
+    # Here move(t=1) plays that role. Negative powers test the sign.
+    probe = (F(3, 10), F(1, 3), F(-4, 7))
+    def power(x, n, sign):
+        for _ in range(abs(n)):
+            x = move(x, F(1), sign, n < 0)
+        return x
+    tested = 0
+    for sign, offset, i in product((-1, 1), (-9, -1, 0, 1, 11, 37), range(128)):
+        phi = F(i, 128)
+        N = 50
+        q0 = samples(phi)[0][0]
+        m0 = 2*N+offset+q0
+        a = m0-1-mu(167+phi+q0)
+        b = move(probe, phase(167+phi+q0), sign, True)
+        value = (F(0),)*3
+        active = []
+        for ell in range(m0-2, m0+3):
+            z = ell-a-F(15, 2)
+            weight = step(2*z+F(3, 2))-step(2*z-F(1, 2))
+            if weight == 0:
+                continue
+            active.append((ell-2*N-offset, weight))
+            raw = move(b, phase(167+z), sign)
+            value = vec_add(value, scale(weight, power(raw, 2*N-ell, sign)))
+        assert active == samples(phi)
+        assert value == power(probe, 2*N-m0, sign)
+        tested += 1
+    assert tested == 1536
+    print("PASS  1536 forecast reconstructions, shell scaling, exact exit exponents")
+
+
 def main():
     check(sys.version_info >= (3, 8), "Use Python 3.8 or newer")
+    check(__debug__, "Run without -O so that assertions are active")
+    print("Dimension 14: two registers")
     check_homology()
     check_geometry()
     check_phases()
@@ -495,6 +850,12 @@ def main():
     check_registers()
     check_fixed_data()
     check_jets()
+    print("Dimension 8: one register")
+    pairing_and_surgery()
+    scalar_checks()
+    histories()
+    fixed_points()
+    projected_forecast()
     print("PASS (finite arithmetic checks only)")
 
 
