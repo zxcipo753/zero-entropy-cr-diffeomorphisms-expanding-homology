@@ -23,4 +23,7 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   month: 12
-doi: "10.5281/zenodo.25679288"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25679288"
+    description: "Archived paper and verification program for the invariant-measure result on the double."

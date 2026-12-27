@@ -69,6 +69,16 @@ def check_homology():
     dual = [eye(1), eye(1), AINV, blocks(eye(1), AINV), eye(1)]
     for x, y in zip(t, dual):
         check(mm(tuple(zip(*x)), y) == eye(len(x)), "inverse transpose")
+    # The displayed A is symmetric. Conjugate it by integral shears so that
+    # replacing the dual action by the inverse alone is detectable.
+    for k in range(2, 11):
+        u, v = ((1,k),(0,1)), ((1,-k),(0,1))
+        mat = mm(mm(u,A),v)
+        inv = mm(mm(u,AINV),v)
+        # Dual basis changes by the inverse transpose.
+        dual_mat = mm(mm(tuple(zip(*v)),AINV),tuple(zip(*u)))
+        check(mm(tuple(zip(*mat)),dual_mat) == eye(2), "dual basis")
+        check(dual_mat != inv, "detect missing transpose")
     full = t + [()]*5 + dual[::-1]
     check(len(full) == 15 and full[2] == A and full[12] == AINV, "degrees")
     a = blocks(*full)
@@ -88,8 +98,15 @@ def check_homology():
     for factor in [[1, -1]]*8 + [[1, -3, 1]]*4:
         expected = poly_mul(expected, factor)
     check(coeff == expected, "characteristic polynomial")
+    # Given the surgery argument, remove exactly H1 and H13.
+    sc = [() if i in (1,13) else block for i,block in enumerate(full)]
+    check(len(blocks(*sc)) == 14 and sc[2] == A, "surgery action")
+    check(sum((-1)**i*len(x) for i,x in enumerate(sc)) == 2, "new Euler characteristic")
+    for k in range(1,17):
+        check(sum((-1)**i * sum(row[l] for l, row in enumerate(power(x,k)))
+                  for i,x in enumerate(sc)) == 2, "surgery Lefschetz number")
     check(1 + 7 + 2*3 == 14, "dimension")
-    print("Integral action: rank 16, H2 action A, (x-1)^8 (x^2-3x+1)^4")
+    print("Double: total rank 16, H2 action A, (x-1)^8 (x^2-3x+1)^4")
 
 
 def check_geometry():
@@ -100,13 +117,15 @@ def check_geometry():
     check(2*6*ell*1500 == 6*ell*3000 < F(16, 9), "tube margins")
     check(F(3, 128) < F(1, 32) and F(1, 16)+pi_hi/32 < F(1, 4),
           "codes and compression")
-    check(F(8, 10)/F(5, 2) < F(1, 2), "clock bump using e > 5/2")
+    # e^(2/3) > 1+2/3, e^(1/3) < 1/(1-1/3).
+    check(F(4,5)/(1+F(2,3)) < F(1,2) and 1/(1-F(1,3)) == F(3,2),
+          "clock derivative and amplitude margins")
     for c in (2, 3, 47, 10**5, 10**27):
         eta = F(1, 128*c**4)
-        eps, delta = eta/4, eta/128
+        delta = eta/128
         check(8*delta == eta/16 < eta/8 < eta/4 < eta/2 < eta < F(1, 16),
               "nested polar cutoffs")
-        check(eps + F(1, 16) < F(1, 8), "smoothed polar neighborhood")
+        check(F(7,2) - 2*c*pi_hi*eta/4 > 3, "full read from southern cap")
         err = c*eta
         for _ in range(3):
             err = c*(err+eta)
@@ -205,66 +224,41 @@ def check_phases():
           (len(wp), len(wp), len(rp), len(wp)**2*len(rp)))
 
 
-def bilinear_certificate(fn, x0, y0, expected):
-    """Check all four translated coefficients of an explicitly bilinear slack."""
-    c = fn(x0, y0)
-    dx, dy = fn(x0+1, y0)-c, fn(x0, y0+1)-c
-    mixed = fn(x0+1, y0+1)-dx-dy-c
-    check((c, dx, dy, mixed) == expected and min(expected) > 0, "bilinear slack")
-    for x, y in product((0, 1, 73, 10**8), repeat=2):
-        check(fn(x0+x, y0+y) == c+dx*x+dy*y+mixed*x*y, "translated expansion")
-
-
 def check_delays_and_series():
     check(87-8 < 100 and 60-8 < 55 and 120-83+1 <= 40, "initial stretches")
-    check(40+21+30 <= 100 and 169-140 < 30 and 73-12 > 50 and 87-73+1 <= 16,
+    check(40+2*40+21+30 == 171 and 169-140 < 30 and 87-73+1 <= 16,
           "terminal stretches")
-    bilinear_certificate(lambda n,d: 200*d*(n+1)-d*(n+40)-100,
-                         1, 10, (3490, 1990, 359, 199))
-    bilinear_certificate(lambda m,d: 200*d*(m+1)-(d+1)*m-2*d-56,
-                         1, 10, (3913, 1989, 397, 199))
-    bilinear_certificate(lambda a,j: (4*j+100)*a-16-j*(a+17)-10,
-                         50, 2000, (270974, 6100, 133, 3))
-    w = F(0)
-    for m in range(1, 513):
-        w = F(3, 2)*w+1
-        check(w == 2*(F(3, 2)**m-1) <= 2**(m+1), "stall recursion")
-    for n in (101, 200, 10000):
-        for d in (10, 60, 110):
-            check(F(5, 4)*F(2)**(d-2)*F(4)**(55-n) <= F(2)**(d-n+55),
-                  "first loss to preparation")
-    # Use exponents of two to avoid allocating the extremely large real gains.
-    # Test H_*=2^h, L_*=2^(h(J+1)+2), an instance of the strict gain margin.
-    for d, h, r, m in product((10, 75, 200), (1, 13), (1, 2, 5, 32, 1000),
+    check(38-12 == 26 and -26*10+16+2*16+171 == -41 < -10,
+          "old register at a read")
+    check(2*100 <= 200 and 2*55+1 <= 200, "lower strip bound")
+    check(2*200+45 <= 450 < 600 and 140-120 == 60-40 == 20 < 600,
+          "clock lift bounds")
+    check(F(5,4)/4 < 1, "first loss estimate using 2^D >= 4/delta")
+    # Logarithms of gains and derivative costs, in base two.
+    # Model H_* = 2^h and L_* = 2^(3h/2+10) with a strict geometric margin.
+    for d, h, r, m in product((10, 75, 200), (1, 13), (1, F(3,2), 2, 32, 1000),
                               (1, 2, 81, 200, 10**6)):
-        j = 200*d
-        lq = r*(j+1)*h
-        lg = r*((j+1)*h+2)
-        check(lq-lg < -r, "geometric ratio")
-        for n in (max(1, (m+j-1)//j-1), m, j*(m+1)):
-            check(m <= j*(n+1) and n <= j*(m+1), "admissible pair")
+        width = d+200
+        lo, hi = max(1,(m-171+1)//2), (m+width)//2
+        check(0 <= hi-lo <= F(width+171,2), "strip length")
+        check(2*(hi+1)-width > m, "last possible past time")
+        check(lo == 1 or 2*(lo-1)+171 < m, "first possible past time")
+        log_l = r*(F(3*h,2)+10)
+        ratio = F(3,2)*r*h-log_l
+        check(ratio < -r, "geometric ratio")
+        for n in (lo, (lo+hi)//2, hi):
+            check(2*n-width <= m <= 2*n+171, "admissible pair")
             for order in (0, 1, r):
-                e = (1-m)*lg+order*(n+m+1)*h
-                row = 2*lq+(m-1)*(lq-lg)
-                check(e <= row and (e == row) == (n == j*(m+1) and order == r),
-                      "unequal-delay jet exponent")
-        check((4*j+100)*lg == r*((4*j+100)*(lg//r)), "linear in order")
-    for m in (0, 1, 5, 27, 100, 512):
-        partial = sum((i+1)*F(1, 2)**(i-1) for i in range(1, m+1))
-        check(6-partial == F(2*m+6, 2**m), "after-row tail")
-    for n, b, eps in product((1, 11, 217), (F(2), F(13, 3)), (F(1, 128), F(1, 2**44))):
-        radius = eps/b**(n+1)
-        check(radius*b**(n+1) == eps, "mollification error")
-        for order in (1, 2, 5, 12):
-            check(radius**8 / radius**(8+order) == b**(order*(n+1))/eps**order,
-                  "eight-dimensional kernel scaling")
-    print("Delays: bilinear slacks, stall comparison, row exponents to r=1000, tails, scales")
+                cost = (1-m)*log_l+order*(n+m+1)*h
+                row = log_l+r*(F(width,2)+1)*h+m*ratio
+                check(cost <= row, "row majorant")
+        check(2*log_l == r*(3*h+20), "growth linear in order")
+    print("Delays: strip endpoints, contraction budget, selected row exponents up to order 1000")
 
 
 def check_registers():
-    # Exact rational mock scalar codes of either sign. Discount cancellation
-    # is coordinatewise. Old-data exponents are checked separately above.
-    eps = F(1, 2**18)
+    # Test one coordinate. In the model the old part is nonzero, the gains
+    # after the contraction stage are all maximal, and each code is exact.
     weights = ((F(1),), (F(1, 9), F(8, 9)), (F(3, 5), F(2, 5)))
     cases = 0
     for mat, n, m in product((A, AINV), (75, 81, 205), (82, 106, 219)):
@@ -273,12 +267,11 @@ def check_registers():
             check(mm(power(mat, q-i), power(mat, i)) == power(mat, q),
                   "common early label")
         for alpha, beta, gain in product(weights, weights, (4, 19)):
-            # A rational representative with two different smoothing errors.
             target = F(-1 if mat == AINV else 1, 64)
-            result = 0
-            prediction = sum(w*(target+(-1)**u*eps) for u,w in enumerate(alpha))
-            check(abs(prediction-target) <= eps and abs(prediction) < F(1, 32),
-                  "convex code average")
+            c = n-16
+            result = F(gain)**(-2*c-260+16)
+            old = result*gain**m
+            check(0 < old <= F(gain)**(-41), "residual register")
             for j in range(n, q):
                 result *= gain
                 check(abs(result) < F(1, 4), "identity before addition")
@@ -286,18 +279,51 @@ def check_registers():
                     independent = 0
                     for u, weight in enumerate(alpha):
                         past, future = j-u, q-j
-                        check(past+future == q-u, "common N at both preparations")
-                        independent += weight*(target+(-1)**u*eps)*F(gain)**(1-future)
+                        check(past+future == q-u, "common code length")
+                        independent += weight*target*F(gain)**(1-future)
                     result += beta[j-n]*independent
-                check(abs(result) <= F(1, 32), "intermediate sum")
-            check(result == prediction and abs(result-target) <= eps,
-                  "discount, gain and overlap")
-            check(result/gain != prediction and result*gain != prediction, "shift sensitivity")
+                check(abs(result) <= F(1, 32)+old, "intermediate sum")
+            check(result == target+old, "discount, gain and overlap")
+            check(result/gain != target+old and result*gain != target+old,
+                  "shift sensitivity")
             cases += 1
-    for gain in (2, 3, 7, 256, 10**12):
-        check(F(1+256*gain**2, gain) <= 257*gain <= gain**10, "inverse at 130")
-        check(F(1, gain**10)+F(1, 32) < F(1, 4), "old data margin")
-    print("Registers: %d rational deliveries for both matrices, overlap and inverse bounds" % cases)
+    for gain in (257, 258, 10**6, 10**12):
+        check(F(1+256*gain**2, gain) <= 257*gain <= gain**2, "radial inverse")
+        check(F(1, gain**10)+F(1, 32) < F(1, 4), "linear range")
+    print("Registers: %d exact scalar deliveries with old data and both signs" % cases)
+
+
+def check_fixed_data():
+    # Input: fixed-point list, signs of the multipliers and the two
+    # connections of Section 8 and the surgery description of Section 12.
+    for sign in (-1,1):
+        u = F(sign,2)
+        check(F(1,3)-u*u/(1-u*u) == 0, "simple phase")
+        slope = -2*u/(10*(1-u*u)**2)
+        check(1-slope == F(45+8*sign,45), "clock multiplier")
+    check(2*F(3,5)**4 < 1 and F(17,32) < F(3,5), "north surgery neighborhood")
+    check((55+200*2) % 600 == 455 and (255+200*2) % 600 == 55, "clock cover")
+    # Numbers of expanding directions at 0, +r_L e and -r_L e.
+    indices, removed = Counter(), Counter()
+    for inverse, copy, pole, late in product((0,1), range(3), (0,1), (0,1)):
+        for unstable in [late]+[7+late+i+j for i,j in product((3,0,2), repeat=2)]:
+            indices[14-unstable if inverse else unstable] += 1
+            if not inverse and pole == 1:
+                removed[unstable] += 1
+    check(sum(indices.values()) == 240 and set(indices) <= set(range(15)), "fixed count")
+    check(sum((-1)**i * n for i,n in indices.items()) == 0, "index cancellation")
+    check(indices[1] > 0 and indices[13] > 0, "saddle dimensions")
+    check(sum(removed.values()) == 60, "removed plus-north points")
+    sc = indices-removed+Counter({0:1,12:1})
+    check(sum(sc.values()) == 182 and sum((-1)**i*n for i,n in sc.items()) == 2,
+          "post-surgery count and index sum")
+    check(167-125 == 42 and 255-167 == 88, "connection times")
+    check(reads(F(0)) == [(0,0,True),(0,1,True)], "simultaneous full reads")
+    check(F(3,2)/4 < 1 and F(1,2)*2 == 1, "height and trigger thresholds")
+    for k in range(1, 65):
+        radius = F(1, 2**k)
+        check(2*radius-1 <= 0 and 2*radius == F(1, 2**(k-1)), "past at 125")
+    print("Fixed data: clock slopes, 240 and 182 points, index sums 0 and 2, cycle timings")
 
 
 # Two independent routes to the jets at (0,0) of a toy summand in (16).
@@ -467,6 +493,7 @@ def main():
     check_phases()
     check_delays_and_series()
     check_registers()
+    check_fixed_data()
     check_jets()
     print("PASS (finite arithmetic checks only)")
 
