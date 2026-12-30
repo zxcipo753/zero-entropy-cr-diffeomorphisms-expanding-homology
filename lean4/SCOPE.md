@@ -2,7 +2,7 @@
 
 [Zero-entropy Cʳ diffeomorphisms with expanding integral homology at every finite order](https://doi.org/10.5281/zenodo.25681829) · Qian Peng and Peiwei Wu
 
-paper_complete: false
+scope: stage1_core_skeleton
 
 Theorem 1 concerns the smooth manifold M₈ = #₂(S² × S⁶) # #₂(S³ × S⁵). The Lean development computes the graded integral model and proves dynamical implications used in the argument. Applying both to the **same** diffeomorphism requires the manuscript's geometric constructions. The bundle alone does not prove Theorem 1 or the claimed counterexamples to Bowen's Problem 12.
 

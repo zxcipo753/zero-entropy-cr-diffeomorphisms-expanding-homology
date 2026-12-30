@@ -231,7 +231,7 @@ def check_delays_and_series():
     check(38-12 == 26 and -26*10+16+2*16+171 == -41 < -10,
           "old register at a read")
     check(2*100 <= 200 and 2*55+1 <= 200, "lower strip bound")
-    check(2*200+45 <= 450 < 600 and 140-120 == 60-40 == 20 < 600,
+    check(2*200+45 == 445 < 600 and 140-120 == 60-40 == 20 < 600,
           "clock lift bounds")
     check(F(5,4)/4 < 1, "first loss estimate using 2^D >= 4/delta")
     # Logarithms of gains and derivative costs, in base two.
@@ -613,11 +613,15 @@ def scalar_checks():
     residual = lambda k: -8*k + 16 + 2*(k+16) + 171
     assert residual(50) == -81 and residual(51)-residual(50) == -6
     assert F(1, 64)+F(1, 2**81) < F(1, 4)
+    # Each derivative costs D^(2n+m), with 2n+m <= 2m+B.
     for b in (210, 211, 512, 10000):
         for m in range(1, 257):
             hi = (m+b)//2
             assert 2*hi-b <= m < 2*(hi+1)-b
             assert 2*(hi+m+1) <= 3*m+b+2
+            assert 2*hi+m <= 2*m+b
+            lo = max(1, (m-171+1)//2)
+            assert hi-lo+1 <= 1+(b+171)//2
             tail = lambda j: F(j+b+2, 2**j)
             assert tail(m-1)-tail(m) == F(m+b, 2**m)
     # For a potential full turn use the preceding period origin as zero.
@@ -781,6 +785,42 @@ def fixed_points():
     assert samples(F(0)) == [(0, 1)]
     assert F(3, 2)/4 < 1 and F(1, 2)*2 == 1
     print("PASS  64 original, 32 retained, 4 new, Lefschetz sum 2, cycle timing")
+
+    # Released second wait. At a positive fixed radius the cutoff is
+    # one. A reference passage uses only the zero plateau, for either
+    # register design. Count the new labels by their unstable indices.
+    assert F(1, 64)+F(1, 4**81) < F(1, 16)
+    assert F(1, 32)+F(1, 257**10) < F(1, 16)
+    assert 16*F(1, 16)-1 == 0 and 16*F(1, 8)-1 == 1
+    assert F(1, 8) < F(1, 4)
+    kept = [u for key, u in south.items() if key[-1] == 0]
+    assert Counter(kept) == {0: 4, 1: 4, 7: 4, 8: 4}
+    for k in (1, 2, 3, 9, 32, 101):
+        new = kept + [0, 6] + [8, 7]*k
+        assert len(new) == 18+2*k
+        assert sum((-1)**u for u in new) == 2
+    assert 2*3*2*4 == 48 and 48-3*4+2 == 38
+    for dim, periods in ((8, 2), (14, 3)):
+        # For each period the retained south phases have unstable
+        # dimensions 0, 1, dim-1, dim in trapping time, on either side.
+        southern = [0, 1, dim-1, dim]*(2*periods)
+        assert sum(u%2 for u in southern) == 4*periods
+        for k in (1, 2, 3, 9, 32, 101):
+            minus = [dim, dim-1]*k
+            for plus, trace in (([0, 1], 0), ([0, dim-2], 2)):
+                labels = southern + minus + plus
+                assert len(labels) == 8*periods+2+2*k
+                assert sum((-1)**u for u in labels) == trace
+                assert len(labels) == 2*sum(u%2 for u in labels)+trace
+                assert len(labels) >= 8*periods + trace
+        assert 8*periods+4 == (20 if dim == 8 else 28)
+    for k0 in (50, 61, 100, 10**6):
+        m = 2*(k0+16)+171
+        assert -2*k0-12*26+16+m == -93 < -81
+    for gain in (5, 17, 256, 10**6):
+        assert max(16, gain, 4) < gain**2
+        assert (gain**2)**4 == gain**8
+    print("PASS  release thresholds, dip, paired cycles, counts and indices in both dimensions")
 
 
 def projected_forecast():

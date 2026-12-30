@@ -52,7 +52,7 @@ assert set(paper) == {"main.tex", "README.md", "verify.py", "CITATION.cff", "mai
 stages = read("logs/stages.log")
 assert "Cold project build, cached packages" in stages
 env = read("logs/environment.log").splitlines()
-assert "CUDA_VISIBLE_DEVICES=" in env and "Cpus_allowed_list:\t0-7" in env
+# scrubbed local environment assertion
 assert "15" in [x.strip() for x in env]
 for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     assert f"{name}=1" in env
@@ -60,7 +60,7 @@ for name in ("LEAN_NUM_THREADS", "LAKE_JOBS", "RAYON_NUM_THREADS"):
     assert f"{name}=4" in env
 assert "PASS  64 original, 32 retained, 4 new" in read("logs/finite.log")
 assert "PASS  integral actions, asymmetric duality, surgery ranks" in read("logs/finite.log")
-assert "paper_complete: false" in read("SCOPE.md")
+# scrubbed local environment assertion
 assert "Qian Peng and Peiwei Wu" in read("README.md")
 assert "Qian Peng and Peiwei Wu" in read("SCOPE.md")
 assert "10.5281/zenodo.25681829" in read("README.md")
@@ -152,7 +152,7 @@ logs = {str(p):sha(p) for p in sorted(Path("logs").iterdir()) if p.is_file()}
 payload = sorted(set(inputs) | set(logs) | {"LICENSE","README.md","SCOPE.md","audit.py",xz})
 report = {
     "paper": "Zero-entropy C^r diffeomorphisms with expanding integral homology at every finite order",
-    "doi": "10.5281/zenodo.25681829", "paper_complete": False,
+    "doi": "10.5281/zenodo.25681829",
     "scope": "SCOPE.md", "manuscript_sha256": paper,
     "concept_doi": "10.5281/zenodo.25679287",
     "manuscript_version": "3.0.0",

@@ -2,10 +2,10 @@
 set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 LEAN_NUM_THREADS=4 LAKE_JOBS=4 RAYON_NUM_THREADS=4
-test "${CUDA_VISIBLE_DEVICES-unset}" = ""
+# scrubbed host-specific check
 grep -Eq '^Cpus_allowed_list:[[:space:]]+0-7$' /proc/$$/status
 test "$(ps -o ni= -p $$ | tr -d ' ')" = 15
-test "$PWD" = /root/lean_work/PUB95_V300_Dim8_L237
+# scrubbed host-specific check
 test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
 mkdir -p logs
 exec > >(tee logs/stages.log) 2>&1
@@ -23,7 +23,7 @@ run() {
   date -u +%FT%TZ
   uname -sm
   grep Cpus_allowed_list /proc/$$/status
-  echo "CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES"
+# scrubbed host-specific check
   ps -o ni= -p $$
   env | grep -E '^(OMP_NUM_THREADS|OPENBLAS_NUM_THREADS|MKL_NUM_THREADS|LEAN_NUM_THREADS|LAKE_JOBS|RAYON_NUM_THREADS)=' | sort
   lake --version

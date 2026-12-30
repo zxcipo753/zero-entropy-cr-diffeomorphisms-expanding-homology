@@ -17,26 +17,26 @@
 \allowdisplaybreaks[1]
 \title{Zero-entropy $C^r$ diffeomorphisms with expanding\\integral homology at every finite order}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 27, 2026}
+\date{December 28, 2026}
 
 \begin{document}
 \maketitle
 \vspace{-1.2em}
 
 \begin{abstract}
-On the simply connected eight-manifold
-$\#_2(S^2\times S^6)\,\#\,\#_2(S^3\times S^5)$ we construct, for each
-positive integer $r$, a zero-entropy $C^r$ diffeomorphism in a single
-isotopy class. The action on second integral homology has spectral
-radius $(3+\sqrt5)/2$. The nonwandering set consists of exactly
-$36$ hyperbolic fixed points, and four saddles form a heteroclinic cycle.
-This answers both parts (b) and (c) of Bowen's Problem~12 negatively
-in dimension eight. A single three-dimensional register controls
-two successive motions on a suspended page of the figure-eight open book.
-In a second construction, on a simply connected $14$-manifold,
-we also determine the minimum entropy in the smooth isotopy class.
-In both constructions the logarithmic derivative growth rates in
-the two time directions are linear in $r$.
+For each integer $r\ge1$ we construct a zero-entropy $C^r$
+diffeomorphism of the simply connected closed eight-manifold
+$\#_2(S^2\times S^6)\,\#\,\#_2(S^3\times S^5)$ with spectral radius
+$\lambda=(3+\sqrt5)/2$ on second integral homology.
+The nonwandering set consists of hyperbolic fixed points, whose number
+can be prescribed to be any even integer at least $20$. There are
+two disjoint heteroclinic cycles of four saddles each. This answers
+parts (b) and (c) of Bowen's Problem~12 negatively. All the maps are isotopic to one smooth
+diffeomorphism of entropy $\log\lambda$, the smooth minimum in its class.
+The logarithmic derivative growth rates in both directions are linear in $r$.
+The construction uses a single three-dimensional register to follow
+two successive meridians of a suspended page of the figure-eight open book.
+A two-register construction gives the same entropy gap in dimension $14$.
 \end{abstract}
 
 \section{Entropy in a fixed isotopy class}\label{sec:1}
@@ -76,15 +76,28 @@ $C^r$ isotopy class of that diffeomorphism contains a $C^r$ diffeomorphism $F_r$
  \htop(F_r)=0,\quad R(F_r)=R(F_r^{-1})=c_8r.
 \]
 The set $\Omega(F_r)=\operatorname{Fix}(F_r)$ consists of exactly
-$36$ hyperbolic points. Four distinct saddles lie on a heteroclinic cycle.
+$36$ hyperbolic points. There are two disjoint heteroclinic cycles,
+each through four distinct saddles of alternating unstable dimensions
+$1$ and $7$.
+
+More generally, the same conclusions hold with $36$ replaced by
+any prescribed even integer $N\ge20$, with the same reference map,
+basis and $c_8$. One can also realize both rates with $c_8/4$ in
+place of $c_8$. The reference map can be chosen to have entropy
+$\log\lambda$, the minimum in its smooth isotopy class.
 \end{theorem}
 
-The representative may depend on $r$. Taking the next integer order
-also gives membership in any prescribed finite H\"older class of order
-greater than one. The least dimension of a simply connected closed example
-with expanding homology and finite hyperbolic nonwandering set lies between
-$5$ and $8$ (Section~\ref{eight:11}). Dimensions $5$, $6$ and $7$ remain
-open in this class.
+The representative may depend on $r$ and $N$. We give the
+$36$-point construction first. It uses a clock whose speed depends
+only on position and phase. A second rule lets large register values
+pass through a wait without stopping. On the trapping blocks this
+leaves every complete passage unchanged. After surgery the rule
+removes sixteen fixed points. The parity restriction
+comes from the Lefschetz number $2$. We do not assert minimality of $20$.
+For simply connected closed examples with a finite hyperbolic
+nonwandering set and expanding homology our arguments bound the
+least dimension between $5$ and $8$ (Section~\ref{eight:11}). The lower bound of
+eight for separate controls in that section has additional hypotheses.
 
 \subsection{Two constructions and their entropy bounds}
 
@@ -108,7 +121,7 @@ such that
 The set $\Omega(F_r)=\operatorname{Fix}(F_r)$ consists of finitely many
 hyperbolic points. Every orbit converges to a fixed point in each time
 direction, and every invariant probability is supported on the fixed points.
-There is a heteroclinic cycle of six saddles.
+There are two disjoint heteroclinic cycles of six saddles each.
 \end{theorem}
 
 \begin{corollary}\label{cor:min}
@@ -120,14 +133,15 @@ zero-entropy $C^r$ diffeomorphism $g$ in the class, $r\ge1$ integral, satisfies
 \]
 \end{corollary}
 
-Theorem~\ref{thm:sc} gives both of these statements on a simply
-connected $14$-manifold by surgery on the double of
-Theorem~\ref{thm:main}. The lower bound on derivative growth applies
-to Theorem~\ref{thm:eight} as well, by the same area argument.
-Yomdin's theorem \cite{Yomdin} bounds the smooth entropy below by
-$\log\lambda$ in both dimensions. We prove attainment of this smooth
-bound in dimension $14$ only. Section~\ref{sec:11.3} treats exact
-regularity for that construction.
+Theorem~\ref{thm:sc} gives both statements on a simply connected
+$14$-manifold by surgery on the double of Theorem~\ref{thm:main}.
+The same lower bound for both derivative growth rates applies to
+Theorem~\ref{thm:eight}. In both dimensions Yomdin's theorem
+\cite{Yomdin} gives the smooth lower bound $\log\lambda$.
+We attain it on the doubles and after surgery. In dimension eight
+the key is to open up the fixed point of $A$ on the torus without
+introducing entropy on the new collar. We also treat nonintegral
+and exact orders in Sections~\ref{sec:11.3} and~\ref{eight:variants}.
 
 \subsection{The role of cycles}
 
@@ -164,8 +178,9 @@ a future position. Gogolev \cite[Sections~6--8]{Gnote} treats all finite
 orders for noninvertible maps. His Remark~8.1 exhibits nonwandering points
 outside the recurrent set, and Remark~8.4 asks about finiteness of the
 periodic points of each period. Here even the union over all periods is
-finite. His workshop abstract \cite[p.~2]{Gtalk} mentions a possible
-invertible modification in dimension $60$ without giving its proof.
+finite. His workshop abstract \cite[p.~2]{Gtalk} announces an
+invertible modification in dimension $60$. The abstract supplies
+neither a proof nor a description of the nonwandering set.
 
 Two earlier constructions of the authors address different parts of the
 problem. In \cite{PWfinite} eight positions contribute to the homological
@@ -178,11 +193,23 @@ extension on the double from \cite[Sections~7, 9 and~11]{PWfinite}.
 We give the full argument. The new dynamical issue is to rule out returns
 of nearby orbits, including returns to the places where the clock stops.
 
-For simply connected manifolds of dimension at least six and positive homological entropy, Wang and
-Wilkinson \cite[Theorem~1.1]{WW} obtain smooth fitted representatives of
-powers whose entropy approaches the homological bound along a subsequence,
-with bounded additive error for all positive powers. Here we keep one isotopy
-class and vary differentiability.
+For smooth diffeomorphisms of simply connected closed manifolds
+of dimension at least six with positive homological entropy,
+Wang and Wilkinson \cite[Theorems~1.1 and~1.2]{WW} give fitted
+representatives of powers with bounded additive error, tending to
+zero along a subsequence. When all peripheral phases are one, as
+here, they obtain exact attainment for every sufficiently large power.
+For our simply connected examples even the first power admits a
+smooth minimizer by the realization theorem of Shub and Sullivan
+\cite[p.~111]{SS}. Indeed, take the free integral homology as a
+based complex with zero differential. The end groups are $\mathbb Z$,
+the adjacent groups vanish, and the action represents the graph
+class by K\"unneth and duality. Dropping signs in the matrices
+leaves spectral radii at most $\lambda$, since $|A^{-\mathsf T}|$
+is $A$ with the coordinates exchanged. See also
+\cite[Section~2]{WW}. Our direct construction gives the smooth
+minimizers before surgery as well, with a prescribed local model
+along the surgery circle.
 
 \subsection{How the dimension drops from fourteen to eight}
 
@@ -195,6 +222,14 @@ where its angular label changes before the second motion. One vector
 suffices if we transport it by this very change of label. Since the change
 is nonlinear, we must put all predictions in the same coordinates
 \emph{before} averaging.
+
+The other difficulty is that an orbit which never returns can still
+be approached by returning segments. On the shorter clock such a
+segment might wind once. A completed passage would put its endpoint
+near the north pole. Nearness of the two endpoints would then put
+its start in a cap from which the clock cannot even cross the first
+wait. The two simple roots of the clock equation play different
+roles in this argument.
 
 Sections~\ref{sec:2}--\ref{sec:surgery} give the two-register proof.
 Sections~\ref{eight:2}--\ref{eight:10} give the one-register proof,
@@ -932,7 +967,7 @@ X)\subset\operatorname{int}\mathcal X$.
 
 \begin{proposition}\label{prop:stop}
 For either sign and every orbit starting in $\mathcal X$, the lifted
-clock of $E_P$ satisfies $-20\le t_j-t_0\le450$ for every $j\ge0$.
+clock of $E_P$ satisfies $-20\le t_j-t_0\le445$ for every $j\ge0$.
 \end{proposition}
 \begin{proof}
 Fix a complete passage of $E_P$ in $\mathcal X$. Index the samples by integers $j$ and
@@ -1010,7 +1045,7 @@ Thus $e_1=0$ there, and the clock cannot cross the next $45$.
 From any initial phase, take the first multiple of $200$ strictly
 above it. If the clock reaches that boundary, it overshoots by less
 than one. It can then complete at most one passage and go at most
-$45$ beyond the following boundary. This gives the upper bound
+$45$ beyond the following boundary. Thus $200+200+45=445$ gives the upper bound
 even if some boundary is never reached. A backward excursion from
 the initial phase is possible only within its initial wait, of length
 $20$, by the endpoint property in Section~\ref{sec:5}.
@@ -1034,7 +1069,7 @@ for a stopped clock.
 
 \begin{lemma}\label{lem:fixed}
 On $\mathcal X$, the nonwandering set of $E_P$ consists exactly of
-the following fixed points, with phases given modulo $200$:
+the following fixed points, with phases given modulo $200$.
 \begin{center}
 \begin{tabular}{@{}ccc@{}}
 \toprule
@@ -1051,7 +1086,7 @@ All are hyperbolic.
 Consider a sequence of returns as above and lift the initial clocks
 to converge to $t$. By Proposition~\ref{prop:stop} the terminal
 clocks converge to the very same lift $t$, since neither $600$ nor
-$-600$ is in $[-20,450]$. If $t$ is outside the two open waits,
+$-600$ is in $[-20,445]$. If $t$ is outside the two open waits,
 each nearby starting clock moves a definite distance to the right
 and cannot return near $t$. Indeed the increment is uniformly positive
 on a small interval about $t$, and by monotonicity at fixed position
@@ -1301,6 +1336,13 @@ Traversing its connections with arbitrarily small jumps near the
 saddles gives chains from every point of a connecting orbit back
 to itself. None of these nonstationary points is nonwandering.
 
+The construction also works in the minus copy in inverse time:
+the backward pole history is unchanged, the two reads at 167
+still use the south pole estimate \eqref{eq:10}, and the height
+flow is independent of $P$. Reversing the arrows gives a second
+cycle for $F_r$, disjoint from the first. The unstable dimensions
+$1,13$ are interchanged.
+
 \section{Integral homology of the double}\label{sec:9}
 
 The corrections in \eqref{eq:22} and the signed flow are isotopic to the identity, so
@@ -1526,7 +1568,7 @@ can be chosen simply connected.
 The clock separates the observations and prevents near returns.
 Its homotopy class, however, can be killed by surgery. The circle
 $\{(t,p_+,0,0)\}$ in the plus half has a common trapping neighborhood,
-whereas the cycle of Section~\ref{sec:cycle} stays in the south.
+whereas both cycles of Section~\ref{sec:cycle} stay in the south.
 The point of the next construction is to put the entire isotopy,
 including the smooth minimizer, in the same form on a tube around
 this circle.
@@ -1628,7 +1670,7 @@ strict trapping. Thus the finite-order map retains exactly the original
 fixed points outside $N$ and acquires two hyperbolic fixed points
 with multipliers $1/4$ and $\exp(\pm1)$. There are $240-60+2=182$
 fixed points, since $N$ contained the north-pole points of just one
-half. The cycle is unchanged.
+half. Both cycles are unchanged.
 The derivative argument of Section~\ref{sec:10} applies with
 the same $c$, since the two points giving the lower bounds are
 outside $N$. For the smooth initial map, recurrence gives the same
@@ -1698,16 +1740,66 @@ ball. In this construction $R=R_1$ denotes a register map, while $R(F_r)$ still 
 We use the classical open book of the figure-eight knot in $S^3$, with page a
 once-punctured torus and homological return $A$. See \cite{McM}. Equivalently use the
 open book obtained from the disk by a positive Hopf plumbing and a negative one along
-a spanning arc of the annulus. The open book stabilization theorem preserves the
-ambient $S^3$. The page has one boundary circle and the twist curves intersect once.
+a spanning arc of the annulus. Stabilization with either sign preserves the
+ambient $S^3$ \cite[Definition~2.19 and Corollary~2.21]{Etnyre}. The page has one boundary circle and the twist curves intersect once.
 With a choice of basis and return convention their opposite twists act by
 \[
  \begin{pmatrix}1&1\\0&1\end{pmatrix}
  \begin{pmatrix}1&0\\1&1\end{pmatrix}=A.
 \]
-A cyclic reordering gives a conjugate product. We use only this elementary instance of the open book theorem.
+A cyclic reordering gives a conjugate product.
 
-Use a smooth return equal to the identity near the page boundary. In the mapping
+\begin{lemma}[A page return with minimal entropy]\label{lem:page}
+In this open book one can take a smooth return $J$ equal to the
+identity near the page boundary, with $\htop(J)=\log\lambda$.
+\end{lemma}
+\begin{proof}
+Use coordinates $(x,y)$ modulo one on a torus. Replace the origin
+by its circle of directions, using polar coordinates $(r,u)$, and
+adjoin a collar $-1\le r\le0$. Choose a smooth nondecreasing lift
+$d:\mathbb R\to\mathbb R$ with $d(x+1)=d(x)+1$, zero near zero
+and with derivative supported in a small interval about $1/2$
+modulo one. For $0\le t\le1$ put $d_t(x)=(1-t)d(x)+tx$ and compose
+\[
+ (x,y)\longmapsto (x,y+d_t(x))\longmapsto
+                 (x+d_t(y+d_t(x)),y+d_t(x)).
+\]
+At $t=0$ these are the two opposite twists about the coordinate
+circles at $1/2$. They give the stated monodromy since the two
+twist curves meet once and their regular neighborhood fills the
+page up to a collar.
+
+Near zero the composite is linear with symmetric positive definite matrix
+\[
+             A_t=\begin{pmatrix}1+t^2&t\\t&1\end{pmatrix}.
+\]
+Set $B_t=\log A_t$, using the smooth symmetric logarithm. The lifted
+linear germ is the time-one map of
+\[
+ \dot r=r q_t(u),\qquad \dot u=B_tu-q_t(u)u,\qquad
+ q_t(u)=\langle B_tu,u\rangle.
+\]
+On the added collar multiply this field by a smooth nonnegative
+function of $r$ equal to one near $0$ and zero near $-1$. The time-one
+maps agree as germs across $0$, since sufficiently small radii stay in
+the uncut region for the whole unit of time, uniformly in $t$.
+This extends the path by diffeomorphisms fixed near the new boundary,
+starting with the identity on the added collar. Use its endpoint for $J$.
+
+On the collar $q_1$ is nondecreasing, strictly so wherever the field
+is active away from eigendirections, since its derivative before the
+cutoff is $2|B_1u-q_1(u)u|^2$. On each eigendirection the radius is
+monotone. Thus every recurrent point there is fixed. Off the closed
+collar the dynamics is conjugate to $A$ on the punctured torus.
+Every ergodic probability is therefore supported on a fixed point or
+is measurably isomorphic to a torus measure giving zero mass to the
+origin. The torus rectangle estimate of Section~\ref{sec:11.2} and
+the variational principle give the upper bound. Collapsing the
+collar gives $A$ as a factor, with entropy $\log\lambda$ by the
+same estimate and Manning's inequality.
+\end{proof}
+
+Use this return in the open book. In the mapping
 torus run the unit suspension field, cutting it off to zero in the identity collar
 before extending it by zero over the binding neighborhood. Delete a thin outer collar
 of the page, leaving a subpage with boundary still in the identity region and with
@@ -1716,7 +1808,10 @@ it by a short closed time interval about time zero, rounding its corners in the
 identity region. Call this smooth three-dimensional domain $U$. For $P=A,A^{-1}$ let
 $K_{P,s}$ be the time $s,-s$ ambient maps respectively, and $K_P=K_{P,1}$. The
 terminal maps preserve $U$, act by $P$ on $H_1(U)=\mathbb Z^2$ and are inverse to one
-another. The other reduced homology groups vanish.
+another. The other reduced homology groups vanish. On the unrounded
+product the terminal maps are $J^{\pm1}$ on the subpage times the
+identity on the short interval. Rounding removes only fixed points.
+In particular $\htop(K_P|_U)\le\log\lambda$.
 
 There is a two-sided collar of $\partial U$ with $K_P$ acting as a product in the
 normal coordinate. On the two time faces choose opposite signs of the invariant time field so that both normals point inward.
@@ -1969,7 +2064,7 @@ $r$ of each summand including the outside factor is bounded by
 Here are details ensuring one exponential base works at all orders. Use covariant
 derivatives on the product cylinder with its product connection, and Euclidean
 derivatives on the register. All positive order step derivatives of $G,G^{-1}$ are
-bounded by periodicity, and those of $R$ are bounded on the invariant small ball. For
+bounded by periodicity, and those of $R$ are bounded on the invariant ball $|v|\le1/64$. For
 any of these maps $J$, take a common $D>2$ larger than the first derivative bounds.
 Then $\|\nabla^{j-1}dJ^k\|\le C_jD^{jk}$ for $j\ge1$. In the chain rule for $J\circ
 J^k$ the order-$j$ derivative of $J^k$ is multiplied only by $dJ$. All other products
@@ -1985,17 +2080,19 @@ $C_jD^{j(2n+m)}$. For the future factor use the smooth bounded function
              \gamma(\tau)L^{\mu(\tau)-8}C(\tau)^{-1}v
 \]
 where inverse denotes evaluation of the inverse diffeomorphism. All derivatives on
-the line times the small ball are bounded with constants depending on $r,L$ only. The
+the line times $|v|\le1/64$ are bounded with constants depending on $r,L$ only. The
 positive order derivatives of $T_m$ cost at most $C_jD^{jm}$. The same product rule
-for the outer functions and $\alpha(S_n)$ proves \eqref{e8:8}, for example with
-$H=D^2$. No bound on the absolute value of a lifted clock is needed.
+for the outer functions and $\alpha(S_n)$ gives the sharper bound
+$C_{r,L}L^{9-m}D^{r(2n+m)}$, since every derivative costs at most
+a factor $D^{2n+m}$. This implies \eqref{e8:8} with $H=D^2$.
+No bound on the absolute value of a lifted clock is needed.
 
-At fixed $m$, $n\le(m+B_0)/2$ and $n+m+1\le3m/2+B_0/2+1$. Take $L=L_*^r$ with
-$L_*>2H^{3/2}$, with further lower bounds in Section~\ref{eight:6} and
-Appendix~\ref{eight:app}. The sum of the bounds beyond $m=M_0$ is at most
+For each $m$ there are at most $1+(B_0+171)/2$ admissible $n$,
+and $2n+m\le2m+B_0$. Take $L=L_*^r$ with
+$L_*>2D^2$, with further lower bounds in Section~\ref{eight:6} and
+Appendix~\ref{eight:app}. The sum of the sharper bounds beyond $m=M_0$ is at most
 \[
- C'_{r,L}\sum_{m>M_0}(m+B_0)2^{-m}
-       = C'_{r,L}(M_0+B_0+2)2^{-M_0}.
+ C'_{r,L}\sum_{m>M_0}(D^{2r}/L)^m \le C'_{r,L}2^{-M_0}.
 \]
 Uniform convergence through order $r$ proves $C^r$ regularity on the entire cylinder.
 The factor $\beta$ makes the periodic join smooth. In particular one has not
@@ -2038,6 +2135,14 @@ moves points within the small ball.
 
 \subsection{Agreement of the predictions}
 
+\begin{lemma}[Delivery in a common coordinate system]\label{lem:deliver8}
+In a complete passage the incoming vector at each positive read
+is within $\eta$ of the code of its ideal meridian, and the height
+after the last read exceeds $3$. Throughout the second wait every
+outgoing register has norm at most $1/64+L^{-81}$.
+\end{lemma}
+
+\begin{proof}
 Fix a complete passage in $\mathcal X$. Let $i_0,p_1$ be the first positive
 observation and preparation, and $u_*$ the angle at $i_0$. For each positive read $q$
 the target is
@@ -2086,11 +2191,21 @@ is $C(t_q)$ by telescoping. Therefore
 Increase the common $L_*$ so this is less than $\eta$ for every $r$, and take
 $L_*>4$. At least one read weight is at least $1/2$, making its strength one.
 Section~\ref{eight:3} now puts the position at height greater than 3 immediately
-after the last read. Up to and through the next first wait the position contracts
+after the last read. The second wait precedes all transports, so
+the intermediate bound above gives the asserted register bound.
+\end{proof}
+
+Up to and through the next first wait the position contracts
 toward the north pole, $e_1=0$, and the lifted clock cannot pass the next 45.
 
 \section{Why a clock of length 400 suffices}\label{eight:7}
 
+\begin{lemma}[No winding on a near return]\label{lem:wind}
+On any sequence of positive-length orbit segments in $\mathcal X$
+whose endpoints converge to the same point, the lifted clock
+displacement tends to zero.
+\end{lemma}
+\begin{proof}
 In the lifted dynamics every segment starting in $\mathcal X$ satisfies
 \begin{equation}\label{e8:11}
                       -20\le t_j-t_0\le445.
@@ -2121,6 +2236,7 @@ quarters the radius to below $5/16$. Through the preceding first wait the radius
 stays below 1. The scalar barrier at its \emph{later} root $b-145$ now prevents the
 segment from reaching $b$. Using the later root covers initial clocks just above
 $b-155$. This contradicts displacement tending to 400.
+\end{proof}
 
 \subsection{Returns within a wait}
 
@@ -2145,7 +2261,7 @@ change could not be reversed. Hence a root is necessary. Similarly the register
 radius iterates an increasing scalar map, since there are no inputs or transports in
 a wait. At positive fixed radius, monotonicity of the direction height and strict
 increase except at $\pm e$ force one of these two directions. Direct substitution
-gives exactly the following list in each 200 units:
+gives exactly the following list in each 200 units.
 \begin{equation}\label{e8:12}
  \begin{array}{c|c|c}
  \text{Phase}&\text{Position}&\text{Register}\\\hline
@@ -2365,13 +2481,19 @@ $\phi^{-88}(1)\in(3/2,2)$. The next 88 ordinary steps starting with the one at 1
 have unit clock increments, since every starting height is above $3/2$ and below 2.
 At 255 the height equals 1, the clock thereafter stays at 255, and radius and
 register contract to zero. This gives $w_0\to u_1$. Translate by 200 to complete the
-cycle. These connections avoid both modifications.
+cycle. In the minus copy repeat this argument in inverse time,
+using $B$ and $T$ for $P=A^{-1}$. The two endpoint tests still
+use a label in $BU$ and $u_{\rm out}$, and the transport again
+preserves the small ball. Reversing this cycle gives a second
+one for $F_r$, with unstable dimensions $7,1$. The cycles are
+disjoint and avoid both modifications.
 
 \subsection{Derivative growth}
 
-For a fixed diffeomorphism $F$ the limit of $j^{-1}\log\sup_x\|DF^j(x)\|$ is the
-maximum log spectral radius at the fixed points when these support all invariant
-probabilities. Indeed for each block length $k$, subadditivity of
+When every invariant probability of a $C^1$ diffeomorphism $F$
+of a closed manifold is supported on a common finite set of
+fixed points, $R(F)$ equals the maximum log spectral radius of the
+derivative at those points. Indeed for each block length $k$, subadditivity of
 $a_j(x)=\log\|DF^j(x)\|$, summed over all $k$ offsets, gives
 \[
  k a_j(x)\le\sum_{i=0}^{j-1}a_k(F^ix)+O_k(1)\quad(j\ge k).
@@ -2490,15 +2612,223 @@ Lefschetz number 2. In \eqref{e8:12} the surviving points cancel in phase pairs.
 new minus circle gives opposite indices and the two plus extrema have positive
 indices. This checks the sign of the surgery. The path in
 Sections~\ref{eight:8}--\ref{eight:9} gives the common smooth
-reference and isotopy. This completes the proof of Theorem~\ref{thm:eight}.
+reference and isotopy for the $36$-point example.
 
-For the derivative lower bound, take the two embedded factor spheres
+For the derivative lower bound at integral orders $s\ge1$, take the two embedded factor spheres
 representing the generators of $H_2(M_8;\mathbb Z)$. Subdivide them into
 finitely many smooth parametrized pieces. Pairing with dual forms as in
 Section~\ref{sec:11.1} gives \eqref{eq:26} for any $C^s$ representative
 and its inverse. In particular both rates for a zero-entropy representative
 are at least $(s/2)\log\lambda$.
 
+
+\subsection{A smooth minimizer before and after surgery}\label{eight:min}
+
+Take the smooth map at \eqref{e8:13} in both trapping directions
+on $M_0$. Its recurrent points in either trapping direction have
+zero register and are at a pole or on the equator, by strict
+contraction of the register and the height dynamics. On the equator
+the angular map is $B=\exp(Z)K_P$ on $U$. The collar field can be
+and is chosen in the inward normal direction with nonnegative speed.
+At any point moved by this flow, $\xi$ decreases strictly, since
+the field is supported in the open collar of intermediate levels.
+It follows that on the recurrent set the angular dynamics agrees
+with $K_P$. More precisely, the zero set of $Z$ in $U$ is compact
+and $K_P$-invariant, and contains the recurrent angular points.
+By Lemma~\ref{lem:page} the entropy on it is at most $\log\lambda$.
+The clock is stationary. The trapping and ergodic measure argument
+of Section~\ref{sec:11.2} gives the global upper bound.
+
+The minus correction and the plus surgery at the smooth endpoint
+affect only the two northern tubes in their respective trapping
+directions. A recurrent orbit in either tube is fixed, and any
+ergodic measure giving both tubes measure zero sees the former map
+on a full-measure invariant set. Thus the same bound holds on $M'$.
+The reverse bound follows from \eqref{eq:26} on $M'$ and from
+Yomdin's theorem and the degree-two block on $M_0$.
+In particular, no isotopy of a fitted representative relative to
+the surgery tube is needed.
+
+\subsection{Prescribing the fixed-point count and the rates}\label{eight:variants}
+
+During the second wait of a complete passage the register stays
+far below its positive fixed radius.
+We use the gap between these two scales to remove its fixed points.
+
+\begin{lemma}[Releasing the clock]\label{lem:release}
+In each trapping block one may delete the two nonzero register
+choices in the second row of \eqref{e8:12}, preserving all complete
+passages in that block and the other fixed germs. The resulting
+embeddings admit the same normalization and surgery and preserve
+both cycles.
+\end{lemma}
+\begin{proof}
+Let $\chi(w)=\sigma(16|w|-1)$. In the last operation of \eqref{e8:9}
+use $G_{w,\theta}$ in place of $G$, with $w=v'$ the \emph{outgoing}
+register. Here $G_{w,\theta}$ is \eqref{e8:4} with
+\[
+                  b_2(t)\quad\hbox{replaced by}\quad
+                      (1-\theta\chi(w))b_2(t),\qquad 0\le\theta\le1 .
+\]
+Keep $G$ itself in the predictor \eqref{e8:7}. For fixed $w$ the
+clock derivative bound is unchanged, so the operation is invertible
+by recovering the base with $G_{w,\theta}^{-1}$. In fact the change
+is a smooth postcomposition on targets,
+\[
+                (y,w)\longmapsto (G_{w,\theta}G^{-1}y,w).
+\]
+It changes only the clock, since both output phases for any affected
+step lie in $[121,141]$ modulo $200$, where $s=1$. Thus the path
+preserves $\mathcal B$ and each northern tube. Append it to the
+trapping path \emph{before} tube normalization. Its velocity cut
+off by $\chi_X$ realizes it on the images in $\mathcal K$.
+Let $P_\theta$ be the resulting postcomposition and $I_\theta$
+the flow of the same velocity localized inside $N$.
+The paths of images of $N$ stay in a compact subset of
+$\operatorname{int}N$ because only the clock changes. Choose the
+local cutoff to equal one on those paths. Then
+$I_\theta E_P=P_\theta E_P$ on $N$. With the notation of
+Section~\ref{eight:8}, the normalized continuation is
+\[
+          D_1^{-1}J_1^{-1}I_\theta^{-1}P_\theta E_P .
+\]
+It is constant on $N$ and only changes targets of $P_\theta E_P$
+inside $N$. The two-sided composition and surgery therefore apply.
+We analyze the trapping maps $P_\theta E_P$ before normalization.
+
+Compare the two orbits from the same sample in $[0,1)$.
+They agree up to the second wait. If they reach it, the position
+is a nonpole, since crossing the first wait required an early radius
+above $5/4$ and ordinary steps preserve nonpoles. Thus the
+\emph{unmodified} orbit completes the passage by capped doubling.
+Lemma~\ref{lem:deliver8} applied to that orbit gives
+$|v'|\le 1/64+L^{-81}<1/16$ at every step of the second wait.
+Induction now gives equality of the two passages. The barrier
+at the next first wait is unchanged. This argument requires no
+prediction of the modified clock.
+
+At $\theta=1$ the excursion bounds and Lemma~\ref{lem:wind} follow
+unchanged. For a return within the second wait the register radius
+still evolves by $r\mapsto s_0(Lr)$, so its limiting value is $0$
+or $r_L$. In the latter case both endpoint radii tend to $r_L>1/4$
+and monotonicity keeps every intermediate radius above $1/8$.
+The clock then advances by one throughout, a contradiction.
+In the former case every radius stays below $1/16$ for large
+indices, by the same monotonicity. The old proof applies there
+and the germ at each retained point is unchanged. The connections
+use only registers of norm at most $1/64$ during the second wait.
+\end{proof}
+
+There are now $2\cdot2\cdot2\cdot2=16$ surviving southern points,
+counting the two halves, periods, waits and phases. The plus surgery
+adds two. In inverse time on the minus tube replace the circle
+field by
+\[
+                 \dot\theta=-\sin(k\theta)/k,\qquad k=1,2,\ldots .
+\]
+Its $2k$ simple zeros alternate between multipliers $e^{-1}$ and $e$
+for the time-one map, and the intervals between them have no
+recurrent or nonwandering points. First scale the original circle field down to zero, then turn on
+the new field with the same cutoff. This gives a smooth isotopy
+on that tube, disjoint from the surgery. Thus the
+same reference class realizes $18+2k$ points with both rates
+unchanged. Conversely, hyperbolic fixed points have indices $\pm1$,
+so their number must be even when they are the entire fixed set
+in this class.
+
+For the smaller rates make one more choice in Section~\ref{eight:5}.
+On $[0,73]$ use $\ell=-2$ with a dip to $-14$ on $[12,38]$,
+interpolating on $[11,12]$ and $[38,39]$. Use $-2$ also at the
+period seam and adjust the adjacent interpolations accordingly.
+At least $26$ of the $k_0$ initial contractions occur in the dip.
+Thus the exponent of old memory in Lemma~\ref{lem:deliver8} is at most
+\[
+             -2k_0-12\cdot26+16+m\le -312+219=-93 .
+\]
+All predictions and their discounts are unchanged. The only change
+of multipliers is from $L^{-8}$ to $L^{-2}$ at the first wait in
+trapping time. Since $L>4$, the maximum in either direction is now
+$L^2$, even if the positive register radii are retained. This gives
+the asserted $c_8/4$ with the very same base $L_*$.
+
+Finally, at $s=k+\alpha$ as in Section~\ref{sec:11.3}, interpolation
+in a finite atlas gives the summand bound
+$C_{s,L}L^{9-m}D^{s(2n+m)}$ by the estimates of Section~\ref{eight:5}.
+Use $L=L_*^s$. The series converges in $C^{k,\alpha}$, and the
+fixed-base flows and their localizations have that regularity in
+both directions. The isotopies are continuous in this norm as well.
+The input is a norm limit of smooth sums. In the smooth flow
+formulas one may first substitute these sums, then pass to the
+limit uniformly in the compact time interval by the product and
+chain rules. For compositions use the uniform bounds on the
+$C^{k,\alpha}$ norms of the inner maps to approximate the outer
+map first.
+For exact order, including integer orders, use the conjugacy of
+Section~\ref{sec:11.3} in a ball near the surviving southern
+first-wait point, disjoint from its image and from the modified tubes.
+For clarity, the exact-order isotopy also works in the full
+H\"older norm. Shrink the ball $B$ so that $B,F(B),F^{-1}(B)$
+lie in the smooth first-wait chart and $B$ misses both other sets.
+For the shear $T_\tau$ the conjugate on $B$ is $F T_\tau^{-1}$
+and on $F^{-1}(B)$ it is $T_\tau F$. Elsewhere it is $F$.
+The inverse shear depends smoothly on $(y,\tau,b_s(y_1))$ with the
+last entry treated as a parameter, by inversion along the second
+coordinate. Substitution of this fixed H\"older function gives
+norm continuity in $\tau$ on both pieces by the product rule,
+and the inverse path has the same description with $F^{-1}$.
+This argument applies also to Section~\ref{sec:11.3}.
+The conjugation preserves the counts, cycles and rates, completing
+the proof of Theorem~\ref{thm:eight}.
+
+\paragraph{Two registers.}
+The same change in the second wait reduces the counts in dimension
+$14$ to $48$ on the double and $38$ after the surgery of
+Section~\ref{sec:surgery}. Use
+$1-(1-\chi(v'_0))(1-\chi(v'_1))$ in place of $\chi(w)$.
+Indeed, for each register that meets its auxiliary window $\zeta_i$,
+take that sample as $q$ in Section~\ref{sec:7}, even if $\gamma_i=0$.
+The clock still has unit speed throughout the read region, and
+\eqref{eq:20} merely acquires a factor $\zeta_i(t_q)\le1$.
+If there is no such sample all inputs to that register vanish
+during preparation, and any actual read gives the time bound for
+old memory. Thus both outgoing norms during the second wait are
+at most $1/32+L^{-10}<1/16$ on complete passages. A positive
+limiting fixed radius for either register again forces unit speed
+on returning segments. The connections in either half use norms at most $1/32$
+there. The release acts only on the clock, so the same target
+localization applies. There remain $2\cdot3\cdot2\cdot4=48$ points
+and the plus surgery replaces $12$ of them by two. The surviving
+southern first-wait points give the same rates.
+
+\paragraph{Counts in both dimensions.}
+Write $p=2$ or $3$ for the number of periods on the clock in
+dimension $8$ or $14$, respectively. With the second wait released,
+one can prescribe every even count at least $8p+4$ on either
+the double or the surgered manifold. Indeed, keep the $8p$
+southern points. On the double normalize both northern tubes
+and use the circle fields with frequencies $1$ and $k$ there.
+After surgery use the two sphere extrema in place of the first
+circle pair. In dimension $14$ the minus normalization is
+Section~\ref{sec:surgery} applied to the inverse on the minus
+copy. At \eqref{eq:smooth} the same polar and register contractions
+hold for both signs. The localized corrections are supported
+inside that tube and can be applied in inverse time even after
+the plus surgery. Each is joined to the identity by its defining
+flow, and the circle fields use $\theta=2\pi t/(200p)$.
+Thus the class and rates are unchanged, and the count is
+$8p+2+2k$ for $k\ge1$.
+
+For comparison, suppose the nonwandering set consists of hyperbolic
+fixed points and includes the saddles of two disjoint cycles with the
+indicated lengths and unstable dimensions. If $n_o$ counts points
+of odd unstable dimension, then $n_o\ge4p$. For the square of the
+map the local index is $(-1)^u$ at a point of unstable dimension
+$u$. Real unstable eigenvalues square to numbers above one, and
+nonreal pairs contribute positive determinants. There are no other
+fixed points of the square. Hence in these classes the count is
+$2n_o$ on the double and $2n_o+2$ after surgery. In particular the
+lower bounds after surgery are $18$ and $26$ under this cycle
+hypothesis.
 
 \section{Dimension bounds and separate controls}\label{eight:11}
 
@@ -2534,10 +2864,27 @@ inside the unit disk, contradicting bounded traces. This is the part of
 the cancellation argument of \cite{LS} needed here.
 \end{proof}
 
-In dimension five the matrices $A$ and $A^{-\mathsf T}$ in degrees two
-and three would cancel in every alternating trace. Thus the trace test
-alone cannot exclude dimension five. In dimension six, \emph{under the
-same bounded-Lefschetz hypothesis}, for an orientation-preserving
+In dimension five consider the first possible rank for expansion.
+Suppose the manifold is simply connected, $b_2=2$ and the total
+spectral radius exceeds one. Let $D$ be the action on the free part
+of $H_2$ and $\epsilon$ the degree. Duality gives $\epsilon D^{-\mathsf T}$
+on $H_3$ in dual bases. Since $|\det D|=1$, the expanding eigenvalue
+of one block forces a unique eigenvalue of modulus greater than one
+in each block. Bounded Lefschetz numbers require these two eigenvalues
+to agree, by the pole argument. Both blocks have determinant $\det D$,
+so their traces agree as well. Since
+$\operatorname{tr}(\epsilon D^{-\mathsf T})=\epsilon\operatorname{tr}(D)/\det D$
+and a zero trace would preclude expansion, we get $\det D=\epsilon$.
+Conversely, this equality makes the two characteristic polynomials
+identical. For $\epsilon=1$ expansion then requires
+$|\operatorname{tr}D|\ge3$, giving spectral radius at least $\lambda$.
+The pair $A,A^{-\mathsf T}$ attains this algebraic bound and cancels
+in every alternating trace. For $\epsilon=-1$ the least possible
+absolute trace is one, giving the smaller algebraic bound
+$(1+\sqrt5)/2$, realized by the companion matrix of $x^2-x-1$.
+These statements concern the matrices alone.
+
+In dimension six, \emph{under the same bounded-Lefschetz hypothesis}, for an orientation-preserving
 diffeomorphism of a simply connected closed manifold the multiset
 of eigenvalues off the unit circle on $H_3$ must equal the multiset
 union of those on $H_2$ and $H_4$. Indeed the pole argument applied to
@@ -2891,9 +3238,16 @@ The annulus choice in Section~\ref{eight:2} gives $1/128<|b_j|<1/64$, since all 
 changes of coordinates preserve that annulus. At each of these two inputs
 \eqref{e8:19} requires the norm of the \emph{same} vector to lie between
 $L^{-a_j}/256$ and $5L^{-a_j}/256$. Choose $L_*^\Delta>5$, taking the worse constant
-for the two signs. The two intervals are disjoint. This proves the claim. Increasing
-$L_*$ preserves all previous estimates and the linear growth conclusion with the
-corresponding common $c_8$.
+for the two signs. The two intervals are disjoint. This proves the claim.
+
+Explicitly, put $M_R=\max_{P,s}\operatorname{Lip}(R_s)$ and take
+the smaller of the two values of $\Delta$. It suffices to choose
+\[
+           L_*>\max\{4,\,2D^2,\,(M_R/\eta)^{1/81},\,5^{1/\Delta}\}.
+\]
+The slab, the ball and hence $\Delta$ were fixed before this choice.
+Neither the projection nor the regularity order nor the prescribed
+fixed-point count enters the bound.
 
 \end{proof}
 
@@ -2915,7 +3269,9 @@ derivatives through order eight in a polynomial model. For the
 one-register map it checks delay margins, phase identities, transport
 order and the forecast formula with rational test data. The latter
 tests use a cubic step and nonlinear shears in place of the smooth
-windows and angular maps. The constructions of the flows, uniform
+windows and angular maps. The additional arithmetic checks cover
+the release thresholds, the modified gain and sample counts for
+the circle fields. The constructions of the flows, uniform
 regularity, nonwandering sets, cycles, entropy, smooth topology and
 dimension obstructions rest on the proofs above.
 
@@ -2938,7 +3294,7 @@ two reads and the cancellation of successive coordinate changes.
 To apply these results to a single map $F_r$ requires the geometry of
 Sections~\ref{eight:2}--\ref{eight:10}. The $C^r$ smoothing, the manifold surgery, the identification
 of the induced action, the classification of nonwandering points and
-the construction of the cycle remain in the proofs above. Thus the
+the construction of the cycles remain in the proofs above. Thus the
 formalization is partial, as detailed in \texttt{lean4/SCOPE.md}.
 
 For the two-register calculation, the auxiliary predicate \texttt{aligned}
@@ -2950,6 +3306,11 @@ instead uses \texttt{window\_unique} to deduce this vanishing from the
 advance and support hypotheses on the specified clock, then applies
 \texttt{v2\_delivery}. The sample identities on the selected row remain
 hypotheses.
+
+The $36$ labels refer to the original clock and gain. The smooth
+page return and the further choices of clock, count and gain in
+Sections~\ref{eight:min}--\ref{eight:variants} are proved here on paper,
+as are the reduced counts for two registers.
 
 The companion uses Lean 4.35.0 and Mathlib revision \texttt{56a00585}.
 The 44 Lean files contain 42 project modules and two inspection scripts.
@@ -2973,6 +3334,11 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 R.~Bowen, \href{https://bowen.pims.math.ca/problem/problem-12/}{\emph{Rufus Bowen's Notebook}, Problem~12},
 Pacific Institute for the Mathematical Sciences, online transcription and
 \href{https://bowen.pims.math.ca/images/Rufus-9-14_3.png}{manuscript page}.
+
+\bibitem{Etnyre}
+J.~B.~Etnyre, \href{https://etnyre.math.gatech.edu/preprints/papers/oblec.pdf}{Lectures on open book decompositions and contact structures},
+in \emph{Floer Homology, Gauge Theory, and Low-Dimensional Topology},
+Clay Math. Proc. \textbf{5}, Amer. Math. Soc., 2006, 103--141.
 
 \bibitem{FS}
 D.~Fried and M.~Shub, \href{https://doi.org/10.1007/BF02684774}{Entropy linearity and chain-recurrence},
@@ -3025,6 +3391,11 @@ M.~Shub, \href{https://doi.org/10.1090/S0002-9904-1974-13344-6}{Dynamical system
 M.~Shub,
 \href{https://doi.org/10.4171/022-3/5}{All, most, some differentiable dynamical systems},
 in \emph{Proceedings of the International Congress of Mathematicians, Madrid 2006}, Vol.~III, EMS, 2007, 99--120.
+
+\bibitem{SS}
+M.~Shub and D.~Sullivan,
+\href{https://doi.org/10.1016/0040-9383(75)90022-1}{Homology theory and dynamical systems},
+\emph{Topology} \textbf{14} (1975), 109--132.
 
 \bibitem{Walters}
 P.~Walters, \href{https://doi.org/10.1007/978-1-4612-5775-2}{\emph{An Introduction to Ergodic Theory}}, Graduate Texts in Mathematics \textbf{79}, Springer, New York, 1982.
